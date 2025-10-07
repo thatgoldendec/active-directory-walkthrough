@@ -1,0 +1,1005 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2. Naming The Server and Installing Active Directory</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="147c119e-9176-80b6-9c97-f098d91faa27" class="page sans"><header><h1 class="page-title">2. N<strong>aming The Server and Installing Active Directory</strong></h1><p class="page-description"></p></header><div class="page-body"><p id="147c119e-9176-806e-936f-c3d3e8d73278" class=""><a href="https://chatgpt.com/c/6742606f-19e4-800a-a78f-b627f780aacb">https://chatgpt.com/c/6742606f-19e4-800a-a78f-b627f780aacb</a></p><p id="14fc119e-9176-80f7-a230-ef2edb38386e" class="">
+</p><p id="14fc119e-9176-80f2-be51-d89fe01d1670" class="">On the following walkthrough we will rename our windows server machine, and install Active directory. The reason we will be renaming the windows server machine as we want the name to be something simple, and easy to remember for connecting to later.</p><p id="1e2c119e-9176-805a-9c00-d3fb60e1660c" class="">
+</p><hr id="1e2c119e-9176-8017-b55f-fc43556d3f11"/><div id="14fc119e-9176-800a-8885-c90928443a18" class="column-list"><div id="14fc119e-9176-8007-a94c-e080d8aa1847" style="width:93.75%" class="column"><ol type="1" id="14fc119e-9176-80b7-a24a-cc4fc3cb73ce" class="numbered-list" start="1"><li>We will first of login to our Windows server virtual machine, then go ahead to the start menu on the bottom left and search for the file explorer. Then go to this PC and click properties as shown.</li></ol><figure id="14fc119e-9176-8095-bef4-f55ecdb5c565" class="image"><a href="image%2031.png"><img style="width:330.96875px" src="image%2031.png"/></a></figure><p id="1e2c119e-9176-806e-8eba-f7fd87d00664" class="">
+</p><hr id="1e2c119e-9176-80da-a380-e6a4298dd25c"/><p id="1e2c119e-9176-80f3-8304-fe7c2b1cc616" class="">
+</p><ol type="1" id="14fc119e-9176-8024-ae9b-ec7793518dcd" class="numbered-list" start="2"><li>Click on Rename this PC</li></ol><figure id="14fc119e-9176-80e5-8c25-c9c4ce93f225" class="image"><a href="image%2032.png"><img style="width:541.21875px" src="image%2032.png"/></a></figure><p id="1e2c119e-9176-80f3-a443-e1ec122d9cbe" class="">
+</p><hr id="1e2c119e-9176-80bc-aa2e-d67c0252c1cf"/><p id="1e2c119e-9176-80fd-910e-ffddc6b5b448" class="">
+</p><ol type="1" id="14fc119e-9176-8033-8b1e-dbd241b35ae5" class="numbered-list" start="3"><li>In my example I renamed it to <strong>Server22 </strong>but you can rename however you like so long as it’s simple to remember for later. Once you have set a name go ahead and click next.</li></ol><figure id="14fc119e-9176-8043-b425-f69cd2718464" class="image"><a href="image%2033.png"><img style="width:541.21875px" src="image%2033.png"/></a></figure><p id="1e2c119e-9176-8075-aaf5-dcb8f4323771" class="">
+</p><hr id="1e2c119e-9176-80c8-80cc-de1d4694ada3"/><p id="1e2c119e-9176-8008-b379-f62e261e7bdd" class="">
+</p><ol type="1" id="14fc119e-9176-800f-8782-efbf349fc0d7" class="numbered-list" start="4"><li>Then we go ahead and click Restart now for the renaming to be applied.</li></ol><figure id="14fc119e-9176-8047-b839-e49d78a24481" class="image"><a href="image%2034.png"><img style="width:541.234375px" src="image%2034.png"/></a></figure><p id="1e2c119e-9176-8012-b649-e58ddeeca792" class="">
+</p><hr id="1e2c119e-9176-8030-8887-da7886263f6e"/><p id="1e2c119e-9176-8011-97c3-df238e972243" class="">
+</p><ol type="1" id="14fc119e-9176-803f-9840-f99a485fdc9b" class="numbered-list" start="5"><li>Once done if we go ahead and type in about your PC in the start menu you should see the new name of the machine.</li></ol><figure id="14fc119e-9176-80b7-b747-eb69f7174da3" class="image"><a href="image%2035.png"><img style="width:576px" src="image%2035.png"/></a></figure><figure id="14fc119e-9176-80a3-99ce-f53abdda6590" class="image"><a href="image%2036.png"><img style="width:541.21875px" src="image%2036.png"/></a></figure></div><div id="14fc119e-9176-8006-bead-f838a71f4167" style="width:6.25%" class="column"><p id="14fc119e-9176-805f-a003-f79de3a535c4" class="">
+</p><p id="14fc119e-9176-8007-ba08-ebcb4dd9dcc0" class="">
+</p><p id="14fc119e-9176-806f-8b85-faf2b6bfb32d" class="">
+</p><p id="14fc119e-9176-80fe-95ce-f11bac05fb7e" class="">
+</p><p id="14fc119e-9176-8022-a3b8-cc7ef137b423" class="">
+</p><p id="14fc119e-9176-802c-a4b4-cddb50783d78" class="">
+</p><p id="14fc119e-9176-8058-a195-d6669dcb98bb" class="">
+</p><p id="14fc119e-9176-80aa-a1c6-df880f01711e" class="">
+</p><p id="14fc119e-9176-804c-9fea-c3c70ec70ab8" class="">
+</p><p id="14fc119e-9176-80ba-bcf5-efd60acb66d1" class="">
+</p><p id="14fc119e-9176-80d9-b3ec-d06e739bb66f" class="">
+</p><p id="14fc119e-9176-8000-b09b-cd5cd2e74838" class="">
+</p><p id="14fc119e-9176-8016-986c-cb5ec612240d" class="">
+</p><p id="14fc119e-9176-806e-a1ba-e1d576e0f0a6" class="">
+</p><p id="14fc119e-9176-807d-abea-fa4835ffb133" class="">
+</p><p id="14fc119e-9176-80c8-9958-f339d13fcb68" class="">
+</p><p id="14fc119e-9176-80e6-b3db-f62df772d5f0" class="">
+</p><p id="14fc119e-9176-8057-8dff-e1c69de793c0" class="">
+</p><p id="14fc119e-9176-80b0-abd3-e7a2d34fe9db" class="">
+</p><p id="14fc119e-9176-80d1-aa8c-d534d5d7356a" class="">
+</p><p id="14fc119e-9176-8042-b41b-d0b518f8cedf" class="">
+</p><p id="14fc119e-9176-8029-b989-d531eabd14f5" class="">
+</p><p id="14fc119e-9176-80b7-b05b-e3068cb5b948" class="">
+</p><p id="14fc119e-9176-80bd-83d5-c053876e0b81" class="">
+</p><p id="14fc119e-9176-80ca-ab2a-d8a3df574d44" class="">
+</p><p id="14fc119e-9176-8073-b16f-d7de20c2342f" class="">
+</p><p id="14fc119e-9176-8012-9731-f0790d60895e" class="">
+</p><p id="14fc119e-9176-8035-b65a-c3854ed040ac" class="">
+</p><p id="14fc119e-9176-801d-ac99-f2c3eb6b66c9" class="">
+</p><p id="14fc119e-9176-80f3-b786-dd85ff4b3286" class="">
+</p><p id="14fc119e-9176-803d-9d32-c2a4abf1d0e9" class="">
+</p><p id="14fc119e-9176-8072-a6de-ff2a643f5078" class="">
+</p><p id="14fc119e-9176-8052-bff9-e661f1384072" class="">
+</p><p id="14fc119e-9176-8011-a136-c51cac0449ab" class="">
+</p><p id="14fc119e-9176-8068-a8ea-d7999cf7bc46" class="">
+</p><p id="14fc119e-9176-80f8-ae5e-ce680f8d413a" class="">
+</p><p id="14fc119e-9176-8045-9d8c-f6a554b6422a" class="">
+</p><p id="14fc119e-9176-80a8-a437-f71e1adcf394" class="">
+</p><p id="14fc119e-9176-804c-8aaa-fb154b3cd997" class="">
+</p><p id="14fc119e-9176-80f1-82f7-ed2aa30169bd" class="">
+</p><p id="14fc119e-9176-80da-abbb-e309d167657c" class="">
+</p><p id="14fc119e-9176-8040-a1ef-f6dd03ff9943" class="">
+</p><p id="14fc119e-9176-80ea-ba18-d75680224689" class="">
+</p><p id="14fc119e-9176-80af-80f0-c5276ea385cc" class="">
+</p><p id="14fc119e-9176-80ed-85c6-d5c93206224f" class="">
+</p><p id="14fc119e-9176-8099-8768-ddfba6e7efc5" class="">
+</p></div></div><p id="14fc119e-9176-80f6-adf7-cbafcd73f999" class="">
+</p><hr id="14fc119e-9176-80d1-90d2-ddc2ab668cb6"/><h1 id="14fc119e-9176-80c5-b2ed-c8232bfa48e0" class=""><strong><span style="border-bottom:0.05em solid">Installing Active Directory</span></strong></h1><p id="14fc119e-9176-8064-ac80-c6cda4486298" class="">This section we will be installing Active Directory for Domain services.</p><div id="14fc119e-9176-8039-8647-c793d5a1ace7" class="column-list"><div id="14fc119e-9176-8035-9644-d586719a3a8d" style="width:87.5%" class="column"><ol type="1" id="14fc119e-9176-80cb-b5c0-eacac80ad24c" class="numbered-list" start="1"><li>First we will go into the start menu, and select Server Manager.</li></ol><figure id="14fc119e-9176-807b-9ca0-c9381cc8bedc" class="image"><a href="image%2037.png"><img style="width:707.984375px" src="image%2037.png"/></a></figure><p id="1e2c119e-9176-8063-b8ac-cf1e0309e662" class="">
+</p><hr id="1e2c119e-9176-80f4-8606-cf0e46f77308"/><p id="1e2c119e-9176-8003-957e-d6c62f0cc7bd" class="">
+</p><ol type="1" id="14fc119e-9176-80cb-987e-f6647a99442c" class="numbered-list" start="2"><li>Once we have opened <strong>Server</strong> <strong>manager</strong> we will go ahead and select Manage, then Add Roles and Features.</li></ol><figure id="14fc119e-9176-80b2-811e-fa9f4eaf48dc" class="image"><a href="image%2038.png"><img style="width:480.984375px" src="image%2038.png"/></a></figure><p id="1e2c119e-9176-80fd-8ce9-c34306258230" class="">
+</p><hr id="1e2c119e-9176-8020-8bab-eddd351a74a1"/><p id="1e2c119e-9176-80b8-aabf-c8cb4b6102c4" class="">
+</p><ol type="1" id="14fc119e-9176-800b-98b6-fe0412993dcf" class="numbered-list" start="3"><li>Now a window will pop up. Just go ahead and click next on this page.</li></ol><figure id="14fc119e-9176-8090-882d-f2894529558d" class="image"><a href="image%2039.png"><img style="width:480.984375px" src="image%2039.png"/></a></figure><p id="1e2c119e-9176-807b-9bd6-e17807a821a8" class="">
+</p><hr id="1e2c119e-9176-8073-873e-dcd05ba941e9"/><p id="1e2c119e-9176-8017-9396-eb792dd23370" class="">
+</p><ol type="1" id="14fc119e-9176-80a3-94ab-e4c5cd3455da" class="numbered-list" start="4"><li>On the installation type we will leave it on Role based or feature based installation, because later we will create a domain controller, and add a bunch of features to it. We will go ahead and click next.</li></ol><figure id="14fc119e-9176-809c-ad4b-f675de906f36" class="image"><a href="image%2040.png"><img style="width:480.984375px" src="image%2040.png"/></a></figure><p id="1e2c119e-9176-80e6-9a42-e99666cd0fd9" class="">
+</p><hr id="1e2c119e-9176-8060-8ba2-d349b1bd8fe0"/><p id="1e2c119e-9176-806b-82dd-f65759f5e12f" class="">
+</p><ol type="1" id="14fc119e-9176-8033-a0da-e0b03744deac" class="numbered-list" start="5"><li>On server selection we will go ahead and click next for now, as we will setup the IP for the server later.</li></ol><figure id="14fc119e-9176-80e1-8983-e5813d31020a" class="image"><a href="image%2041.png"><img style="width:480.984375px" src="image%2041.png"/></a></figure><p id="1e2c119e-9176-802b-a429-f6e06ee756a7" class="">
+</p><hr id="1e2c119e-9176-8065-bf5b-d4c7afe5fd87"/><p id="1e2c119e-9176-8095-8b55-f208b617ecaa" class="">
+</p><ol type="1" id="14fc119e-9176-8039-aaee-e653e35e851f" class="numbered-list" start="6"><li>Now on this section we want to go ahead and select Active Directory Domain Services.</li></ol><figure id="14fc119e-9176-803c-adc5-cd502466b5ca" class="image"><a href="image%2042.png"><img style="width:480.984375px" src="image%2042.png"/></a></figure><p id="25cc119e-9176-80e1-ba65-f0010cae3b7e" class="">
+</p><hr id="25cc119e-9176-80fd-b05e-de962c6db8be"/><p id="25cc119e-9176-80d9-984d-edb9838b5ae7" class="">
+</p><ol type="1" id="14fc119e-9176-808c-8f3f-c24de2c1276f" class="numbered-list" start="7"><li>When clicked it will come up with all the features it will add. Just go ahead and click on Add Features. Then go ahead and keep clicking next till we reach the Conformation page.</li></ol><figure id="14fc119e-9176-8071-b9d8-c4f84297dd71" class="image"><a href="image%2043.png"><img style="width:480.984375px" src="image%2043.png"/></a></figure><p id="25cc119e-9176-80c2-81cc-e0d4d94fe2f0" class="">
+</p><hr id="25cc119e-9176-8061-841e-c1c7eceda92a"/><p id="25cc119e-9176-80bd-bcae-cfbaf28b36ae" class="">
+</p><ol type="1" id="14fc119e-9176-80f5-a5bc-f0b06d24144d" class="numbered-list" start="8"><li>Once on the Conformation page go ahead and click Install.</li></ol><figure id="14fc119e-9176-808e-916c-d02349b3aea4" class="image"><a href="image%2044.png"><img style="width:480.984375px" src="image%2044.png"/></a></figure><figure id="14fc119e-9176-80e4-98b0-e16efba5eec9" class="image"><a href="image%2045.png"><img style="width:480.96875px" src="image%2045.png"/></a></figure><p id="25cc119e-9176-8035-b4c0-e8385faae801" class="">
+</p><hr id="25cc119e-9176-803e-aa5e-d7ee5f8268e7"/><p id="25cc119e-9176-8095-9a0a-f01bc3b37bfb" class="">
+</p><ol type="1" id="14fc119e-9176-8065-9174-c8ee3ca592d2" class="numbered-list" start="9"><li>Once the installation of the features is done go ahead and click on Promote this server to a domain.</li></ol><figure id="14fc119e-9176-80b4-a311-f5c52018b622" class="image"><a href="image%2046.png"><img style="width:480.96875px" src="image%2046.png"/></a></figure><p id="1e2c119e-9176-807f-880b-f5cc5132acd7" class="">
+</p><hr id="1e2c119e-9176-8094-a7a0-fbda44eb24f0"/><p id="1e2c119e-9176-8035-bdf7-f7eb5cb5173b" class="">
+</p><p id="14fc119e-9176-805c-939e-cf17fd2648c7" class="">Since we do not have a forest we will go ahead and click on Add a new forest option.</p><figure id="14fc119e-9176-805e-8520-e808c6e8cb54" class="image"><a href="image%2047.png"><img style="width:622.46875px" src="image%2047.png"/></a></figure><p id="1e2c119e-9176-8019-b2f2-dfb404b89b46" class="">
+</p><hr id="1e2c119e-9176-8003-97bc-d8c44c6cdd08"/><p id="1e2c119e-9176-8009-b709-f215dffee1b4" class="">
+</p><ol type="1" id="14fc119e-9176-808a-b73a-cc2b6e551e6d" class="numbered-list" start="11"><li>Now we will set the domain name. The domain name has to be {NAME}.local, {NAME}.org, or {NAME}.com. Note in our lab we will be setting our windows server as static IP address, so it won’t be on the internet (if you plan on setting a domain to be on the internet in the future, you will have to make sure you are not trying to pick a name of a domain that already exists online). Once you have selected a name you want go ahead and click Next.</li></ol><figure id="14fc119e-9176-80bf-b95f-f42cc0593abf" class="image"><a href="image%2048.png"><img style="width:480.984375px" src="image%2048.png"/></a></figure><p id="25cc119e-9176-804b-8d40-ead313f743c0" class="">
+</p><hr id="25cc119e-9176-80f1-8f54-dd5929979428"/><p id="25cc119e-9176-807b-872a-ff9e25ec1bdb" class="">
+</p><ol type="1" id="14fc119e-9176-80bf-aff7-c217bd0431b2" class="numbered-list" start="12"><li>Now on this section we will set the password for the domain. In my example I set it as <strong>P@ssword123 </strong>as it’s easy enough to remember, and meets the password requirements. </li></ol><figure id="14fc119e-9176-801d-a10b-ebf26a699ddc" class="image"><a href="image%2049.png"><img style="width:480.96875px" src="image%2049.png"/></a></figure><p id="25cc119e-9176-807e-8db1-d9692b3a9c3c" class="">
+</p><hr id="25cc119e-9176-8006-923c-dbac89111e01"/><p id="25cc119e-9176-8071-8a95-eca8f2ffd5da" class=""><div class="indented"><ol type="1" id="14fc119e-9176-8086-b0d8-f8451a1adbc9" class="numbered-list" start="13"><li>This section we  just click next.</li></ol></div></p><figure id="14fc119e-9176-80fb-89a3-d0f98d079e9c" class="image"><a href="image%2050.png"><img style="width:480.984375px" src="image%2050.png"/></a></figure><p id="25cc119e-9176-80f5-8e96-fb26227db619" class="">
+</p><hr id="25cc119e-9176-80e1-beb5-cee63e172f15"/><p id="25cc119e-9176-8031-b12f-cd3bd0f24dcb" class="">
+</p><ol type="1" id="14fc119e-9176-8086-b2f7-d0a3e5f38428" class="numbered-list" start="14"><li>Whatever we named our domain the BIOS will also be named after it, for my example it’s called DEC. Go ahead and keep clicking next till we get to the Prerequisite page.</li></ol><figure id="14fc119e-9176-80a7-b31d-e33fa9b7ca0b" class="image"><a href="image%2051.png"><img style="width:480.984375px" src="image%2051.png"/></a></figure><p id="25cc119e-9176-80de-ab03-e36dec446f92" class="">
+</p><hr id="25cc119e-9176-80fe-9924-e6e05b29054b"/><p id="25cc119e-9176-80bb-a986-dde8f45531d5" class="">
+</p><ol type="1" id="14fc119e-9176-80fb-b357-d1c05a43d172" class="numbered-list" start="15"><li>On this section it will do a check of our configuration.</li></ol><figure id="14fc119e-9176-8003-9f15-e4fff49ae732" class="image"><a href="image%2052.png"><img style="width:480.984375px" src="image%2052.png"/></a></figure><p id="25cc119e-9176-80db-be38-f1dd86e2af6e" class="">
+</p><hr id="25cc119e-9176-8017-a255-e41e8c1371c6"/><p id="25cc119e-9176-80ad-add5-dc36bf11141c" class="">
+</p><ol type="1" id="14fc119e-9176-8089-9693-d23c58420b4a" class="numbered-list" start="16"><li>It will come up with some errors of thing’s we might be missing, we do not need to worry about that, go ahead and click install.</li></ol><figure id="14fc119e-9176-8078-b2ff-d635c28e805b" class="image"><a href="image%2053.png"><img style="width:480.984375px" src="image%2053.png"/></a></figure><p id="25cc119e-9176-80f5-8a3f-fe3f94e0955f" class="">
+</p><hr id="25cc119e-9176-8002-9a73-e055fb58547f"/><p id="25cc119e-9176-802c-8ab0-e26b6b7626df" class="">
+</p><ol type="1" id="14fc119e-9176-807a-b9c7-ffbfecd10ccd" class="numbered-list" start="17"><li>Now we wait till the install finishes, this might take awhile, and will restart the machine on it’s own when it’s done.</li></ol><figure id="14fc119e-9176-800d-9aa2-c6f97ac3b1cc" class="image"><a href="image%2054.png"><img style="width:480.984375px" src="image%2054.png"/></a></figure><p id="25cc119e-9176-807e-bcee-cba8d18c93fe" class="">
+</p><hr id="25cc119e-9176-809d-b611-fdcdd079e3d7"/><p id="25cc119e-9176-80b8-9291-c93911f20c15" class="">
+</p><ol type="1" id="14fc119e-9176-8068-b5dc-c205d98e1529" class="numbered-list" start="18"><li>Once done go ahead login to windows server, and server manager should load up like so.</li></ol><figure id="14fc119e-9176-80ee-af12-db2ca3bbfaed" class="image"><a href="image%2055.png"><img style="width:480.984375px" src="image%2055.png"/></a></figure><p id="25cc119e-9176-80f9-9f19-deedd586872e" class="">
+</p><hr id="25cc119e-9176-80f6-aeb0-f01996624370"/><p id="25cc119e-9176-8098-a46e-f5d746b37ac4" class="">
+</p><ol type="1" id="14fc119e-9176-80c9-9380-dca716a4114d" class="numbered-list" start="19"><li>Then on the top bar go ahead and click on Tools, then Active Directory Users and Computers.</li></ol><figure id="14fc119e-9176-8099-94d0-efd7d33391e2" class="image"><a href="image%2056.png"><img style="width:480.984375px" src="image%2056.png"/></a></figure><p id="25cc119e-9176-8055-84db-f215eb900b1b" class="">
+</p><hr id="25cc119e-9176-80b5-b05d-e4eccaf34248"/><p id="25cc119e-9176-800e-a447-e2164f0eaa80" class="">
+</p><ol type="1" id="14fc119e-9176-8009-8c9e-dd0ced414c6d" class="numbered-list" start="20"><li>For convenance once we have opened Active Directory Users and Computers go ahead on the taskbar, right click and Pin to taskbar for easy access.</li></ol><figure id="14fc119e-9176-8050-b366-f7f4cf57a3f8" class="image"><a href="image%2057.png"><img style="width:480.984375px" src="image%2057.png"/></a></figure><p id="14fc119e-9176-8067-b6d7-e1907f44eb39" class="">Now we have our domain controller setup, users, computers etc from installing and setting up the Active Directory on our windows server machine inside virtual box.</p><figure id="14fc119e-9176-80fc-bd3d-cc340aa06aa1" class="image"><a href="image%2058.png"><img style="width:480.96875px" src="image%2058.png"/></a></figure></div><div id="14fc119e-9176-80d8-bd5a-f34db191d04f" style="width:12.499999999999996%" class="column"><p id="14fc119e-9176-80af-a10e-ea7e535f422d" class="">
+</p><p id="14fc119e-9176-801e-a96e-f4c127692ad3" class="">
+</p><p id="14fc119e-9176-80a6-9f0a-f8c071399f9b" class="">
+</p><p id="14fc119e-9176-80d4-982c-f0e0fbc89ee4" class="">
+</p><p id="14fc119e-9176-80cd-a1f3-c95530a4df57" class="">
+</p><p id="14fc119e-9176-80a0-a35a-d5f14bccb058" class="">
+</p><p id="14fc119e-9176-808c-b166-dbc82e57d01b" class="">
+</p><p id="14fc119e-9176-8019-a5b9-dca7917035ea" class="">
+</p><p id="14fc119e-9176-8025-ade4-e89e006f5175" class="">
+</p><p id="14fc119e-9176-8000-a6df-c69dac8640ee" class="">
+</p><p id="14fc119e-9176-808f-be28-c61f817e3b39" class="">
+</p><p id="14fc119e-9176-8078-9b64-d7f968b62ded" class="">
+</p><p id="14fc119e-9176-8011-9459-dfa4c22c922a" class="">
+</p><p id="14fc119e-9176-80d9-a1b1-ed63f8d0776a" class="">
+</p><p id="14fc119e-9176-807f-9a76-e731de9c10a9" class="">
+</p><p id="14fc119e-9176-80ba-9d38-ec06429e0834" class="">
+</p><p id="14fc119e-9176-8036-bd6c-d6d2871fc350" class="">
+</p><p id="14fc119e-9176-8082-98c6-cc6c25a0d584" class="">
+</p><p id="14fc119e-9176-804e-8cdf-e277eabe5e25" class="">
+</p><p id="14fc119e-9176-8026-8a7d-d9f495813244" class="">
+</p><p id="14fc119e-9176-80ff-bd5c-d59156418dba" class="">
+</p><p id="14fc119e-9176-803a-9bde-ff5a4c9a4d1a" class="">
+</p><p id="14fc119e-9176-80fb-a229-df1afbd29998" class="">
+</p><p id="14fc119e-9176-808a-839e-cbd4275b7a14" class="">
+</p><p id="14fc119e-9176-802a-af1b-dd1e276c775a" class="">
+</p><p id="14fc119e-9176-80e5-bf1b-d0ae3d8b023f" class="">
+</p><p id="14fc119e-9176-80a5-aa1a-c634a38b4858" class="">
+</p><p id="14fc119e-9176-8052-9b8c-eb8fc6df93c1" class="">
+</p><p id="14fc119e-9176-808d-9d84-d4028ddffdd3" class="">
+</p><p id="14fc119e-9176-801d-8611-ec622228fff8" class="">
+</p><p id="14fc119e-9176-8093-b120-fd2374d04935" class="">
+</p><p id="14fc119e-9176-804c-9c5c-cc99d813058c" class="">
+</p><p id="14fc119e-9176-8072-91b6-fe473b642395" class="">
+</p><p id="14fc119e-9176-804d-8c3b-f452d0c4d76f" class="">
+</p><p id="14fc119e-9176-809d-8443-ed52341e8533" class="">
+</p><p id="14fc119e-9176-808c-a339-c381bffdd91d" class="">
+</p><p id="14fc119e-9176-80c7-a839-c61fdd9b1a76" class="">
+</p><p id="14fc119e-9176-80bb-a8e3-e8933c9d49af" class="">
+</p><p id="14fc119e-9176-80c4-bfb8-cbedaae77f5c" class="">
+</p><p id="14fc119e-9176-8010-bd93-d22c6828663a" class="">
+</p><p id="14fc119e-9176-8091-8683-dcaa06667351" class="">
+</p><p id="14fc119e-9176-80f8-995b-c062a5bddfae" class="">
+</p><p id="14fc119e-9176-8059-9787-fb494dd99007" class="">
+</p><p id="14fc119e-9176-80e9-8ba5-c8ad13c1958e" class="">
+</p><p id="14fc119e-9176-80f5-a159-d4f0144ba135" class="">
+</p><p id="14fc119e-9176-8051-a75a-cd0436498624" class="">
+</p><p id="14fc119e-9176-800c-91ea-fd1af3d85bde" class="">
+</p><p id="14fc119e-9176-8052-9f8f-d089b5694f46" class="">
+</p><p id="14fc119e-9176-802c-bfc5-e754872d4c4a" class="">
+</p><p id="14fc119e-9176-8058-b04a-fc3e79c796d5" class="">
+</p><p id="14fc119e-9176-805e-90cd-e5eb3c164eb7" class="">
+</p><p id="14fc119e-9176-8015-a931-dafdf610859e" class="">
+</p><p id="14fc119e-9176-80be-a5c2-dbcbcd23778c" class="">
+</p><p id="14fc119e-9176-8026-80f5-c5196577ed3a" class="">
+</p><p id="14fc119e-9176-8074-81e7-f6581c0352b1" class="">
+</p><p id="14fc119e-9176-80a0-bb15-f380bc555717" class="">
+</p><p id="14fc119e-9176-80a5-b38a-d1e166af7042" class="">
+</p><p id="14fc119e-9176-8022-9fb0-f753c8220a98" class="">
+</p><p id="14fc119e-9176-8003-b94b-e2824cfd8a75" class="">
+</p><p id="14fc119e-9176-80ac-b5be-fcd3867251e8" class="">
+</p><p id="14fc119e-9176-80c2-8c01-e0d327a4696b" class="">
+</p><p id="14fc119e-9176-804e-89c9-d82e97ec862f" class="">
+</p><p id="14fc119e-9176-80e8-8f48-f0be5437c6c1" class="">
+</p><p id="14fc119e-9176-8037-9f7d-e2afbe790726" class="">
+</p><p id="14fc119e-9176-8016-a4ef-e5ee7e2004da" class="">
+</p><p id="14fc119e-9176-803d-9010-f21580eb3246" class="">
+</p><p id="14fc119e-9176-8065-a8ad-e29429e1ba2b" class="">
+</p><p id="14fc119e-9176-8079-aee2-cf892d0bad57" class="">
+</p><p id="14fc119e-9176-8094-b92d-c9659076a112" class="">
+</p><p id="14fc119e-9176-8051-924a-c4554300d329" class="">
+</p><p id="14fc119e-9176-80fd-936f-d6f8f71b0474" class="">
+</p><p id="14fc119e-9176-80c3-b12f-d502b467a1fd" class="">
+</p><p id="14fc119e-9176-8072-95b1-c5c8c4d646f5" class="">
+</p><p id="14fc119e-9176-8054-8534-ee50b1ad9fc5" class="">
+</p><p id="14fc119e-9176-80fc-922b-f6682a89c508" class="">
+</p><p id="14fc119e-9176-80d3-8564-e5b4411802e5" class="">
+</p><p id="14fc119e-9176-80e9-82f1-e23726a87ae6" class="">
+</p><p id="14fc119e-9176-808a-9f20-c0cd0820b750" class="">
+</p><p id="14fc119e-9176-80b7-9f39-dd1e99a8e8ab" class="">
+</p><p id="14fc119e-9176-8087-9540-d89c781a0810" class="">
+</p><p id="14fc119e-9176-8039-82e0-fbfe4ee691b3" class="">
+</p><p id="14fc119e-9176-807e-8f0a-d979aceab0bd" class="">
+</p><p id="14fc119e-9176-800e-a0ee-e20004ab8b5d" class="">
+</p><p id="14fc119e-9176-80a1-8f1c-dc820da491c9" class="">
+</p><p id="14fc119e-9176-80be-9746-db43320e4b6d" class="">
+</p><p id="14fc119e-9176-80de-98f4-f673211eb362" class="">
+</p><p id="14fc119e-9176-809a-91cb-c096478dbf84" class="">
+</p><p id="14fc119e-9176-8023-beb7-e491274e6495" class="">
+</p><p id="14fc119e-9176-800e-9a63-d8649e69478a" class="">
+</p><p id="14fc119e-9176-801a-9d43-ff44f69444b7" class="">
+</p><p id="14fc119e-9176-8016-9ba5-ff1144037678" class="">
+</p><p id="14fc119e-9176-804e-96e5-d124e108d4cf" class="">
+</p><p id="14fc119e-9176-8086-96f2-c224fa1f5e82" class="">
+</p><p id="14fc119e-9176-80e9-8c0b-d8ff7279e36d" class="">
+</p><p id="14fc119e-9176-8052-bacd-ecdbc05859e4" class="">
+</p><p id="14fc119e-9176-806e-b7d2-e25493a34138" class="">
+</p><p id="14fc119e-9176-802a-a137-ed0ce9827bd8" class="">
+</p><p id="14fc119e-9176-80f0-a563-e78239d71633" class="">
+</p><p id="14fc119e-9176-80ad-b91a-ef0cdc7fe4d8" class="">
+</p><p id="14fc119e-9176-8043-99da-cf4c9b7b37c8" class="">
+</p><p id="14fc119e-9176-80ed-8321-c3025b586c5b" class="">
+</p><p id="14fc119e-9176-8054-ab4b-d591be04fa5c" class="">
+</p><p id="14fc119e-9176-8090-b839-d20ba7a9afab" class="">
+</p><p id="14fc119e-9176-806b-a3f6-ce4c6374cf36" class="">
+</p><p id="14fc119e-9176-80de-ac40-e18b8c1fc2bc" class="">
+</p><p id="14fc119e-9176-80b1-badd-e92695b2692e" class="">
+</p><p id="14fc119e-9176-8010-8c4e-e674c85ece41" class="">
+</p><p id="14fc119e-9176-8064-a436-feb69e9c749c" class="">
+</p><p id="14fc119e-9176-80ed-916b-c42a51f466fe" class="">
+</p><p id="14fc119e-9176-80ca-92ba-ebed069d5ac8" class="">
+</p><p id="14fc119e-9176-80fc-9c57-c7d85b75a58a" class="">
+</p><p id="14fc119e-9176-8009-8da9-ddb945bf5dcf" class="">
+</p><p id="14fc119e-9176-806c-8493-eba3cb8fcd62" class=""> </p><p id="14fc119e-9176-8082-be62-cd04479c71ac" class="">
+</p><p id="14fc119e-9176-80b7-bdca-cdef26987741" class="">
+</p><p id="14fc119e-9176-8045-894f-d767b556ab25" class="">
+</p><p id="14fc119e-9176-8097-a997-ebc56c61b655" class="">
+</p><p id="14fc119e-9176-80bd-b91a-d2a5723a85d4" class="">
+</p><p id="14fc119e-9176-805b-bc47-e8905332a59f" class="">
+</p><p id="14fc119e-9176-8028-80bd-c34d3b4a358c" class="">
+</p><p id="14fc119e-9176-809f-a564-f64bb68f07f7" class="">
+</p><p id="14fc119e-9176-8096-9006-e7dd8b744aac" class="">
+</p><p id="14fc119e-9176-808a-966d-cf8fbafa8ccf" class="">
+</p><p id="14fc119e-9176-808c-a6b6-f7ff9c4bb8a5" class="">
+</p><p id="14fc119e-9176-8024-83e7-c351b54cd31c" class="">
+</p><p id="14fc119e-9176-809b-9b28-cc7f09f08afc" class="">
+</p><p id="14fc119e-9176-8050-8a58-f6fed44378c2" class="">
+</p><p id="14fc119e-9176-8032-a9da-ff2ce720791c" class="">
+</p><p id="14fc119e-9176-8047-bda4-e06e0b166c27" class="">
+</p><p id="14fc119e-9176-80c8-8f11-ca270f8d73f9" class="">
+</p><p id="14fc119e-9176-8097-a922-e119f7f9d9a6" class="">
+</p><p id="14fc119e-9176-804c-af2c-c5fe9fd2d0d8" class="">
+</p><p id="14fc119e-9176-8033-b111-fad88e6285a5" class="">
+</p><p id="14fc119e-9176-809f-821a-ea3dc9b6709b" class="">
+</p><p id="14fc119e-9176-800f-b582-f922dffcd161" class="">
+</p><p id="14fc119e-9176-8066-af37-f36aaf91054f" class="">
+</p><p id="14fc119e-9176-8062-9498-fa087309620e" class="">
+</p><p id="14fc119e-9176-8041-a441-d03527a8eee6" class="">
+</p><p id="14fc119e-9176-80a4-87d6-ee0394d991ba" class="">
+</p><p id="14fc119e-9176-807b-99fc-dc70318dc2f2" class="">
+</p><p id="14fc119e-9176-8036-83c5-c550033879d4" class="">
+</p><p id="14fc119e-9176-80f2-9847-ca94a4283021" class="">
+</p><p id="14fc119e-9176-8024-bdd9-f4d28dc07176" class="">
+</p><p id="14fc119e-9176-80a7-b35f-dff3dba89c9d" class="">
+</p><p id="14fc119e-9176-80ce-85fe-d6718e65be18" class="">
+</p><p id="14fc119e-9176-801a-b537-dce530fafd7a" class="">
+</p><p id="14fc119e-9176-8050-8eb5-cae26cb5e413" class="">
+</p><p id="14fc119e-9176-80af-99f6-ce21dba51f90" class="">
+</p><p id="14fc119e-9176-8094-a8e2-c64977127b3a" class="">
+</p><p id="14fc119e-9176-8085-98fb-e9431bd7c991" class="">
+</p><p id="14fc119e-9176-8080-a916-eec54f89cba8" class="">
+</p><p id="14fc119e-9176-80f1-b974-cb23a0fc4897" class="">
+</p><p id="14fc119e-9176-807e-8dc3-dce0f68bead8" class="">
+</p><p id="14fc119e-9176-803a-87d5-f73f0e59deb9" class="">
+</p><p id="14fc119e-9176-8085-bd15-d604499976cf" class="">
+</p><p id="14fc119e-9176-80ca-8815-d090c6eb5ac8" class="">
+</p><p id="14fc119e-9176-8055-829d-ceb8430b9ce1" class="">
+</p><p id="14fc119e-9176-8018-8262-fbdc69950b73" class="">
+</p><p id="14fc119e-9176-807e-b4e3-ddcf6fbe6a66" class="">
+</p><p id="14fc119e-9176-801c-ab67-d9bde19a490c" class="">
+</p><p id="14fc119e-9176-8029-85ce-ff105132f4df" class="">
+</p><p id="14fc119e-9176-803f-9166-d52b409ab1d6" class="">
+</p><p id="14fc119e-9176-80f2-8b7a-d9bb097c30fa" class="">
+</p><p id="14fc119e-9176-8008-8f02-f986e806dd78" class="">
+</p><p id="14fc119e-9176-80be-92d7-f40b84f66b31" class="">
+</p><p id="14fc119e-9176-80f7-94b3-d05491c16a42" class="">
+</p><p id="14fc119e-9176-8048-af25-dc245e146104" class="">
+</p><p id="14fc119e-9176-80cf-ab0a-f836bc08f042" class="">
+</p><p id="14fc119e-9176-803f-9bcc-ef858e97eecc" class="">
+</p><p id="14fc119e-9176-80a2-9a14-e22d2a18ff63" class="">
+</p><p id="14fc119e-9176-807c-8ee6-f6bc29dec653" class="">
+</p><p id="14fc119e-9176-8001-8ae5-ca3953604644" class="">
+</p><p id="14fc119e-9176-8019-8a7b-cdb798c0d8b0" class="">
+</p><p id="14fc119e-9176-80fb-9693-e6e75a6b30ab" class="">
+</p><p id="14fc119e-9176-808a-b9dc-c6392af02e98" class="">
+</p><p id="14fc119e-9176-800c-99e5-c78dc04be2e5" class="">
+</p><p id="14fc119e-9176-802f-a481-f1dd80452360" class="">
+</p><p id="14fc119e-9176-806a-aadc-d1bc8926804e" class="">
+</p><p id="14fc119e-9176-80f5-858a-f6bd650f3dcf" class="">
+</p><p id="14fc119e-9176-8025-bb87-cf520bd90829" class="">
+</p><p id="14fc119e-9176-800e-ad5e-e29bd5969d57" class="">
+</p><p id="14fc119e-9176-805a-b10e-d10ff1f7bd92" class="">
+</p><p id="14fc119e-9176-80e5-932f-f937442c75be" class="">
+</p><p id="14fc119e-9176-807f-9c10-dc33f29f3e0c" class="">
+</p><p id="14fc119e-9176-8043-90ad-c7a4c2c35ca7" class="">
+</p><p id="14fc119e-9176-80e3-9050-e1577a29fcf2" class="">
+</p><p id="14fc119e-9176-8015-a549-e134e37d70fa" class="">
+</p><p id="14fc119e-9176-8032-8155-ca9d59d09b18" class="">
+</p><p id="14fc119e-9176-80e7-9fa8-c04f8118e3e7" class="">
+</p><p id="14fc119e-9176-8017-a2ca-e387863ccafb" class="">
+</p><p id="14fc119e-9176-80d4-b2dc-fdf5be8379bd" class="">
+</p><p id="14fc119e-9176-80f5-8f50-f4407ec04391" class="">
+</p><p id="14fc119e-9176-80ce-8dba-c4f53a0b28ff" class="">
+</p><p id="14fc119e-9176-8033-9e4e-caddf5a882f9" class="">
+</p><p id="14fc119e-9176-8020-a985-c3a3c1e635e4" class="">
+</p><p id="14fc119e-9176-8057-a034-cf257b9dbee2" class="">
+</p><p id="14fc119e-9176-8070-84dd-dd9ec28ab991" class="">
+</p><p id="14fc119e-9176-80b2-bf00-ee30a503956b" class="">
+</p><p id="14fc119e-9176-80fc-8dc9-fb9c03a01e7a" class="">
+</p><p id="14fc119e-9176-8020-baba-d7e84265a8c6" class="">
+</p><p id="14fc119e-9176-809b-a645-e7da7c306913" class="">
+</p><p id="14fc119e-9176-801d-80c6-f9e749d0b821" class="">
+</p><p id="14fc119e-9176-80b1-849b-feadca6489ef" class="">
+</p><p id="14fc119e-9176-80f0-8417-ee0911103d77" class="">
+</p><p id="14fc119e-9176-80d4-8703-dadc18b59d19" class="">
+</p></div></div><p id="25cc119e-9176-80ea-8f45-f3394b6a20ae" class="">
+</p><p id="25cc119e-9176-803b-9224-fdcbc05f45bf" class=""><a href="3%20Active%20Directory%20Account%20Creation%20(Creating%20Help%2014fc119e9176804596e9da29eddf5e56.html">3. Active Directory Account Creation (Creating Helpdesk account)</a> </p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

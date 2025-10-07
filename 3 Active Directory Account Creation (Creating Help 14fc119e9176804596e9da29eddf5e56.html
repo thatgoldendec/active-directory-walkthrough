@@ -1,0 +1,822 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>3. Active Directory Account Creation (Creating Helpdesk account)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="14fc119e-9176-8045-96e9-da29eddf5e56" class="page sans"><header><h1 class="page-title">3. <strong>Active Directory Account Creation (Creating Helpdesk account)</strong></h1><p class="page-description"></p></header><div class="page-body"><p id="14fc119e-9176-80b3-9e8a-f02d0741513c" class="">On this walkthrough will be going over the account creation, users and computers, including other features to add to our active directory domain such as recycle bin, and learning about some useful command lines we can use for a job in helpdesk in IT support.</p><figure id="14fc119e-9176-8029-99b9-e8c0a1d1f80f" class="link-to-page"><a href="Enabling%20recycling%20bin%20on%20Windows%20Server%2014fc119e9176802999b9e8c0a1d1f80f.html">Enabling recycling bin on Windows Server </a></figure><p id="14fc119e-9176-8021-9b8e-e52982742ac4" class="">
+</p><ol type="1" id="14fc119e-9176-80f1-a1e3-c8ac662f6303" class="numbered-list" start="1"><li>First off we will go ahead and boot up our windows server virtual machine, and login. What we plan to do is create a new helpdesk account using the copy method by copying the Admin account inside users folder in the domain.</li></ol><figure id="14fc119e-9176-80c8-94c1-daf6bc963a86" class="image"><a href="image%2059.png"><img style="width:480px" src="image%2059.png"/></a></figure><p id="1e2c119e-9176-80e1-9747-ddbf90cc1a73" class="">
+</p><hr id="1e2c119e-9176-8092-8012-c36fe29554c6"/><p id="1e2c119e-9176-8036-b4b8-cee61f2498b6" class="">
+</p><ol type="1" id="1e2c119e-9176-80cc-a964-c10a57c8b11e" class="numbered-list" start="2"><li>Inside Server Manager click on Tools, then select Active Directory Users and computers.</li></ol><figure id="14fc119e-9176-80da-894e-c4710cac655d" class="image"><a href="image%2060.png"><img style="width:560.984375px" src="image%2060.png"/></a></figure><p id="1e2c119e-9176-801b-a82c-dd09e4e5bd3b" class="">
+</p><hr id="1e2c119e-9176-80e5-95a2-e1cfec028208"/><p id="1e2c119e-9176-80a8-bd0b-ea3c7bb12848" class="">
+</p><ol type="1" id="14fc119e-9176-8094-9a44-c688bd9a8f48" class="numbered-list" start="3"><li>Then go to the Users folder and right click on Administrator, and select copy.</li></ol><figure id="14fc119e-9176-8069-8052-eec8989032c9" class="image"><a href="image%2061.png"><img style="width:560.984375px" src="image%2061.png"/></a></figure><p id="1e2c119e-9176-80c7-a74a-e2ca1fc0e5af" class="">
+</p><hr id="1e2c119e-9176-8066-ad2c-dcd75161bd45"/><p id="1e2c119e-9176-80e9-b39c-fb4c3b45a7c2" class="">
+</p><ol type="1" id="14fc119e-9176-805a-bead-ca7b4ccf20c6" class="numbered-list" start="4"><li>For the name input helpdesk, and same for user login name for the domain as we are creating a user for helpdesk support that will have same privileges as administrator user. Once done click next.</li></ol><figure id="14fc119e-9176-8077-8fe2-c4d3704824bc" class="image"><a href="image%2062.png"><img style="width:288px" src="image%2062.png"/></a></figure><p id="1e2c119e-9176-80c1-ba1e-e0b21521b712" class="">
+</p><hr id="1e2c119e-9176-8070-9075-fab66ef27aae"/><p id="1e2c119e-9176-802b-b2d3-f2e93dc5f1be" class="">
+</p><ol type="1" id="14fc119e-9176-800d-8a58-ff2108091445" class="numbered-list" start="5"><li>Next we input a password for the helpdesk user. I set the password to <strong>P@ssword123 </strong>as It’s easy to remember for me for this demonstration. </li></ol><figure id="14fc119e-9176-80c8-ac74-c89351a74a1c" class="image"><a href="image%2063.png"><img style="width:444.484375px" src="image%2063.png"/></a></figure><figure id="14fc119e-9176-802c-b423-f348811f1ac7" class="image"><a href="image%2064.png"><img style="width:444.484375px" src="image%2064.png"/></a></figure><ol type="1" id="14fc119e-9176-8074-837c-e4dacd8c2b9b" class="numbered-list" start="6"><li>Then go ahead and click finish once you have selected a password.</li></ol><p id="1e2c119e-9176-800f-83ea-d200eccdb307" class="">
+</p><hr id="1e2c119e-9176-80a7-bb5a-df1ad498dbfb"/><p id="1e2c119e-9176-80d5-a51d-d16509b85e6b" class="">
+</p><p id="14fc119e-9176-8095-887a-f3d4d4c530fb" class="">As you can see the helpdesk user has been added to the Users folder. </p><figure id="14fc119e-9176-80b8-af97-ec293eca8717" class="image"><a href="image%2065.png"><img style="width:560.984375px" src="image%2065.png"/></a></figure><figure id="14fc119e-9176-801d-9f96-ffca1c0b71d4" class="image"><a href="image%2066.png"><img style="width:560.96875px" src="image%2066.png"/></a></figure><p id="283c119e-9176-80fe-b610-d5ef9e2ad6f5" class="">
+</p><hr id="283c119e-9176-8040-819e-e59c60c01cd7"/><p id="283c119e-9176-80af-97aa-ff7c1158d0c8" class="">
+</p><p id="14fc119e-9176-80bd-8249-e1757defe2ff" class="">If we go ahead and click on helpdesk user, and Administrator and go onto Member Of tab on both side by side we can see they are both in the same user groups. This is because the helpdesk user is essentially a copy of the Administrator one. From this we can learn that the copy function within the Users folder in our AD domain is very useful to save us time when creating new users for specific purposes, with this example creating a user for helpdesk support as it would have taken us longer to create a new helpdesk user from scratch. It’s about working smarter not harder.</p><p id="25cc119e-9176-805e-aa54-ec1d0e3dfbc9" class=""><a href="4%20Setting%20a%20Static%20IP%20For%20Server%20156c119e9176801ba5cbc79eefeea080.html">4. Setting a Static IP For Server </a> </p><div id="14fc119e-9176-80b1-b838-d59f51c5fba5" class="column-list"><div id="156c119e-9176-8048-847d-d566835d5356" style="width:91.66666666666671%" class="column"><p id="156c119e-9176-801b-8c3d-c56e0232a682" class="">
+</p><p id="156c119e-9176-8077-9814-c167334e77a1" class="">
+</p><p id="156c119e-9176-80d2-9290-d5fda812405d" class="">
+</p><p id="156c119e-9176-80ab-ad42-f813e6cceca9" class="">
+</p><p id="156c119e-9176-8001-a357-da71dec8b99c" class="">
+</p><p id="156c119e-9176-80fd-9c4f-fd409074930c" class="">
+</p><p id="156c119e-9176-8025-80ef-e6902dbe69bf" class="">
+</p><p id="156c119e-9176-80cc-b35b-d73562090c4e" class="">
+</p><p id="156c119e-9176-807c-add4-fe6172a37509" class="">
+</p><p id="156c119e-9176-803e-82fe-d90aa67922b9" class="">
+</p><p id="156c119e-9176-809b-9ce3-d861e7b5f48f" class="">
+</p><p id="156c119e-9176-800e-8c90-d623293fe74a" class="">
+</p><p id="156c119e-9176-80fe-8560-c586c9f92c13" class="">
+</p><p id="156c119e-9176-80cc-97c7-e005eee90375" class="">
+</p><p id="156c119e-9176-805d-8950-e05c6c12e059" class="">
+</p><p id="156c119e-9176-80f4-8334-e86ee0c07a1b" class="">
+</p><p id="156c119e-9176-8048-adb1-cf41009a5c7b" class="">
+</p><p id="156c119e-9176-80ff-bca4-e67d2d6cccde" class="">
+</p><p id="156c119e-9176-8092-8181-c2b6c239c334" class="">
+</p><p id="156c119e-9176-800e-8b75-e581de68accd" class="">
+</p></div><div id="14fc119e-9176-8000-a32d-f948da3df58e" style="width:8.333333333333332%" class="column"><p id="14fc119e-9176-808c-98d0-c3d8ab067728" class="">
+</p><p id="14fc119e-9176-8084-a97a-de8dd8caf183" class="">
+</p><p id="14fc119e-9176-80a6-bec4-c355cfdf435a" class="">
+</p><p id="14fc119e-9176-8088-83dc-f44139fe7359" class="">
+</p><p id="14fc119e-9176-80db-be25-cfc741154eb0" class="">
+</p><p id="14fc119e-9176-80fb-840a-d02ded348849" class="">
+</p><p id="14fc119e-9176-80d8-b39d-e0079587905c" class="">
+</p><p id="14fc119e-9176-80f2-b004-f73646573dfc" class="">
+</p><p id="14fc119e-9176-806c-ba3b-ecf6513e3ac0" class="">
+</p><p id="14fc119e-9176-80d5-a5d4-d376d716cac3" class="">
+</p><p id="14fc119e-9176-8060-9eae-cb7cb82380cf" class="">
+</p><p id="14fc119e-9176-8051-ad31-f7a1db89e9f3" class="">
+</p><p id="14fc119e-9176-8089-8779-c38b6c15248d" class="">
+</p><p id="14fc119e-9176-8081-bdb8-dbf2ae5e2556" class="">
+</p><p id="14fc119e-9176-804b-9989-cd403b8ef5a2" class="">
+</p><p id="14fc119e-9176-805f-b987-fec67d114b03" class="">
+</p><p id="14fc119e-9176-808e-91db-fd64c5d4a6de" class="">
+</p><p id="14fc119e-9176-8085-a6bd-f01745e8b17d" class="">
+</p><p id="14fc119e-9176-8067-94e1-d9fd14c3ae6a" class="">
+</p><p id="14fc119e-9176-80e3-adcd-dd9c3fad5c11" class="">
+</p><p id="14fc119e-9176-8077-853c-dba194640f83" class="">
+</p><p id="14fc119e-9176-80f9-9f13-dec651b1eb26" class="">
+</p><p id="14fc119e-9176-80b0-ac36-f7b46946f6cc" class="">
+</p><p id="14fc119e-9176-8094-a27c-fd3d5e3b4903" class="">
+</p><p id="14fc119e-9176-8091-981f-ea515bce0a9a" class="">
+</p><p id="14fc119e-9176-801a-91f5-e287dcf2b45d" class="">
+</p><p id="14fc119e-9176-80c5-92af-d6738d0f730f" class="">
+</p><p id="14fc119e-9176-802f-aa67-db90160ded33" class="">
+</p><p id="14fc119e-9176-8020-a7fe-c38eadd6f608" class="">
+</p><p id="14fc119e-9176-8094-978d-f18a535edfa3" class="">
+</p><p id="14fc119e-9176-80ee-a719-df69d2cafb55" class="">
+</p><p id="14fc119e-9176-8006-8bb4-ee42d087aad4" class="">
+</p><p id="14fc119e-9176-8072-8ab1-fc88d7792d6f" class="">
+</p><p id="14fc119e-9176-8039-a097-ec8a4b3090be" class="">
+</p><p id="14fc119e-9176-80ec-87de-c77256799c17" class="">
+</p><p id="14fc119e-9176-805e-b10c-cb75d23e76a3" class="">
+</p><p id="14fc119e-9176-80d2-baf0-da59c6170704" class="">
+</p><p id="14fc119e-9176-80c1-9a38-e3d9f4feda8c" class="">
+</p><p id="14fc119e-9176-8028-8ee3-d90f90936fe4" class="">
+</p><p id="14fc119e-9176-80c6-b57f-da5bbefd8909" class="">
+</p><p id="14fc119e-9176-8022-9cb8-ce7af514d620" class="">
+</p><p id="14fc119e-9176-802c-b8e1-ef85a9801694" class="">
+</p><p id="14fc119e-9176-80c1-bfea-edd730203666" class="">
+</p><p id="14fc119e-9176-8058-acbc-ddd4d8966b7b" class="">
+</p><p id="14fc119e-9176-8067-995e-d322d10a1f41" class="">
+</p><p id="14fc119e-9176-80fe-8d8f-dee09ec34c59" class="">
+</p><p id="14fc119e-9176-8031-ae61-c6001a50051d" class="">
+</p><p id="14fc119e-9176-8057-963e-c7d18caf202d" class="">
+</p><p id="14fc119e-9176-803e-83c8-edb45f48613d" class="">
+</p><p id="14fc119e-9176-808b-8f52-c027d6f4e406" class="">
+</p><p id="14fc119e-9176-8095-bf61-d63ad0646fe7" class="">
+</p><p id="14fc119e-9176-807c-903f-c133d5559317" class="">
+</p><p id="14fc119e-9176-8088-9225-dce46ee9f633" class="">
+</p><p id="14fc119e-9176-80b1-8fa6-e2abe60153b8" class="">
+</p><p id="14fc119e-9176-802b-aa33-d42314477bc1" class="">
+</p><p id="14fc119e-9176-80f5-9803-c999b588dc6e" class="">
+</p><p id="14fc119e-9176-8059-bec2-ec6ffec32362" class="">
+</p><p id="14fc119e-9176-8032-a391-ee23c6b5087e" class="">
+</p><p id="14fc119e-9176-8034-8c1d-f3b27b12b43c" class="">
+</p><p id="14fc119e-9176-80eb-9fcf-cd75b97f8b2b" class="">
+</p><p id="14fc119e-9176-801a-96f6-fcdc894d4afe" class="">
+</p><p id="14fc119e-9176-8024-a906-fa84dc880ce8" class="">
+</p><p id="14fc119e-9176-80e8-b6af-c6770adbe2b8" class="">
+</p><p id="14fc119e-9176-805a-b324-dd041372e7fb" class="">
+</p><p id="14fc119e-9176-807a-9552-ca858362d442" class="">
+</p><p id="14fc119e-9176-8089-a4bf-dea056f35945" class="">
+</p><p id="14fc119e-9176-80b2-b28e-f3d5ad55d211" class="">
+</p><p id="14fc119e-9176-80ad-a2a7-fa6101613c55" class="">
+</p><p id="14fc119e-9176-8040-ab66-d1fa35eb6a5d" class="">
+</p><p id="14fc119e-9176-8095-991c-f9d79b18609e" class="">
+</p><p id="14fc119e-9176-80e7-8163-c7b8ebc2648b" class="">
+</p><p id="14fc119e-9176-801d-989b-e88ca107d900" class="">
+</p><p id="14fc119e-9176-8082-82c0-eab49b06f12c" class="">
+</p><p id="14fc119e-9176-80d2-b3a3-e47669329be8" class="">
+</p><p id="14fc119e-9176-807f-a2c7-edc6059523ac" class="">
+</p><p id="14fc119e-9176-8087-906f-d1e1c2976a92" class="">
+</p><p id="14fc119e-9176-802a-86db-fc47ab03ddfd" class="">
+</p><p id="14fc119e-9176-802e-837c-d9bd77b7455c" class="">
+</p><p id="14fc119e-9176-80a4-8c89-de26782a5a4d" class="">
+</p><p id="14fc119e-9176-80b0-aff4-fbd42b217edb" class="">
+</p><p id="14fc119e-9176-80cd-a3ce-d0f4bc8ac4f6" class="">
+</p><p id="14fc119e-9176-80d9-9d14-ff1203c89e1b" class="">
+</p></div></div><p id="285c119e-9176-8040-b3a7-d734b58cb383" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

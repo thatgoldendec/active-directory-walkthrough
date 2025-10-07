@@ -1,0 +1,750 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>10. Enforcing GPO - Disabling Task Manager, Logoff etc.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="27dc119e-9176-80e6-a8f0-c036c9a2c878" class="page sans"><header><h1 class="page-title">10. <strong>Enforcing GPO - Disabling Task Manager, Logoff etc.</strong></h1><p class="page-description"></p></header><div class="page-body"><p id="27dc119e-9176-8099-9ce2-cba27c3a7021" class=""><a href="https://youtu.be/tnRb58lQrNM?si=99Kipu6TrwMRocJM">https://youtu.be/tnRb58lQrNM?si=99Kipu6TrwMRocJM</a></p><p id="27dc119e-9176-80c2-97a1-dab0bb36d5d8" class="">In this walkthrough we will be covering group policy and how it’s implemented in a work environment, be going over how to make changes to tools such as task manager on windows through changing group policy rules to demonstrate the power of the changes which can be done using Group Policy Management.</p><p id="27dc119e-9176-805a-9d8d-c9e8d9660304" class="">
+</p><hr id="27dc119e-9176-8032-9742-ebd1cf2222d8"/><p id="27dc119e-9176-8025-a466-c017bdf20d7f" class="">
+</p><p id="27dc119e-9176-80c3-96f2-ebdfe2242d0f" class=""><span style="border-bottom:0.05em solid">Disabling Task Manager via Group Policy</span></p><ol type="1" id="27dc119e-9176-80a2-9b9f-e8532b2faaa2" class="numbered-list" start="1"><li>As usual spin up the virtual machines. On the Windows Server machine open up Server Manager &gt; Tools &gt; Group Policy Management.</li></ol><figure id="27dc119e-9176-8048-a02e-da78b49b344a" class="image"><a href="image%20308.png"><img style="width:547.34375px" src="image%20308.png"/></a></figure><p id="27dc119e-9176-80ca-88ab-fdf169ecfa0d" class="">
+</p><ol type="1" id="27dc119e-9176-8070-a452-e6e4fc081e07" class="numbered-list" start="2"><li>In the domain tree drop down to Group Policy Objects &gt; Right Click &gt; New.</li></ol><figure id="27dc119e-9176-80ba-b9c1-ebafa5e71888" class="image"><a href="image%20309.png"><img style="width:547.3295288085938px" src="image%20309.png"/></a></figure><p id="27dc119e-9176-80dd-a09a-db9bd0bf16de" class="">
+</p><ol type="1" id="27dc119e-9176-80fb-adb0-d1a2a0fa3078" class="numbered-list" start="3"><li>Call this Group Policy Object - Task Manager then click OK.</li></ol><figure id="27dc119e-9176-8096-9540-f2f576e63a91" class="image"><a href="image%20310.png"><img style="width:432px" src="image%20310.png"/></a></figure><p id="27dc119e-9176-80d9-b420-d90e03c61d6a" class="">
+</p><ol type="1" id="27dc119e-9176-80f2-8e36-e7752a9566ca" class="numbered-list" start="4"><li>Now drop down Group Policy Objects, then select Task Manager &gt; Delegation &gt; Add, now input the name for the user, in my example it’s Simon.</li></ol><figure id="27dc119e-9176-809e-b52b-cc2d28eb47b4" class="image"><a href="image%20311.png"><img style="width:547.35791015625px" src="image%20311.png"/></a></figure><p id="27dc119e-9176-80fc-a5ab-c6963cc49e6e" class="">
+</p><ol type="1" id="27dc119e-9176-801f-814c-e6077da076f8" class="numbered-list" start="5"><li>Click OK. Then leave the permission to Read &gt; OK.</li></ol><figure id="27dc119e-9176-80d1-bb5f-f0b1f855abcb" class="image"><a href="image%20312.png"><img style="width:417.9829406738281px" src="image%20312.png"/></a></figure><p id="27dc119e-9176-800f-8b52-f09ffc4e8fbb" class="">
+</p><ol type="1" id="27dc119e-9176-8062-9096-da86945b8f32" class="numbered-list" start="6"><li>Now on the left hand pane right click Task Manager &gt; Edit.</li></ol><figure id="27dc119e-9176-80f8-84bd-f8e182ecc433" class="image"><a href="image%20313.png"><img style="width:547.34375px" src="image%20313.png"/></a></figure><p id="27dc119e-9176-803b-aa83-d3b520373805" class="">
+</p><ol type="1" id="27dc119e-9176-80ae-9e8e-fe1482d77ba6" class="numbered-list" start="7"><li>Under User Configuration go to Policies &gt; Administrative Temp &gt; System &gt; Crtl+Alt+Del Options, then go to Remove Task Manager. </li></ol><figure id="27dc119e-9176-8097-a4ba-cfabeffabe39" class="image"><a href="image%20314.png"><img style="width:547.35791015625px" src="image%20314.png"/></a></figure><p id="27dc119e-9176-80ec-99e7-cdc174e6b5ba" class="">
+</p><ol type="1" id="27dc119e-9176-8043-b754-faebc915297c" class="numbered-list" start="8"><li>Now click Enabled to remove task manager for the end user. Click Apply, then OK.</li></ol><figure id="27dc119e-9176-8029-8a50-e8315cc9dff1" class="image"><a href="image%20315.png"><img style="width:547.34375px" src="image%20315.png"/></a></figure><p id="27dc119e-9176-8098-8683-fda98b742daa" class=""> </p><p id="27dc119e-9176-8083-b160-f647af9e1859" class="">Note: You can enable other removing features for the end user like I have done here to remove the option for them to change their password.</p><figure id="27dc119e-9176-802b-b7da-feca875223a1" class="image"><a href="image%20316.png"><img style="width:547.3295288085938px" src="image%20316.png"/></a></figure><p id="27dc119e-9176-809b-88ed-fe8b724a3687" class="">
+</p><ol type="1" id="27dc119e-9176-809c-97cf-cf9cf5ba0836" class="numbered-list" start="9"><li>Now exit to Group Policy Management and drag the Task Manager GPO (Group Policy Object) into the HR OU (Organisational Unit).</li></ol><figure id="27dc119e-9176-8046-a202-eeb51130bf2a" class="image"><a href="image%20317.png"><img style="width:547.3295288085938px" src="image%20317.png"/></a></figure><p id="27dc119e-9176-802e-b43b-d5cdd1d83601" class="">
+</p><ol type="1" id="27dc119e-9176-804d-b337-e3049fe1fa41" class="numbered-list" start="10"><li>As you can see if you click on the Task Manger GPO inside the HR OU, and go to the Delegation tab you can check to see what users it will apply to. Now right click Task Manager GPO, and click Enforced.</li></ol><figure id="27dc119e-9176-8020-91b4-eaf9d358266f" class="image"><a href="image%20318.png"><img style="width:547.34375px" src="image%20318.png"/></a></figure><p id="27dc119e-9176-8062-ac77-f87021cf1a80" class="">
+</p><hr id="27dc119e-9176-80de-a4c2-f6a7ddec7662"/><p id="27dc119e-9176-8033-921b-ff415b71f22d" class="">
+</p><ol type="1" id="27dc119e-9176-8026-8397-dde822dd1458" class="numbered-list" start="11"><li>To test if this has been done correctly switch to the User machine, open cmd and input <strong>gpupdate /force. </strong></li></ol><figure id="27dc119e-9176-801d-bc80-feec843d1e19" class="image"><a href="image%20319.png"><img style="width:547.34375px" src="image%20319.png"/></a></figure><p id="27dc119e-9176-8028-ae79-f0a8a4e66427" class="">
+</p><ol type="1" id="27dc119e-9176-8091-acc3-e3d8d6d38787" class="numbered-list" start="12"><li>Now if we go ahead and right click on the task bar to see if we can select task manager the option should be greyed out like so. It also should not be available if you Crtl+Alt+Del on the users system.</li></ol><figure id="27dc119e-9176-8079-8a9c-d77706f7be3c" class="image"><a href="image%20320.png"><img style="width:547.34375px" src="image%20320.png"/></a></figure><p id="27dc119e-9176-8075-90a3-d69748cb3f34" class="">
+</p><p id="27dc119e-9176-8005-8448-db1c16a7386c" class="">Note: Also if you disabled change password, when you Crtl+Alt+Del the option to change it will not be there as you can see from my example.</p><figure id="27dc119e-9176-806d-a1dc-ce9aed4d7a0a" class="image"><a href="image%20321.png"><img style="width:547.3295288085938px" src="image%20321.png"/></a></figure><p id="27dc119e-9176-8055-b611-dea10d3928cd" class="">
+</p><hr id="27dc119e-9176-80d0-982b-d30a35042214"/><p id="27dc119e-9176-8063-bcda-d094c154ce8e" class="">
+</p><ol type="1" id="27dc119e-9176-8052-928b-c1efe083657d" class="numbered-list" start="13"><li>If you open cmd on the user machine and type in the following command.<p id="280c119e-9176-8034-811b-e8cebfbbe557" class=""><em><strong>gpresult /r </strong></em></p><p id="280c119e-9176-800a-9746-f85096d045ef" class="">It will output what group policy applies to the user. As you can see from my screenshot it has under Applied Group Policy Objects Task Manager, which shows that the current policy that we have applied to the end user effects their use of Task Manager.</p><p id="280c119e-9176-8091-851a-c651d42dc9fa" class="">
+</p><figure id="280c119e-9176-805a-9eb7-f7797b8c2897" class="image"><a href="image%20322.png"><img style="width:517.3721313476562px" src="image%20322.png"/></a></figure></li></ol><p id="280c119e-9176-80f1-adc7-c5d5f10b9993" class="">
+</p><hr id="280c119e-9176-805c-8f59-f7b696e04571"/><p id="280c119e-9176-8061-9fab-ec857de268bb" class="">
+</p><ol type="1" id="280c119e-9176-80f5-bc19-f2a55f4c1418" class="numbered-list" start="14"><li>Even if we attempt to to open task manager via cmd it should be blocked, to test input the following command.<p id="280c119e-9176-8062-b518-c17cef62a7ad" class=""><em><strong>taskmgr</strong></em></p><p id="280c119e-9176-8026-85ff-c81f85a023d5" class="">As you can see from my example it comes up the following error when we try to open task manager on cmd.</p></li></ol><figure id="280c119e-9176-8095-9c44-e3159ac31e2a" class="image"><a href="image%20323.png"><img style="width:547.3295288085938px" src="image%20323.png"/></a></figure><p id="280c119e-9176-8057-966a-c3c4b1d4127d" class="">
+</p><hr id="280c119e-9176-80e5-87cd-cf5aeabe7a9c"/><p id="280c119e-9176-805b-abcf-c4514dec72c7" class="">
+</p><ol type="1" id="280c119e-9176-8096-a2c1-f403391032ee" class="numbered-list" start="15"><li>But if we open it on start menu, then open as administrator.</li></ol><figure id="280c119e-9176-8038-af56-eb4cdeb83939" class="image"><a href="image%20324.png"><img style="width:547.34375px" src="image%20324.png"/></a></figure><p id="280c119e-9176-80b4-9154-e9d6f56edb3c" class="">
+</p><hr id="280c119e-9176-801b-a64e-c6f422af5f16"/><p id="280c119e-9176-805f-a9cf-dc70b541f4b1" class="">
+</p><ol type="1" id="280c119e-9176-80d6-81c6-facc43003493" class="numbered-list" start="16"><li>Then login as the Server administrator.</li></ol><figure id="280c119e-9176-80af-bf3b-e5c3fb6bd8a9" class="image"><a href="image%20325.png"><img style="width:547.34375px" src="image%20325.png"/></a></figure><p id="280c119e-9176-8031-a9ac-ec53afa33c17" class="">
+</p><hr id="280c119e-9176-8040-a187-e0efd3967910"/><p id="280c119e-9176-8073-9e47-e50f2ae86571" class="">
+</p><ol type="1" id="280c119e-9176-80e7-aa89-c81bb982bd69" class="numbered-list" start="17"><li>And test the previous command to open task manager again (taskmgr) it should work. This is because we have elevated privilege as the Administrator.</li></ol><figure id="280c119e-9176-806b-8cf5-d48ef848eea1" class="image"><a href="image%20326.png"><img style="width:547.3295288085938px" src="image%20326.png"/></a></figure><p id="280c119e-9176-805e-9ca7-c63bc1840496" class="">
+</p><hr id="280c119e-9176-80f8-8ba8-cd4757a61f54"/><p id="280c119e-9176-80e6-9dba-e6862ec2816e" class=""><strong><span style="border-bottom:0.05em solid">Viewing Group Policy Results on Group Policy Management. </span></strong></p><ol type="1" id="280c119e-9176-800c-a286-e199a6736427" class="numbered-list" start="18"><li>Now if we jump to the Domain machine, and go to Group Policy Management under tools within Server Manager, then right click Group Policy Results like so, then open the Wizard.</li></ol><figure id="280c119e-9176-8040-9713-df1667017010" class="image"><a href="image%20327.png"><img style="width:547.34375px" src="image%20327.png"/></a></figure><p id="280c119e-9176-8072-b522-e8a9d2165d8b" class="">
+</p><hr id="280c119e-9176-8085-9e4d-d2f92d674369"/><p id="280c119e-9176-80f0-817a-de759c1bf58b" class="">
+</p><ol type="1" id="280c119e-9176-807a-a269-de9295ead204" class="numbered-list" start="19"><li>Click next till you reach Computer Selection, select Another computer, then Browse, followed by inputting the end users machine, in my case I called it USER.</li></ol><figure id="280c119e-9176-80e1-a0b9-e52ee2f067b0" class="image"><a href="image%20328.png"><img style="width:525px" src="image%20328.png"/></a></figure><figure id="280c119e-9176-8070-b36e-e41a125a6b00" class="image"><a href="image%20329.png"><img style="width:522.98291015625px" src="image%20329.png"/></a></figure><p id="280c119e-9176-8030-980b-ef72d6f99fbd" class="">
+</p><hr id="280c119e-9176-804e-b5b0-e53888ce3673"/><p id="280c119e-9176-8018-8d46-e1f6e52b1f6c" class="">
+</p><p id="280c119e-9176-8070-b360-ebc1d256ff08" class="">Note: If it comes up with the following error, go to both of the machines, open Windows Defender Firewall with Advanced Security make sure to enable WMI-IN for the Inbound Rules for both the Domain machine, and the end user running as administrator.</p><figure id="280c119e-9176-809f-b5ee-f07538177eb9" class="image"><a href="image%20330.png"><img style="width:525.9801025390625px" src="image%20330.png"/></a></figure><figure id="280c119e-9176-80fe-8ea8-f3de420bee52" class="image"><a href="image%20331.png"><img style="width:547.34375px" src="image%20331.png"/></a></figure><hr id="280c119e-9176-8083-8566-d46762cd241a"/><p id="280c119e-9176-80d2-9fa4-d2512b68ab4f" class="">
+</p><ol type="1" id="280c119e-9176-8022-a1b6-e3e218b6a04f" class="numbered-list" start="20"><li>Now select the end user from the following list, click Next &gt; Then Next again.</li></ol><figure id="280c119e-9176-80dc-b2ce-e170e0282359" class="image"><a href="image%20332.png"><img style="width:522.98291015625px" src="image%20332.png"/></a></figure><p id="280c119e-9176-80e5-a7f9-fdba9f9f49e0" class="">
+</p><hr id="280c119e-9176-80b2-adfd-fa55c302871c"/><p id="280c119e-9176-8021-9636-eebb1a08670a" class="">
+</p><ol type="1" id="280c119e-9176-8000-b8cb-e23cec4cb9c8" class="numbered-list" start="21"><li>Now it should generate a Group Policy report based on the end user that we have enforced with disabling Task Manager, and it was enforced by the Domain.</li></ol><figure id="280c119e-9176-803a-85a2-e28ea47e9a59" class="image"><a href="image%20333.png"><img style="width:547.34375px" src="image%20333.png"/></a></figure><p id="280c119e-9176-800c-8a1b-faa89d97ea8e" class="">
+</p><hr id="280c119e-9176-80e5-89bb-e278b975c8bc"/><p id="280c119e-9176-80f8-ac73-f65c3f38fd4e" class="">
+</p><p id="280c119e-9176-8024-829e-cb790d3a7c08" class="">Note: If you got to the Details tab you can look more in depth on the info of the policy rules that are applied on the end user.</p><figure id="280c119e-9176-80af-9f89-ddc4e9c03d1c" class="image"><a href="image%20334.png"><img style="width:547.34375px" src="image%20334.png"/></a></figure><p id="280c119e-9176-808b-91f1-caac787fca9e" class="">
+</p><hr id="280c119e-9176-8038-985d-ceaf4eccd85c"/><p id="280c119e-9176-8037-9857-e459b3dc6295" class="">
+</p><ol type="1" id="280c119e-9176-80a7-991d-c81ddd603410" class="numbered-list" start="22"><li>Another way to view policies that are applied on the end user is via Active Directory Users and Computers. This can be done by finding the end user, in my case I have called them Simon, then right clicking on him selecting the following.</li></ol><figure id="280c119e-9176-80de-b0a5-ffcbab327874" class="image"><a href="image%20335.png"><img style="width:547.34375px" src="image%20335.png"/></a></figure><p id="280c119e-9176-8046-ad2a-ca8c8f6794e1" class="">
+</p><hr id="280c119e-9176-800d-8e5c-c54a41c046a0"/><p id="280c119e-9176-80a7-9609-ee20ce9ce47a" class="">
+</p><ol type="1" id="280c119e-9176-8004-af86-ff9c0b02515b" class="numbered-list" start="23"><li>And the same as we did before via Group Policy Management we will select the users machine they are logged into, in my instance I have called the end users machine USER as it’s easier to remember.</li></ol><figure id="280c119e-9176-80e4-9f79-d86fb9773248" class="image"><a href="image%20336.png"><img style="width:526.9744262695312px" src="image%20336.png"/></a></figure><p id="280c119e-9176-8076-bbc5-cf67019cb725" class="">
+</p><hr id="280c119e-9176-80f2-9c49-c7e72fdab05c"/><p id="280c119e-9176-80ee-a851-f4f2babc56c3" class="">
+</p><ol type="1" id="280c119e-9176-8007-8662-fbd269909d29" class="numbered-list" start="24"><li>Now in our example you can also find info on the policies which have been enforced, in my case it’s Removing change Password from the lock screen, also disabling Task Manager.</li></ol><figure id="280c119e-9176-80fa-aa8a-dc626a1bd653" class="image"><a href="image%20337.png"><img style="width:547.3295288085938px" src="image%20337.png"/></a></figure><p id="280c119e-9176-80e9-8d6c-ca23e25dbfd2" class="">
+</p><hr id="280c119e-9176-8024-98e3-f76c604ec0d3"/><p id="280c119e-9176-807e-87ec-fb27c24eeb35" class=""><span style="border-bottom:0.05em solid">Conclusion.</span></p><p id="280c119e-9176-8017-81bf-e7bb0dbc6bc7" class="">In this walkthrough, we explored how Group Policy can be used to enforce administrative controls in a Windows domain environment. Using a virtual lab setup, we created and configured a custom Group Policy Object (GPO) to disable Task Manager and password change options for a specific user. We demonstrated how to:</p><p id="280c119e-9176-802c-a62c-c52749dd0143" class=""><br/>• 	Create and delegate a GPO using Group Policy Management<br/>• 	Apply user-specific restrictions under User Configuration<br/>• 	Link and enforce the GPO within an Organisational Unit (OU)<br/>• 	Verify policy application using gpupdate, gpresult, and Group Policy Results Wizard<br/>• 	Troubleshoot access and visibility using Active Directory Users and Computers<br/>• 	Confirm privilege-based exceptions by testing with elevated admin access</p><p id="280c119e-9176-808d-a85f-f04947b7c9e4" class=""><br/>This lab highlights the power of Group Policy in managing user experience and enforcing security policies across a domain — a key skill for IT support and system administration.</p><p id="280c119e-9176-8061-9c92-fc732ed49010" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

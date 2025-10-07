@@ -1,0 +1,770 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>11. Installing PDQ Deploy, Deploying PDQ, &amp; Software Packages</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="280c119e-9176-8048-bf88-e4fc90e15ec7" class="page sans"><header><h1 class="page-title">11. <strong>Installing PDQ Deploy, Deploying PDQ, &amp; Software Packages</strong></h1><p class="page-description"></p></header><div class="page-body"><p id="280c119e-9176-80ef-b627-f5a91bdfd376" class=""><a href="https://youtu.be/c1iq6M6HUw0?si=rvNrYPmBWGcaUhlZ">https://youtu.be/c1iq6M6HUw0?si=rvNrYPmBWGcaUhlZ</a></p><p id="280c119e-9176-8081-99a1-dd0bf88b4d95" class="">In this guide, we walk through installing PDQ Deploy, setting it up for remote software deployment, and pushing software packages on machines in our lab— streamlining IT management and boosting efficiency in domain-based setups.</p><p id="281c119e-9176-8037-9eff-c0e158a046d9" class="">Note: If you a brand new to IT like myself you will likely not use this in an entry role, but still useful to know for the future.</p><p id="281c119e-9176-80ef-9187-d5ed74e20964" class="">
+</p><hr id="281c119e-9176-8080-b8ce-e97b5989c630"/><p id="281c119e-9176-80f8-8d3c-d2dc2ca1bf84" class="">
+</p><ol type="1" id="281c119e-9176-8071-94ca-dfbf6c75e62a" class="numbered-list" start="1"><li>Start off my booting up the Domain machine as this walkthrough will be primarily server based stuff. Once you have booted in, on the virtual box window of the machine at the top under Devices go to Insert Guest Additional CD. The reason why we are installing this is to create a folder location to install PDQ.</li></ol><figure id="281c119e-9176-80f6-81c7-d82528fa0fdd" class="image"><a href="image%20338.png"><img style="width:583.3522338867188px" src="image%20338.png"/></a></figure><p id="281c119e-9176-80ce-8d8d-daa50b736002" class="">
+</p><hr id="281c119e-9176-80af-aa29-eaa969da5229"/><p id="281c119e-9176-80c2-9502-d6673076b6c5" class="">
+</p><ol type="1" id="281c119e-9176-807a-a009-faa9e3b08e1e" class="numbered-list" start="2"><li>What this will do is mount a virtual disc onto the virtual machine. If you go to file explorer now on the Domain machine &gt; This PC you will find it, now double click it.</li></ol><figure id="281c119e-9176-8098-8bd7-c46ba6527bcd" class="image"><a href="image%20339.png"><img style="width:583.3238525390625px" src="image%20339.png"/></a></figure><p id="281c119e-9176-803a-99ae-f9cf8e901aba" class="">
+</p><hr id="281c119e-9176-8057-b658-dbcee905188c"/><p id="281c119e-9176-80a0-a3a0-e3987eda8bb9" class="">
+</p><ol type="1" id="281c119e-9176-8092-9694-c9a6f51a7de2" class="numbered-list" start="3"><li>Now click on the following VBoxWindowsAdditions. It is recommended to close all other applications so make sure you do so before clicking next.. Once you have click Next.</li></ol><figure id="281c119e-9176-80ab-ab20-c6cc8d93b957" class="image"><a href="image%20340.png"><img style="width:583.3380737304688px" src="image%20340.png"/></a></figure><p id="281c119e-9176-8003-acd9-d5c0d980a3b7" class="">
+</p><hr id="281c119e-9176-80d3-b716-c2d77fe6c480"/><p id="281c119e-9176-8032-9a2b-ce8c507807d3" class="">
+</p><ol type="1" id="281c119e-9176-80cc-b03b-c86525dc5ab0" class="numbered-list" start="4"><li>Click Next till you reach Install screen, then click Install. After this it will require a reboot.</li></ol><figure id="281c119e-9176-80b9-8903-cfc1256cb1fd" class="image"><a href="image%20341.png"><img style="width:519.9715576171875px" src="image%20341.png"/></a></figure><p id="281c119e-9176-8042-9c10-cfafa685b9cf" class="">
+</p><p id="281c119e-9176-80a2-8dc7-f860e3f47179" class="">This application will allow us to share documents off the Virtual Machine. This will make it easier to say transfer files from the Domain Machine, to the one the end user is logged into for example.</p><p id="281c119e-9176-8076-ae90-c89c9e638df8" class="">
+</p><hr id="281c119e-9176-8095-8e59-fbf40dd91abb"/><p id="281c119e-9176-8078-966f-da6926073e86" class="">
+</p><ol type="1" id="281c119e-9176-80c4-a1ca-c6a3b5ce89ae" class="numbered-list" start="5"><li>Now at the bottom right hand corner of the virtual machine right click on the faded folder Icon and select the following.</li></ol><figure id="281c119e-9176-80af-b7cc-f2b42521ec57" class="image"><a href="image%20342.png"><img style="width:583.3380737304688px" src="image%20342.png"/></a></figure><p id="281c119e-9176-8014-9669-fb3c2a6c4771" class="">
+</p><hr id="281c119e-9176-8059-9d70-edded851524f"/><p id="281c119e-9176-80df-b9f7-c3da2cec214c" class="">
+</p><ol type="1" id="281c119e-9176-80e8-8315-f5ab580e4e26" class="numbered-list" start="6"><li>Now make a brand new folder, and find a good location you won’t forget about, and name it something easy to remember, In my example I’ve called it LabLayer Lab.</li></ol><figure id="281c119e-9176-80c0-8b3a-d93d844ce51d" class="image"><a href="image%20343.png"><img style="width:583.3238525390625px" src="image%20343.png"/></a></figure><p id="281c119e-9176-8005-b358-dc9f8db025c0" class="">
+</p><hr id="281c119e-9176-8076-8612-d92ca1d7f782"/><p id="281c119e-9176-8013-bad8-e1153c1b94ec" class="">
+</p><ol type="1" id="281c119e-9176-80f1-ad4e-dec2ed2e995f" class="numbered-list" start="7"><li>Select Auto-mount  &gt; OK.</li></ol><figure id="281c119e-9176-8020-abd7-e6f93bf3d04b" class="image"><a href="image%20344.png"><img style="width:304.98577880859375px" src="image%20344.png"/></a></figure><p id="281c119e-9176-80e4-bb11-e67197dbf25e" class="">
+</p><hr id="281c119e-9176-800e-8a5e-e4d57d58be32"/><p id="281c119e-9176-8059-aca0-d99a158aa5ca" class="">
+</p><ol type="1" id="281c119e-9176-80fc-8062-c5dfb7cb0976" class="numbered-list" start="8"><li>So now if you go to This PC inside the Domain machine you will see the folder under Network locations.</li></ol><figure id="281c119e-9176-80a8-9da6-c739fd8e18ff" class="image"><a href="image%20345.png"><img style="width:583.3522338867188px" src="image%20345.png"/></a></figure><p id="281c119e-9176-80ff-9608-e4f6a912ba3c" class="">This will give us the ability to add thing’s from outside the virtual box on our PC.</p><p id="281c119e-9176-809a-b0eb-fd28c5115d96" class="">
+</p><hr id="281c119e-9176-80d8-b5d2-c6e745e7ef19"/><p id="281c119e-9176-808b-8e7f-de3d48695d66" class="">
+</p><ol type="1" id="281c119e-9176-8087-ae17-ec9c71dfddb1" class="numbered-list" start="9"><li>Now make sure to remove disc on the bottom right location, and clicking the following.</li></ol><figure id="281c119e-9176-8087-b006-ffde94618f28" class="image"><a href="image%20346.png"><img style="width:313.9772644042969px" src="image%20346.png"/></a></figure><p id="281c119e-9176-80e5-84f4-d0fc792262fd" class="">
+</p><hr id="281c119e-9176-80b5-870d-dde03cefd271"/><p id="281c119e-9176-803f-ad08-c0a24a082aa1" class="">
+</p><ol type="1" id="281c119e-9176-80b3-ad60-c2bac849edff" class="numbered-list" start="10"><li>Now on you’re PC go to the following link - <a href="https://www.pdq.com/downloads/">https://www.pdq.com/downloads/</a> download PDQ Deploy. It will ask for an email to send download links for PDQ Deploy </li></ol><figure id="283c119e-9176-808d-a8c0-ed8a4706e183" class="image"><a href="image%20347.png"><img style="width:541.3494262695312px" src="image%20347.png"/></a></figure><p id="281c119e-9176-80c4-a7bd-eb12b96a9eb2" class="">
+</p><hr id="281c119e-9176-807f-b45c-da73162e32a7"/><p id="281c119e-9176-805a-b3d3-cab6091cec6b" class="">
+</p><ol type="1" id="281c119e-9176-80ac-b77d-c50ae4a67f54" class="numbered-list" start="12"><li>Now drag the download into our new shared folder that we created.</li></ol><figure id="281c119e-9176-8085-972c-ed5ba2edf5bd" class="image"><a href="image%20348.png"><img style="width:583.3380737304688px" src="image%20348.png"/></a></figure><p id="281c119e-9176-8038-a5a5-ee081ff3e38b" class="">
+</p><hr id="281c119e-9176-8079-82a3-f7f9157be339"/><p id="281c119e-9176-80cd-86be-f58ae2338e72" class="">
+</p><ol type="1" id="281c119e-9176-809f-a7db-c98407537066" class="numbered-list" start="13"><li>Now if we go back into our Domain machine inside the new shared folder it should be inside it. Now drag it onto the Desktop of the machine.</li></ol><figure id="281c119e-9176-80af-802d-ec4bdb903bfa" class="image"><a href="image%20349.png"><img style="width:583.3380737304688px" src="image%20349.png"/></a></figure><p id="281c119e-9176-806d-9e17-dabe50dafe36" class="">
+</p><hr id="281c119e-9176-8089-b51e-d1655c995b90"/><p id="281c119e-9176-8015-86eb-e0bb126bfd9f" class="">
+</p><ol type="1" id="281c119e-9176-802b-a02f-fb5f5b5f143c" class="numbered-list" start="14"><li>Go to the top tab of the Machine, inside Network Settings.</li></ol><figure id="281c119e-9176-80b2-9e56-c2b72fe41eb9" class="image"><a href="image%20350.png"><img style="width:583.3380737304688px" src="image%20350.png"/></a></figure><p id="281c119e-9176-805c-8a4e-e139397a2d3e" class="">
+</p><hr id="281c119e-9176-8060-9e01-fdb38cbac5d3"/><p id="281c119e-9176-805f-8d02-f48f02c82258" class="">
+</p><ol type="1" id="281c119e-9176-8083-b571-f0915b406e0d" class="numbered-list" start="15"><li>Now select Bridged Adapter.</li></ol><figure id="281c119e-9176-8074-ac1b-d7130540791e" class="image"><a href="image%20351.png"><img style="width:583.3522338867188px" src="image%20351.png"/></a></figure><p id="281c119e-9176-8028-bbc1-d8d24e1e7415" class="">
+</p><hr id="281c119e-9176-80f1-84c7-fe15b0cab8c4"/><p id="281c119e-9176-80ae-a501-e6740e44171d" class="">
+</p><ol type="1" id="281c119e-9176-801d-896f-c4d4cad0dc29" class="numbered-list" start="16"><li>Now inside the Domain machine go to Control Panel &gt; Under Network and Internet View network status and tasks &gt; Change adapter settings &gt; click on the adapter &gt; Properties &gt; IPv4.</li></ol><figure id="281c119e-9176-800a-bb2a-eeb8fffc7f8f" class="image"><a href="image%20352.png"><img style="width:583.3380737304688px" src="image%20352.png"/></a></figure><p id="281c119e-9176-80f6-9c47-fbff3320f10f" class="">
+</p><hr id="281c119e-9176-80b6-9cbd-ec33babdcdb9"/><p id="281c119e-9176-809d-8cc9-cc72e18b9502" class="">
+</p><ol type="1" id="281c119e-9176-809d-be68-c293099fcc9c" class="numbered-list" start="17"><li>Now we will change the following to make the Domain machine obtain an IP address from the DHCP. The reason we are doing this is because PDQ requires net framework 4.8 in order to install it on a computer, otherwise it will not work.</li></ol><figure id="281c119e-9176-800f-b2c2-d18a15679be0" class="image"><a href="image%20353.png"><img style="width:406.97442626953125px" src="image%20353.png"/></a></figure><p id="281c119e-9176-80fe-b80f-f1eab6866351" class="">
+</p><hr id="281c119e-9176-80d1-835b-d236a4c0ee92"/><p id="281c119e-9176-809d-9187-ea335c244fd3" class="">
+</p><ol type="1" id="281c119e-9176-8068-8845-fed3bd92e03a" class="numbered-list" start="18"><li>To test if it’s on the network open cmd, and ping 8.8.8.8, the DNS address for <a href="http://google.com">google.com</a> to see if we get a reply. If not use windows troubleshooting tool.</li></ol><figure id="281c119e-9176-8034-bb28-cc62b2589347" class="image"><a href="image%20354.png"><img style="width:547.3295288085938px" src="image%20354.png"/></a></figure><p id="281c119e-9176-8096-8ada-cc22e4f42352" class="">
+</p><hr id="281c119e-9176-80f5-b5d4-f6b59a5afe37"/><p id="283c119e-9176-807d-8898-cc84539bbb77" class="">
+</p><ol type="1" id="281c119e-9176-8054-856c-c329d5008937" class="numbered-list" start="19"><li>Now open PDQ  desktop Icon to begin the installation. Then click Finish when done.</li></ol><figure id="283c119e-9176-8040-9358-de14a4e96069" class="image"><a href="image%20355.png"><img style="width:502.9829406738281px" src="image%20355.png"/></a></figure><p id="283c119e-9176-80d2-a6a7-e92c0110c016" class="">
+</p><hr id="283c119e-9176-80f7-961b-e372ae2fb6d7"/><p id="283c119e-9176-8095-818a-e10d5352fe25" class="">
+</p><ol type="1" id="283c119e-9176-80c2-aff6-d96e55722334" class="numbered-list" start="20"><li>Once you have went through the installation process, and opened PDQ Deploy it should look something like this.</li></ol><figure id="283c119e-9176-8087-8900-dea48b6a2115" class="image"><a href="image%20356.png"><img style="width:546.335205078125px" src="image%20356.png"/></a></figure><p id="283c119e-9176-8094-9e7a-ed39e160ad5e" class="">
+</p><hr id="283c119e-9176-8040-8dca-fe3c2e8dc4e1"/><p id="283c119e-9176-801e-90c3-e03aa7aedd36" class="">
+</p><ol type="1" id="283c119e-9176-8003-a649-e6accb90c73a" class="numbered-list" start="21"><li>If you go to the Package Library tab it will show you software applications that you can use with PDQ to deploy.</li></ol><figure id="283c119e-9176-80e5-8417-cbcd1be28f44" class="image"><a href="image%20357.png"><img style="width:546.3494262695312px" src="image%20357.png"/></a></figure><p id="283c119e-9176-80ee-9a90-c5049a3c3aea" class="">Note: Since we are using the trial version lot’s of the applications will not be selectable.</p><p id="283c119e-9176-80e9-907a-c6b58e2f42a6" class="">
+</p><hr id="283c119e-9176-80f4-b87b-f931e224f29e"/><p id="283c119e-9176-80a9-b193-f9699e6b7c2a" class="">
+</p><ol type="1" id="283c119e-9176-8096-922c-cc121d927b52" class="numbered-list" start="22"><li>For practice we will test deploying Zoom Uninstaller on the Domain machine. First go to the search bar on the right hand side and search Zoom then right click the uninstall client and select As Standard Package.</li></ol><figure id="283c119e-9176-8049-aac2-c856471af254" class="image"><a href="image%20358.png"><img style="width:546.3494262695312px" src="image%20358.png"/></a></figure><p id="283c119e-9176-80fa-a276-cb87acea90bf" class="">
+</p><hr id="283c119e-9176-8081-bb54-e7db63f669af"/><p id="283c119e-9176-8074-9e5d-f39509550184" class="">
+</p><ol type="1" id="283c119e-9176-80e7-bbfc-eb4299fc3c5f" class="numbered-list" start="23"><li>On the left hand pane go to Packages, now right click on the Zoom Uninstall client and select Deploy Once.</li></ol><figure id="283c119e-9176-8020-9349-edc621584a9b" class="image"><a href="image%20359.png"><img style="width:546.3494262695312px" src="image%20359.png"/></a></figure><p id="283c119e-9176-8097-9c90-df7a1f86ea1d" class="">
+</p><hr id="283c119e-9176-80f3-9387-cd3a32e306b5"/><p id="283c119e-9176-8025-8966-ebf7ba1776a0" class="">
+</p><ol type="1" id="283c119e-9176-80e4-b46e-c4aafa43c9ef" class="numbered-list" start="24"><li>Now select Choose Targets &gt; Active Directory &gt; Computers.</li></ol><figure id="283c119e-9176-802a-a668-f3b5d0e47de0" class="image"><a href="image%20360.png"><img style="width:546.335205078125px" src="image%20360.png"/></a></figure><p id="283c119e-9176-80c2-b2c4-ca7758f63cff" class="">
+</p><hr id="283c119e-9176-80a2-868a-fba3577454d0"/><p id="283c119e-9176-80bd-9edf-d7c7cc3a0a10" class="">
+</p><ol type="1" id="283c119e-9176-80c1-9adc-d7ad943becf0" class="numbered-list" start="25"><li>Select SERVER22 machine as this is the one we are currently on and want to test, then the arrow to move it to the right to add to the target list. Then OK.</li></ol><figure id="283c119e-9176-8098-92eb-f1eaa8ebe879" class="image"><a href="image%20361.png"><img style="width:546.3494262695312px" src="image%20361.png"/></a></figure><figure id="283c119e-9176-8017-a574-f7cbbca2cdaf" class="image"><a href="image%20362.png"><img style="width:546.335205078125px" src="image%20362.png"/></a></figure><p id="283c119e-9176-809c-910d-f7e9e239d4c1" class="">
+</p><hr id="283c119e-9176-80ca-82f2-e59fc21f69d1"/><p id="283c119e-9176-806a-b6ba-f9d4ecd92223" class="">
+</p><ol type="1" id="283c119e-9176-80a4-9076-dc2c85b0e2ff" class="numbered-list" start="26"><li>Now click Deploy Now.</li></ol><figure id="283c119e-9176-80f5-8088-cb7e64fd5a98" class="image"><a href="image%20363.png"><img style="width:546.335205078125px" src="image%20363.png"/></a></figure><p id="283c119e-9176-8080-b1c1-dafd80871d54" class="">
+</p><hr id="283c119e-9176-80ad-955b-e37297c0228d"/><p id="283c119e-9176-801d-8caf-c6f2f6865fea" class="">
+</p><ol type="1" id="283c119e-9176-804d-a413-f10eb84b9416" class="numbered-list" start="27"><li>This should now begin installing the client onto the machine we targeted. If this machine had Zoom installed, it would have remotely Uninstalled the Zoom application.</li></ol><figure id="283c119e-9176-80f6-8b71-f7fd9faac984" class="image"><a href="image%20364.png"><img style="width:546.3494262695312px" src="image%20364.png"/></a></figure><p id="283c119e-9176-804d-b9dc-e845ce4c59c4" class="">
+</p><hr id="283c119e-9176-80cc-b956-ffa0ef39ad99"/><p id="283c119e-9176-8017-9ee3-ef2c8844cfc0" class="">
+</p><ol type="1" id="283c119e-9176-804a-8fd6-fd1261d72631" class="numbered-list" start="28"><li>Now that we are done with the PDQ demonstration we will go back into IPv4 settings like before and put back the static IP we had before.</li></ol><p id="283c119e-9176-804a-944c-f610f254737b" class=""><div class="indented"><p id="283c119e-9176-8025-b1b3-fd5f07b9dace" class=""><strong>IP</strong> - 10.1.10.2</p><p id="283c119e-9176-8074-a526-f65592284827" class=""><strong>Default Gateway</strong> - 10.1.10.1</p><p id="283c119e-9176-8092-a58b-e5555cc651e3" class=""><strong>Preferred DNS</strong> - 10.1.10.2</p><p id="283c119e-9176-8089-8eb5-ed789683483a" class=""><strong>Alternate DNS</strong> - 10.1.10.1</p><p id="283c119e-9176-80e5-970a-e1c3ec7ed6c2" class="">
+</p><p id="283c119e-9176-8071-9b40-eb95228f444a" class="">Once you have inputted the static information click ok.</p><figure id="283c119e-9176-809f-86c5-e9cacfcc214a" class="image"><a href="image%2073.png"><img style="width:576px" src="image%2073.png"/></a></figure></div></p><p id="283c119e-9176-809e-9671-ec9efd37c959" class="">
+</p><hr id="283c119e-9176-80e3-89a1-d24364c6afbd"/><p id="283c119e-9176-80d5-b04b-cbd3f232c5d3" class="">
+</p><ol type="1" id="283c119e-9176-8071-9b89-e4b7ee260b05" class="numbered-list" start="29"><li>Then to Devices &gt; Network &gt; Network Setting’s on VirtualBox, and return it to Host only adapter.</li></ol><figure id="283c119e-9176-8091-be9a-e488b34c6b8f" class="image"><a href="image%20365.png"><img style="width:541.335205078125px" src="image%20365.png"/></a></figure><p id="283c119e-9176-8031-81ff-f19fe8449590" class="">
+</p><hr id="283c119e-9176-80bc-8f8c-d6ba8ea1e420"/><p id="283c119e-9176-807d-8aef-d4a2c7a82af1" class="">
+</p><ol type="1" id="283c119e-9176-80f3-85be-ebf4e00a80c9" class="numbered-list" start="30"><li>Open cmd then ping the domain to test if it’s working.</li></ol><figure id="283c119e-9176-80e6-8619-c96e9af57e43" class="image"><a href="image%20366.png"><img style="width:541.335205078125px" src="image%20366.png"/></a></figure><p id="283c119e-9176-80dd-ad2e-d662f5223995" class="">
+</p><hr id="283c119e-9176-8070-858b-d675386c008b"/><p id="283c119e-9176-8021-8869-e637631daf6f" class="">
+</p><p id="283c119e-9176-8014-8064-cefffb5b3921" class="">This walkthrough guided you through installing PDQ Deploy in a virtual lab, setting up shared folders, configuring network settings, and deploying software remotely via Active Directory. By practicing with the Zoom Uninstaller package, you saw firsthand how PDQ simplifies remote management in domain environments.</p><p id="283c119e-9176-8047-bf41-fccf6ca64722" class=""><br/>Though not typically used in entry-level roles, this exercise builds foundational skills for future IT support work—especially in server and domain administration. Wrapping up with IP and adapter resets ensures your lab stays clean and ready for the next scenario.</p><p id="283c119e-9176-809d-9315-f92ad139c7a6" class="">
+</p><hr id="283c119e-9176-804f-8148-d3e0f599250d"/><p id="283c119e-9176-8066-bb70-ee44c0b67017" class=""><a href="12%20PDQ%20Inventory%20&amp;%20Hardware%20Inventory%20283c119e91768090ab4cdb5c4f8b5881.html">12. PDQ Inventory &amp; Hardware Inventory.</a> </p><p id="283c119e-9176-805f-b87a-c8f03eabfd2e" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

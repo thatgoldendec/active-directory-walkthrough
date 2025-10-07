@@ -1,0 +1,731 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>12. PDQ Inventory &amp; Hardware Inventory.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="283c119e-9176-8090-ab4c-db5c4f8b5881" class="page sans"><header><h1 class="page-title">12. PDQ Inventory &amp; Hardware Inventory.</h1><p class="page-description"></p></header><div class="page-body"><p id="283c119e-9176-80f4-8687-e22eb4f93078" class="">In this walkthrough, we’ll install <strong>PDQ Inventory </strong>on a domain-based lab machine and explore how to scan and review hardware details across connected devices. Whether you&#x27;re prepping for IT support or just building lab confidence, this guide shows how PDQ Inventory simplifies asset tracking and system diagnostics in real-world environments.</p><p id="283c119e-9176-80cc-ad50-d6b7a824d784" class="">
+</p><p id="283c119e-9176-8015-bcf8-dd9eea735d25" class=""><strong><span style="border-bottom:0.05em solid">Machines to start:</span></strong></p><ul id="283c119e-9176-8074-84ce-c1058d0df237" class="bulleted-list"><li style="list-style-type:disc">Windows Server Machine</li></ul><ul id="283c119e-9176-8027-a0ca-d37be8c506dd" class="bulleted-list"><li style="list-style-type:disc">End User Windows Pro Machine</li></ul><p id="283c119e-9176-8086-aed0-ff93a87ea7bb" class="">
+</p><hr id="283c119e-9176-80af-b7a3-cc7f60f4c5a6"/><p id="283c119e-9176-8010-83dc-dde81a3d18a4" class="">
+</p><ol type="1" id="283c119e-9176-80f4-8a32-f24953f17da3" class="numbered-list" start="1"><li>Similar to before go to the Download site for PDQ <a href="https://www.pdq.com/downloads/">https://www.pdq.com/downloads/</a>, and download trial for PDQ Deploy &amp; Inventory. It will ask for an email address where it will send download links for both PDQ Deploy, and PDQ Inventory. Make sure to click download PDQ Inventory as we will be using that this time around.</li></ol><figure id="283c119e-9176-80b3-96f1-cdc82b1316a8" class="image"><a href="image%20367.png"><img style="width:541.3494262695312px" src="image%20367.png"/></a></figure><p id="283c119e-9176-808c-9c63-f6c8dd4496a6" class="">
+</p><hr id="283c119e-9176-80c5-bb39-c8b7df39028e"/><p id="283c119e-9176-80c6-892a-fdd379c8bc40" class="">
+</p><ol type="1" id="283c119e-9176-809a-a59b-c0b3bcfda808" class="numbered-list" start="2"><li>Now drag the PDQ Inventory installer into the shared folder we setup before to transfer applications to our virtual machines from our host machine.</li></ol><figure id="283c119e-9176-8035-acd6-c1e8e4ab8475" class="image"><a href="image%20368.png"><img style="width:541.3494262695312px" src="image%20368.png"/></a></figure><p id="283c119e-9176-8004-9de0-f39528071fca" class="">
+</p><hr id="283c119e-9176-804f-9df5-c8a6f6873697"/><p id="283c119e-9176-8053-8c6e-dd154099d375" class="">
+</p><ol type="1" id="283c119e-9176-800d-998b-cdb8a82e6f66" class="numbered-list" start="3"><li>Run the Domain machine, go into File explorer, into the shared folder from the host machine, then drag the PDQ Inventory onto the desktop.</li></ol><figure id="283c119e-9176-804c-abea-ed560e1a39c9" class="image"><a href="image%20369.png"><img style="width:541.3494262695312px" src="image%20369.png"/></a></figure><figure id="283c119e-9176-8007-a7d7-c85a13f10f0c" class="image"><a href="image%20370.png"><img style="width:541.3494262695312px" src="image%20370.png"/></a></figure><p id="283c119e-9176-80fa-8bce-da8843c3a587" class="">
+</p><hr id="283c119e-9176-8029-8cfd-e9dfa807d52d"/><p id="283c119e-9176-80eb-bf68-f72bbe24bd60" class="">
+</p><ol type="1" id="283c119e-9176-8091-91f7-cf7268eff041" class="numbered-list" start="4"><li>Now open PDQ Inventory Installer to begin the installation. </li></ol><figure id="283c119e-9176-80f5-b88e-dcc96dfee54f" class="image"><a href="image%20371.png"><img style="width:502.9829406738281px" src="image%20371.png"/></a></figure><p id="283c119e-9176-80c3-ac27-eb0b0655cd56" class="">
+</p><hr id="283c119e-9176-80e8-9d71-d676ce9e3015"/><p id="283c119e-9176-8035-8fd5-fc6f1783477a" class="">
+</p><ol type="1" id="283c119e-9176-80d0-becb-d848ec39539c" class="numbered-list" start="5"><li>Once installed it should open. Admin password will likely be required. </li></ol><figure id="283c119e-9176-8099-980b-f80f9e6e9335" class="image"><a href="image%20372.png"><img style="width:541.3494262695312px" src="image%20372.png"/></a></figure><p id="283c119e-9176-80ec-9e3d-ecc110689aa0" class="">This application will not only allow us to remote into other systems, it will show what applications they have installed, including hardware components, and what OS/Version machines are running.</p><p id="283c119e-9176-80b9-8822-c91752dededb" class="">
+</p><hr id="283c119e-9176-808a-953c-f2b197d9220e"/><p id="283c119e-9176-801d-9921-da6421efad5f" class="">
+</p><ol type="1" id="283c119e-9176-80cd-b805-e9813aa1e883" class="numbered-list" start="6"><li>For my instance the User machine did not seem to appear under All Computers in PDQ Inventory. I went ahead to manually added it, to do that right click in anywhere in the white space under the domain machine listed &gt; Add Computers &gt; Active Directory - Browse by name.</li></ol><figure id="283c119e-9176-8083-92aa-e8228880a239" class="image"><a href="image%20373.png"><img style="width:541.3494262695312px" src="image%20373.png"/></a></figure><p id="283c119e-9176-8037-a0de-fb5bab0330bf" class="">
+</p><hr id="283c119e-9176-8000-8336-e210add0192c"/><p id="283c119e-9176-80d8-8db0-f7f003c7e0e7" class="">
+</p><ol type="1" id="283c119e-9176-805c-978f-d0777b00a741" class="numbered-list" start="7"><li>Now select the end users machine, and the following arrow to add into the Targets list. Once done click OK.</li></ol><figure id="283c119e-9176-8044-b64d-f84345720494" class="image"><a href="image%20374.png"><img style="width:541.335205078125px" src="image%20374.png"/></a></figure><figure id="283c119e-9176-8050-8964-f1bd099d982d" class="image"><a href="image%20375.png"><img style="width:541.335205078125px" src="image%20375.png"/></a></figure><p id="283c119e-9176-8039-ad52-d9da3ece8a56" class="">
+</p><hr id="283c119e-9176-8093-819b-c3b1926e0fef"/><p id="283c119e-9176-8046-b0c4-c1875f2050b2" class="">
+</p><ol type="1" id="283c119e-9176-8058-8282-e19d51e478bd" class="numbered-list" start="8"><li>It should take a couple of minutes to scan and establish a connection to the machine. Once done it should look like this indicating that the end users machine is online.</li></ol><figure id="283c119e-9176-807b-bb45-e4d1c6f3fbae" class="image"><a href="image%20376.png"><img style="width:541.335205078125px" src="image%20376.png"/></a></figure><p id="283c119e-9176-8089-9bdd-db8f7dfb4bb0" class="">
+</p><hr id="283c119e-9176-808b-9b26-eaa90be28dbe"/><p id="283c119e-9176-802d-b8b8-d54376588429" class="">
+</p><p id="283c119e-9176-80d7-b509-c8f6cabe4676" class="">You can look, and inspect different details of computers that are connected. We can do this in our example by right clicking the user machine, and going to Run Report which will show you different information you can inspect of the end users machine. Play around looking at the different report options and information the PDQ Inventory can show you.</p><figure id="283c119e-9176-80a2-bc62-ca584a8e7769" class="image"><a href="image%20377.png"><img style="width:541.3494262695312px" src="image%20377.png"/></a></figure><p id="283c119e-9176-802c-9ce1-db693894e1ce" class="">
+</p><hr id="283c119e-9176-8013-aca3-ee0890734a54"/><p id="283c119e-9176-802e-afe4-df39f7c1369d" class="">
+</p><p id="283c119e-9176-8094-84d0-f6ce56f438e6" class="">For example I can see what shared folders are mapped to the end users machine in my lab.</p><figure id="283c119e-9176-80a7-8099-eb72a149c9c2" class="image"><a href="image%20378.png"><img style="width:541.335205078125px" src="image%20378.png"/></a></figure><p id="283c119e-9176-804b-903a-fa4c68ab71bd" class="">
+</p><hr id="283c119e-9176-80e9-878a-e22339a5d8f7"/><p id="283c119e-9176-8029-b021-f24e82af0f8b" class="">
+</p><p id="283c119e-9176-80ae-9f1f-d301abe5d350" class="">This walkthrough showed how to install PDQ Inventory, connect lab machines, and scan for detailed system insights—from hardware specs to shared folders. Even if manual steps were needed to add devices, the process highlighted how PDQ Inventory streamlines asset tracking and remote diagnostics in a domain setup. A solid tool for building confidence in IT support workflows</p><p id="285c119e-9176-80e8-bb8e-cb522c0dc7bd" class="">
+</p><hr id="285c119e-9176-802a-88e9-e01038200005"/><p id="285c119e-9176-8028-836b-d8da6d3c4d6d" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

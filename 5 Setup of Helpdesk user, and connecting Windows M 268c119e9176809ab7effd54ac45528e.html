@@ -1,0 +1,791 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>5. Setup of Helpdesk user, and connecting Windows Machine to Domain.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="268c119e-9176-809a-b7ef-fd54ac45528e" class="page sans"><header><h1 class="page-title">5. Setup of Helpdesk user, and connecting Windows Machine to Domain.</h1><p class="page-description"></p></header><div class="page-body"><figure id="269c119e-9176-804e-ab31-ebd62a1fbaf6"><div class="source"><a href="https://www.notion.soundefined"></a></div></figure><p id="268c119e-9176-807b-a185-e90b9695443b" class=""><a href="https://youtu.be/Yoju609xENI?si=HqeLXzv8BfQ8XRmY">https://youtu.be/Yoju609xENI?si=HqeLXzv8BfQ8XRmY</a></p><p id="268c119e-9176-8038-a4b5-e932fe54f4f0" class="">This needs notes</p><p id="269c119e-9176-802b-8a98-c7949670fd7b" class="">Now on this walkthrough we will create a Windows 10 machine, but at this point we should have already created a Windows 10 machine, along with the Windows Server Machine so this should make it easier to setup another one. If for some reason you have not setup a Windows 10 machine refer to the following - <a href="1%20Setting%20up%20Virtual%20Boxes%20132c119e917680a0bd7cc737daac95f3.html">1. Setting up Virtual Boxes</a> </p><p id="283c119e-9176-80f5-b0f5-db674f0217f3" class="">
+</p><hr id="283c119e-9176-80c6-95fe-f1b67dca4509"/><p id="269c119e-9176-80bb-9d17-cc3ae38f409c" class="">
+</p><ol type="1" id="269c119e-9176-8046-8b48-e7c397c6d109" class="numbered-list" start="1"><li>Start off by right clicking the windows 10 machine we created before, and click clone.</li></ol><figure id="269c119e-9176-80f0-ab78-f6927b985084" class="image"><a href="image%2078.png"><img style="width:709.984375px" src="image%2078.png"/></a></figure><p id="269c119e-9176-808c-ae23-f35a836e8df2" class="">
+</p><hr id="269c119e-9176-80ef-9ef4-cb5efecea158"/><p id="269c119e-9176-80b6-b32d-d093c2ce8930" class="">
+</p><ol type="1" id="269c119e-9176-8010-877d-f7c801f10a2a" class="numbered-list" start="2"><li>Name it Windows Helpdesk, and leave the following settings as so then click clone.</li></ol><div id="269c119e-9176-80f3-86e1-e543d76dca86" class="column-list"><div id="269c119e-9176-8063-aa0c-d4f64b2e4406" style="width:50%" class="column"><figure id="269c119e-9176-80ae-93d3-c333579f1641" class="image"><a href="image%2079.png"><img style="width:331.984375px" src="image%2079.png"/></a></figure></div><div id="269c119e-9176-8080-8ed8-ef96b4231ea6" style="width:50%" class="column"><figure id="269c119e-9176-8087-93dd-c04d90377f33" class="image"><a href="image%2080.png"><img style="width:384px" src="image%2080.png"/></a></figure></div></div><p id="269c119e-9176-8021-bfb7-c081f981e2fe" class="">
+</p><hr id="269c119e-9176-80cd-809c-c217a086db8d"/><p id="269c119e-9176-8016-b105-f55f93f6d9f3" class="">
+</p><ol type="1" id="269c119e-9176-8006-aa16-c632d86cbb4f" class="numbered-list" start="3"><li>Now go ahead and start the machine.</li></ol><figure id="269c119e-9176-80c9-9c97-e0ef0f7c4232" class="image"><a href="image%2081.png"><img style="width:709.984375px" src="image%2081.png"/></a></figure><p id="269c119e-9176-8099-962f-f92b5f764b06" class="">
+</p><hr id="269c119e-9176-8003-b2ed-cff1456ff819"/><p id="269c119e-9176-800c-888b-d72d55ec566f" class="">
+</p><ol type="1" id="269c119e-9176-8090-8c16-c5c58d2047a3" class="numbered-list" start="4"><li>Once you have login go to go to the start menu and go to about PC, then select rename,</li></ol><figure id="269c119e-9176-802f-94fb-e4bf57dfbe58" class="image"><a href="image%2082.png"><img style="width:710px" src="image%2082.png"/></a></figure><figure id="269c119e-9176-80b7-81c8-f020e1bf4f20" class="image"><a href="image%2083.png"><img style="width:709.984375px" src="image%2083.png"/></a></figure><p id="269c119e-9176-80e8-9d89-de272ac58f50" class="">
+</p><hr id="269c119e-9176-80af-838b-cb9348497bd5"/><p id="269c119e-9176-801b-b4a8-eb0a60ac5b02" class="">
+</p><ol type="1" id="269c119e-9176-804b-882f-c49ac1e13e6a" class="numbered-list" start="5"><li>Once selected rename it to something like HELPDESK PC like I have done. The system will require a restart after this.</li></ol><figure id="269c119e-9176-8066-b9b8-f397d46e4fd4" class="image"><a href="image%2084.png"><img style="width:693.9630737304688px" src="image%2084.png"/></a></figure><p id="269c119e-9176-806b-b708-dffd6efeb400" class="">
+</p><p id="269c119e-9176-80b9-a9fe-f2d5f0c58e8b" class="">
+</p><hr id="269c119e-9176-8089-bc02-ecc6dccb5591"/><p id="269c119e-9176-8013-8108-f050f41e3c27" class="">
+</p><ol type="1" id="269c119e-9176-80a5-9329-cf47222339a1" class="numbered-list" start="6"><li>Once done it will go through the windows setup again, just dismiss, and don’t login with 365. Now go to file explorer, right click this PC, then manage.</li></ol><figure id="269c119e-9176-809d-b6e9-c573959367ec" class="image"><a href="image%2085.png"><img style="width:709.984375px" src="image%2085.png"/></a></figure><p id="269c119e-9176-8019-82a4-f99f70aea61a" class="">
+</p><hr id="269c119e-9176-80f8-b253-f284dbf2dd88"/><p id="269c119e-9176-80c2-8bbe-dd635cf6ddca" class="">
+</p><ol type="1" id="269c119e-9176-80b7-8bf3-eaee3d98eb2f" class="numbered-list" start="7"><li>Go into Local Users &amp; Groups &gt; Right Click On Administrator and click Properties.</li></ol><figure id="269c119e-9176-80a9-837c-f5b193a2534b" class="image"><a href="image%2086.png"><img style="width:709.984375px" src="image%2086.png"/></a></figure><p id="269c119e-9176-80db-bc4f-ca0d332c5f41" class="">
+</p><hr id="269c119e-9176-80f9-a5b3-c1ee09c07aa5"/><p id="269c119e-9176-80dc-a49b-c674fc11c85e" class="">
+</p><ol type="1" id="269c119e-9176-803e-ad68-f0368f352291" class="numbered-list" start="8"><li>Uncheck Account is disabled &gt; then hit apply.</li></ol><figure id="269c119e-9176-808a-8814-ee308a6dd981" class="image"><a href="image%2087.png"><img style="width:709.984375px" src="image%2087.png"/></a></figure><p id="269c119e-9176-80e2-8f11-e4f436a26587" class="">Note if the arrow is pointing down it means it’s disabled, if up it means it’s enabled the user.</p><hr id="269c119e-9176-80f3-9ed6-d0806b05cbd7"/><p id="269c119e-9176-8082-b637-eeb516a09714" class="">
+</p><ol type="1" id="269c119e-9176-80b8-a881-e60cc15b9e78" class="numbered-list" start="9"><li>Right click on Administrator again &gt; set password &gt; proceed.</li></ol><figure id="269c119e-9176-808d-87ec-ce1936f07f77" class="image"><a href="image%2088.png"><img style="width:709.96875px" src="image%2088.png"/></a></figure><p id="269c119e-9176-80eb-9000-d3ab4349e583" class="">
+</p><hr id="269c119e-9176-80a1-b84d-c48a1efaf46a"/><p id="269c119e-9176-801b-96d1-fef0d4a41207" class="">
+</p><ol type="1" id="269c119e-9176-8024-b8e4-f0c55ab70c86" class="numbered-list" start="10"><li>Set password to you’re default for this walkthrough, I’m using <strong>P@ssword123</strong></li></ol><figure id="269c119e-9176-80af-9fba-dcf63f1ee1ae" class="image"><a href="image%2089.png"><img style="width:480px" src="image%2089.png"/></a></figure><p id="269c119e-9176-80ab-b80b-d68a430a305d" class="">
+</p><hr id="269c119e-9176-80e8-810a-c6bb7e410dff"/><p id="269c119e-9176-8068-8614-f808b8b4592c" class="">
+</p><ol type="1" id="269c119e-9176-8059-a0ae-d7136bd31266" class="numbered-list" start="11"><li>Now right click start Icon &gt; and sign out.</li></ol><figure id="269c119e-9176-80be-9562-fcc8b1c6912d" class="image"><a href="image%2090.png"><img style="width:709.984375px" src="image%2090.png"/></a></figure><p id="269c119e-9176-80de-b812-fbfc67edd7b3" class="">
+</p><hr id="269c119e-9176-80ff-a3e0-f399220a0562"/><p id="269c119e-9176-8010-a5ee-c82aa0d53d3b" class="">
+</p><ol type="1" id="269c119e-9176-8029-8544-cb95e174c404" class="numbered-list" start="12"><li>On sign in it should have Administrator below user. Click on Administrator, and sign in.</li></ol><figure id="269c119e-9176-80e6-b098-de75b495e82e" class="image"><a href="image%2091.png"><img style="width:709.984375px" src="image%2091.png"/></a></figure><p id="269c119e-9176-8043-a600-c34521ca4aa3" class="">
+</p><hr id="269c119e-9176-80e5-964f-cdaa96a4937b"/><p id="269c119e-9176-80d5-9fb0-c5a325124ddf" class="">
+</p><ol type="1" id="269c119e-9176-805c-a27d-e63b38c71360" class="numbered-list" start="13"><li>When you reach the desktop after setup process open file explorer, right This PC, and into manage again.</li></ol><figure id="269c119e-9176-8043-9def-e67fe0f7cff1" class="image"><a href="image%2092.png"><img style="width:709.984375px" src="image%2092.png"/></a></figure><p id="269c119e-9176-80db-9bbd-e96adbf0565b" class="">Note we have not joined the domain yet, these accounts we are dealing with are local based, not domain based as of yet in this walkthrough. It is an Important distinction to keep in mind.</p><hr id="269c119e-9176-80ea-9a64-ec207b6ca5ce"/><p id="269c119e-9176-80af-8091-ce8349823601" class="">
+</p><ol type="1" id="269c119e-9176-8014-bfd8-c1db46359073" class="numbered-list" start="14"><li>Go into Local Users &amp; Groups &gt; Users and go ahead and remove the user account as it’s no longer needed.</li></ol><figure id="269c119e-9176-80c3-885c-c4024f6e40fe" class="image"><a href="image%2093.png"><img style="width:709.984375px" src="image%2093.png"/></a></figure><p id="269c119e-9176-802c-b5f9-efe71bf3709f" class="">
+</p><hr id="269c119e-9176-80f3-87ca-d2ecfb2f05bd"/><p id="269c119e-9176-80c0-95b9-d8dfdb2aefbd" class="">
+</p><ol type="1" id="269c119e-9176-80f6-a9f3-f061e682f2b4" class="numbered-list" start="15"><li>Go ahead and sign out from the start menu.</li></ol><figure id="269c119e-9176-8053-a821-f82028b1c49d" class="image"><a href="image%2094.png"><img style="width:709.984375px" src="image%2094.png"/></a></figure><p id="269c119e-9176-8052-866e-fcca33bf7d06" class="">As we can see the local user of this machine is Administrator. Once we connect to our Domain running on our windows server machine this will look a little different. For now make sure that the windows server machine is running also before we continue from this point on.</p><p id="269c119e-9176-8075-b36b-e1db8ed857ea" class="">
+</p><hr id="269c119e-9176-80c0-a4ab-fc4d4a226a6f"/><p id="269c119e-9176-80e6-ab52-fd4a3faea20a" class="">
+</p><ol type="1" id="269c119e-9176-80f5-b2d6-f65648dfd19e" class="numbered-list" start="16"><li>Now  since this windows 10 machine we have been working on will be for an IT Helpdesk user we must make sure they have access to the essential tools to do their job. To do that go to start menu and type in <strong>Manage optional features.</strong></li></ol><figure id="269c119e-9176-80ac-b651-f3e44870703b" class="image"><a href="image%2095.png"><img style="width:709.984375px" src="image%2095.png"/></a></figure><p id="269c119e-9176-8091-9d1e-f8e8d4ce3e7e" class="">
+</p><hr id="269c119e-9176-8009-ae72-d3c6ca24e3b1"/><p id="269c119e-9176-80df-8bd4-c53b0bc82992" class="">
+</p><ol type="1" id="269c119e-9176-800d-bcf5-c9a7adfe1748" class="numbered-list" start="17"><li>Click Add a feature.</li></ol><figure id="269c119e-9176-8078-887a-cf54930192d3" class="image"><a href="image%2096.png"><img style="width:709.984375px" src="image%2096.png"/></a></figure><p id="269c119e-9176-80ad-afe6-ff2b705046e6" class="">
+</p><hr id="269c119e-9176-8007-af9b-d08e9df38c5f"/><p id="269c119e-9176-8070-b414-d5bc59d67ae4" class="">
+</p><ol type="1" id="269c119e-9176-80a2-b824-c457f98a0de8" class="numbered-list" start="18"><li>Input RSAT, and select the following tools listed:-</li></ol><ul id="269c119e-9176-8029-9e8b-edfbba1b85dc" class="bulleted-list"><li style="list-style-type:disc">RSAT: Active Directory Certificate Services Tools</li></ul><ul id="269c119e-9176-8066-aa90-d2dd8effdde2" class="bulleted-list"><li style="list-style-type:disc">RSAT: Active Directory Domain Services and Lightweight Directory Services</li></ul><ul id="269c119e-9176-80d3-9794-df06b8280912" class="bulleted-list"><li style="list-style-type:disc">RSAT: DHCP Server Tools</li></ul><ul id="269c119e-9176-8027-9dd9-c7963c4432d8" class="bulleted-list"><li style="list-style-type:disc">RSAT: DNS Server Tools</li></ul><ul id="269c119e-9176-8084-be65-fd06522d5116" class="bulleted-list"><li style="list-style-type:disc">RSAT: Group Policy Management Tools</li></ul><ul id="269c119e-9176-8091-85b5-c07d3a52a91e" class="bulleted-list"><li style="list-style-type:disc">RSAT: Remote Desktop Services Tools</li></ul><ul id="269c119e-9176-80a9-8f20-fe626ae27f66" class="bulleted-list"><li style="list-style-type:disc">RSAT: Server Manager</li></ul><p id="269c119e-9176-809d-8e16-dbea0119c215" class="">Make sure you select the right ones from the list above, then hit add, they should then install.</p><figure id="269c119e-9176-80b3-8bfc-fbff9881ad31" class="image"><a href="image%2097.png"><img style="width:709.96875px" src="image%2097.png"/></a></figure><p id="269c119e-9176-809a-bfb0-df16a9ccdc06" class="">
+</p><p id="269c119e-9176-8025-ac7e-c0b81298ccc7" class="">If done correctly you should see a new folder on the start menu under <strong>W</strong> added called Windows Administrative Tools</p><figure id="269c119e-9176-80d6-b7a0-e95db08729f5" class="image"><a href="image%2098.png"><img style="width:709.984375px" src="image%2098.png"/></a></figure><p id="269c119e-9176-80ac-ae69-d5da7118d4c2" class="">After this it might be worth resetting the system to make sure these new tools apply properly.</p><p id="269c119e-9176-80d2-a96b-da996be5f10e" class="">
+</p><p id="269c119e-9176-80b3-963c-f141b5d72c77" class="">Note: For interviews they might ask something along the lines of “<em>What tool can you add on you’re computer that will allow you access to active directory users &amp; computers?” </em>Answer &gt; RSAT Tools.</p><p id="283c119e-9176-805a-a54c-f9d385ba5790" class="">
+</p><hr id="269c119e-9176-80db-b9dd-f64605724ed5"/><p id="283c119e-9176-80ca-9736-cb9d41e96edd" class="">
+</p><ol type="1" id="269c119e-9176-8098-b5c9-fb362e3759a9" class="numbered-list" start="20"><li>Go to the server machine, open up CMD and input ipconfig, and take note of the server machines IP address which is <strong>10.1.10.2</strong></li></ol><figure id="269c119e-9176-8068-a5b3-dfa13bf86a21" class="image"><a href="image%2099.png"><img style="width:709.984375px" src="image%2099.png"/></a></figure><p id="269c119e-9176-8075-9a18-c6278435d86f" class="">
+</p><p id="269c119e-9176-80ae-b3eb-eeb5e37abf14" class="">
+</p><hr id="269c119e-9176-80f5-91e3-e1affb24f01d"/><p id="269c119e-9176-80a9-90a2-c3176be0a026" class="">
+</p><ol type="1" id="269c119e-9176-8062-aa87-c2d5df998b96" class="numbered-list" start="21"><li>Now open the helpdesk machine, open file explorer, then right click This PC, and click on properties.</li></ol><figure id="269c119e-9176-80ca-ae73-d6f8b35ab211" class="image"><a href="image%20100.png"><img style="width:709.984375px" src="image%20100.png"/></a></figure><p id="269c119e-9176-80b3-a869-c0150419ad5b" class="">
+</p><hr id="269c119e-9176-80ae-b1dd-d0c0f5b0c805"/><p id="269c119e-9176-80d3-b91f-c9a70597a509" class="">
+</p><ol type="1" id="269c119e-9176-8053-b1ca-f2adc2e58e15" class="numbered-list" start="22"><li>Now go ahead and rename the helpdesk machine to HELPDESK-PC. In my example I have already done this, once done the system will restart.</li></ol><figure id="269c119e-9176-8083-9ad4-cb1a074b8ea5" class="image"><a href="image%20101.png"><img style="width:709.96875px" src="image%20101.png"/></a></figure><p id="269c119e-9176-801f-a0a6-d6d140eba347" class="">
+</p><hr id="269c119e-9176-806c-b6f1-f3a2fa799cbe"/><p id="269c119e-9176-802a-b53d-ed257e169c6c" class="">
+</p><ol type="1" id="269c119e-9176-8039-b96f-cfc1f4425c1c" class="numbered-list" start="23"><li>Once the Helpdesk system has restarted open up edge, install Google Chrome, and also TeamViewer as we will use them later in this walkthrough series. These can be found by simply searching Chrome on the Edge browser, and also TeamViewer both free.</li></ol><div id="269c119e-9176-804a-82df-e6ed5a14aee0" class="column-list"><div id="269c119e-9176-8070-856a-faa1f737ebb7" style="width:50%" class="column"><figure id="269c119e-9176-807f-898d-ec5660d8b47a" class="image"><a href="image%20102.png"><img style="width:709.96875px" src="image%20102.png"/></a></figure></div><div id="269c119e-9176-80cc-9a6a-db4ebe1046fc" style="width:50%" class="column"><figure id="269c119e-9176-80cb-9500-efc3d76a15f3" class="image"><a href="image%20103.png"><img style="width:331.984375px" src="image%20103.png"/></a></figure></div></div><p id="269c119e-9176-8080-994e-e860c320ec6c" class="">
+</p><hr id="269c119e-9176-803e-a7e2-ef7bd1732be2"/><p id="269c119e-9176-80b2-9ff9-db300ae1d8b3" class="">
+</p><ol type="1" id="269c119e-9176-804e-a478-e9dee86d6dd8" class="numbered-list" start="24"><li>Open start menu, input default apps and scroll down to web browser where you see Edge, change this to Chrome.</li></ol><figure id="269c119e-9176-80cc-ba8d-e18b6d3dc07f" class="image"><a href="image%20104.png"><img style="width:709.96875px" src="image%20104.png"/></a></figure><p id="269c119e-9176-808e-8cd7-d146e63524e3" class="">
+</p><hr id="269c119e-9176-80fa-852b-e3ace9fd6b55"/><p id="269c119e-9176-80da-9460-f560880aaf8b" class="">
+</p><h3 id="269c119e-9176-80fc-b0a4-ea9029dc0b37" class=""><strong><span style="border-bottom:0.05em solid">Adding the Helpdesk Machine to the Domain</span></strong></h3><p id="269c119e-9176-80b9-a312-dd190d2187bd" class="">Now we are going to actually add this helpdesk machine to the Windows Domain. On the Helpdesk machine go ahead and open up cmd, and try to ping the Server IP address. As you can see it will appear Request timed out, this means that put simply our helpdesk machine can’t reach the Windows Server Machine.</p><figure id="269c119e-9176-802f-92c9-c84cd97b0ed0" class="image"><a href="image%20105.png"><img style="width:709.984375px" src="image%20105.png"/></a></figure><p id="269c119e-9176-8000-be33-d433eedcaac9" class="">
+</p><hr id="269c119e-9176-806d-b402-d7a88f251e2e"/><p id="269c119e-9176-80de-bf85-c1dbae4be653" class="">
+</p><ol type="1" id="269c119e-9176-80ab-953b-ff9df1bd795d" class="numbered-list" start="25"><li>To sort this we will go into the start menu, then go to Control Panel.</li></ol><figure id="269c119e-9176-80f8-a3a6-d1a8df3ea00f" class="image"><a href="image%20106.png"><img style="width:709.984375px" src="image%20106.png"/></a></figure><p id="269c119e-9176-8008-8440-e38580a49c0c" class="">
+</p><hr id="269c119e-9176-80c4-8967-de018270dc47"/><p id="269c119e-9176-804a-a420-f24923670810" class="">
+</p><ol type="1" id="269c119e-9176-8054-bad4-d7553b278577" class="numbered-list" start="26"><li>Under <span style="border-bottom:0.05em solid">Networking and Sharing Centre</span> click <span style="border-bottom:0.05em solid">View network status and tasks</span></li></ol><figure id="269c119e-9176-804b-aa2c-c37d1af25a61" class="image"><a href="image%20107.png"><img style="width:709.984375px" src="image%20107.png"/></a></figure><p id="269c119e-9176-8009-b13b-d38dd304e621" class="">
+</p><hr id="269c119e-9176-803f-b0ee-d46ec1dafca9"/><p id="269c119e-9176-80c1-9baf-c3fe3bf8af88" class="">
+</p><ol type="1" id="269c119e-9176-8062-a8a1-c7542d84cfea" class="numbered-list" start="27"><li>Go to Change adapter settings</li></ol><figure id="269c119e-9176-80e5-a8c2-d23b7d9537f1" class="image"><a href="image%20108.png"><img style="width:709.984375px" src="image%20108.png"/></a></figure><p id="269c119e-9176-807b-af5d-d4132ea99f97" class="">
+</p><hr id="269c119e-9176-8078-9c0f-f8d1ae481d9b"/><p id="269c119e-9176-80e8-bd07-c51472b719b9" class="">
+</p><ol type="1" id="269c119e-9176-801d-bae5-ee8b45954eae" class="numbered-list" start="28"><li>Right click on the network adapter and select <span style="border-bottom:0.05em solid">Properties.</span></li></ol><figure id="269c119e-9176-805e-bbff-e0846b652d6e" class="image"><a href="image%20109.png"><img style="width:709.984375px" src="image%20109.png"/></a></figure><p id="269c119e-9176-8028-90d0-f8a52acb4188" class="">
+</p><hr id="269c119e-9176-8083-9f3e-c87f151129c5"/><p id="269c119e-9176-80a6-816d-ead824d435ad" class="">
+</p><ol type="1" id="269c119e-9176-8089-ba14-da8e66a6d7e9" class="numbered-list" start="29"><li>Then into IPv4 Settings.</li></ol><figure id="269c119e-9176-8055-8653-ed8bca2306f0" class="image"><a href="image%20110.png"><img style="width:365.9801025390625px" src="image%20110.png"/></a></figure><p id="269c119e-9176-80d1-b5c6-ce0c41c9f796" class="">
+</p><hr id="269c119e-9176-8006-9419-de87260fe689"/><p id="269c119e-9176-809a-8828-f9e111141698" class="">
+</p><ol type="1" id="269c119e-9176-80d2-8e74-f8429bc571d8" class="numbered-list" start="30"><li>Like before with the server machine we will set this machine to a static IP, change the settings to the following.</li></ol><ul id="269c119e-9176-801f-90ae-ca2095606eb8" class="bulleted-list"><li style="list-style-type:disc">IP: 10.1.10.3</li></ul><ul id="269c119e-9176-80a6-9be8-d39c5eb737db" class="bulleted-list"><li style="list-style-type:disc">Gateway: 10.1.10.1</li></ul><ul id="269c119e-9176-80f7-b281-ddd0e95cc439" class="bulleted-list"><li style="list-style-type:disc">Preferred DNS: 10.1.10.2</li></ul><ul id="269c119e-9176-8085-92fa-d6fc9cb6f207" class="bulleted-list"><li style="list-style-type:disc">Alternate DNS: 10.1.10.1</li></ul><p id="283c119e-9176-8091-9c04-ef1e95fb4113" class="">Once done click OK.</p><figure id="269c119e-9176-80c5-9d42-e7c63e0ea65a" class="image"><a href="image%20111.png"><img style="width:402.9829406738281px" src="image%20111.png"/></a></figure><p id="269c119e-9176-80cd-88ac-d2ce76cf3548" class="">
+</p><hr id="269c119e-9176-80b7-8b8b-c0ff726d1623"/><p id="269c119e-9176-8019-adeb-eff15c597360" class="">
+</p><ol type="1" id="269c119e-9176-800c-b118-f749a12b68ad" class="numbered-list" start="31"><li>Now before we try to test ping to the Server Machine go to the top tab of the Helpdesk machine, and go into Settings under the Machine tab.</li></ol><figure id="269c119e-9176-8006-8319-cdf3f5322f7f" class="image"><a href="image%20112.png"><img style="width:348.9772644042969px" src="image%20112.png"/></a></figure><p id="269c119e-9176-803a-97b6-ed166c25b544" class="">
+</p><hr id="269c119e-9176-8084-b3c8-d7896bd90d79"/><p id="269c119e-9176-804d-9f81-d2f0fe16a5f0" class="">
+</p><ol type="1" id="269c119e-9176-800b-960b-f448f20ea248" class="numbered-list" start="32"><li>Go to the network tab, and change to Host-only Adapter like so.</li></ol><p id="269c119e-9176-804f-8a3a-d01223ebb151" class="">
+</p><figure id="269c119e-9176-800a-b7fb-e243e8d95519" class="image"><a href="image%20113.png"><img style="width:646.9744262695312px" src="image%20113.png"/></a></figure><p id="269c119e-9176-804f-83b7-c4a9e2b254b0" class="">
+</p><hr id="269c119e-9176-80e0-ac1b-c9d0166f3b7e"/><p id="269c119e-9176-8085-9d75-c14d46b939c8" class="">
+</p><ol type="1" id="269c119e-9176-8092-bf60-ce373de63497" class="numbered-list" start="33"><li>Once done like before try to ping the Server Machine IP on the Helpdesk machine to see if we can reach it, at this point it should hopefully work if done correctly.</li></ol><figure id="269c119e-9176-80f0-89f7-edf5c3dd3998" class="image"><a href="image%20114.png"><img style="width:492.9687194824219px" src="image%20114.png"/></a></figure><p id="269c119e-9176-8026-830f-c47dd0fef4b1" class="">With this we have now shown we can send data to the Server Machine where the Domain resides, now we will go ahead and attempt to connect to the Windows Domain.</p><p id="269c119e-9176-801c-bb61-dabf4b9cbc71" class="">
+</p><hr id="269c119e-9176-8017-9efc-e5a584f20353"/><p id="269c119e-9176-8063-b6d7-c9de6978cf11" class="">
+</p><ol type="1" id="269c119e-9176-8015-be0e-c9d59ba9e6de" class="numbered-list" start="34"><li>Go to the start menu on the Helpdesk machine and search advanced system settings, open the following.</li></ol><figure id="269c119e-9176-801a-9189-d759a58e9d13" class="image"><a href="image%20115.png"><img style="width:709.984375px" src="image%20115.png"/></a></figure><p id="269c119e-9176-80eb-91e0-e9a11bb920af" class="">
+</p><hr id="269c119e-9176-80c8-ac7b-d8946158a29b"/><p id="269c119e-9176-80e8-a128-c224057b8420" class="">
+</p><ol type="1" id="269c119e-9176-8023-b646-cfd9823b3119" class="numbered-list" start="35"><li>Select Computer name, then Change.</li></ol><figure id="269c119e-9176-803d-9d2c-d34591d92f70" class="image"><a href="image%20116.png"><img style="width:415.9801025390625px" src="image%20116.png"/></a></figure><p id="269c119e-9176-8059-aec3-f1905ac5cedc" class="">
+</p><hr id="269c119e-9176-80ae-b197-c223e8087bb0"/><p id="269c119e-9176-80cd-99da-d31b8e6c31f3" class="">
+</p><ol type="1" id="269c119e-9176-8005-a1e8-c955bfa0b87a" class="numbered-list" start="36"><li>Now check Domain, and input the address of you’re domain, mines is dec.local, then hit ok.</li></ol><figure id="269c119e-9176-8067-ae1b-c39e7039038e" class="image"><a href="image%20117.png"><img style="width:335.9801025390625px" src="image%20117.png"/></a></figure><p id="269c119e-9176-8098-9eb4-ecd48771883a" class="">
+</p><hr id="269c119e-9176-8086-a744-c7daae06034d"/><p id="269c119e-9176-8071-8aa8-f71191ebf787" class="">
+</p><ol type="1" id="269c119e-9176-8040-baba-d2e64b4a6f04" class="numbered-list" start="37"><li>Now use the Windows Domain Administrator login for the windows server machine to connect to it, then click OK.</li></ol><figure id="269c119e-9176-8086-82a1-de0ef7e9f1b3" class="image"><a href="image%20118.png"><img style="width:464.9715881347656px" src="image%20118.png"/></a></figure><p id="269c119e-9176-808c-8549-c1f8616df502" class="">
+</p><hr id="269c119e-9176-80e8-84bd-c1d9005464e5"/><p id="269c119e-9176-8058-bad3-e90f832f0c23" class="">If you have done it correctly you should get a pop up like this. The system will require to restart for changes to take effect.</p><figure id="269c119e-9176-80e8-83d4-d3fdd891c9e7" class="image"><a href="image%20119.png"><img style="width:432px" src="image%20119.png"/></a></figure><p id="269c119e-9176-80cb-b523-e63ba9e49c09" class="">And if you go to the windows server machine, and go to Active Directory Users and Computers, and under Computers on the left hand side you should see the name of the helpdesk computer which is connected to the domain HELPDESK-PC in my example.</p><figure id="269c119e-9176-8049-ab45-f88ef93bbb47" class="image"><a href="image%20120.png"><img style="width:709.96875px" src="image%20120.png"/></a></figure><p id="269c119e-9176-809b-9871-f3e3e2fdcdcb" class="">
+</p><hr id="269c119e-9176-8079-be81-e34d4092b2b7"/><p id="269c119e-9176-80fa-af58-dae02bee965f" class="">
+</p><ol type="1" id="269c119e-9176-804d-96f1-f10794cc3df1" class="numbered-list" start="38"><li>Now try and login with the user helpdesk we created on Active Directory on the Helpdesk Machine, we should be able to sign in now as the helpdesk user as the machine is connected to the domain. Select other users on the lock screen, then input the username and password we set for the helpdesk user.</li></ol><p id="269c119e-9176-8011-8fc7-f841ff21248e" class="">Username: helpdesk</p><p id="269c119e-9176-806d-9640-c301894b9f84" class="">Password: P@ssword123</p><figure id="269c119e-9176-8048-959d-d6e0a8840c6d" class="image"><a href="image%20121.png"><img style="width:709.96875px" src="image%20121.png"/></a></figure><figure id="269c119e-9176-80c1-9597-e38c5815eaff" class="image"><a href="image%20122.png"><img style="width:331.984375px" src="image%20122.png"/></a></figure><p id="269c119e-9176-80a3-bd9a-c6d490c838c9" class="">
+</p><hr id="269c119e-9176-80ac-aedb-e70d2bf89a31"/><p id="269c119e-9176-80d8-98ee-e04a2c790058" class="">
+</p><ol type="1" id="269c119e-9176-805e-bdc5-c36c6a308f2f" class="numbered-list" start="39"><li>Now we will test if the RSAT Tools we installed worked. Go to the start menu scroll down to Windows Administrative Tools and open Active Directory Users and Computers on the Helpdesk machine.</li></ol><figure id="269c119e-9176-8056-9a0c-ef06e24d1ae3" class="image"><a href="image%20123.png"><img style="width:709.984375px" src="image%20123.png"/></a></figure><p id="269c119e-9176-80bb-9c74-f2d8d6feff41" class="">
+</p><hr id="269c119e-9176-807d-be65-dd79fd381138"/><p id="269c119e-9176-80e8-a428-e474c2e98894" class="">
+</p><p id="269c119e-9176-8032-843f-efbaf94a76fc" class="">As you can see when opened it will show the domain set on the Windows Server Machine, this shows that we are connected to the domain, and also that the RSAT tools work as we can open Active Directory on the Helpdesk machine signed in as the user helpdesk which we created on the Windows Server Machine.</p><figure id="269c119e-9176-80d9-bc28-f648312a30e3" class="image"><a href="image%20124.png"><img style="width:709.984375px" src="image%20124.png"/></a></figure><p id="269c119e-9176-8009-a03e-f43a6da29eba" class="">
+</p><p id="269c119e-9176-8032-b8bd-cb7779b2a5cf" class=""><a href="6%20Joining%20a%20End%20User%20to%20the%20Domain,%20and%20adding%20Gro%2015bc119e917680ecb993e13f095c34da.html">6. Joining a End User to the Domain, and adding Group Policy.</a> </p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

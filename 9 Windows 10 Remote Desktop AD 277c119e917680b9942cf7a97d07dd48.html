@@ -1,0 +1,770 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>9. Windows 10 Remote Desktop AD</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="277c119e-9176-80b9-942c-f7a97d07dd48" class="page sans"><header><h1 class="page-title">9. Windows 10 Remote Desktop AD</h1><p class="page-description"></p></header><div class="page-body"><p id="277c119e-9176-80f9-a24a-ea0538beb3ce" class=""><a href="https://youtu.be/8iizu0y-mqM?si=_womtHnN1ugeZ6Zh">https://youtu.be/8iizu0y-mqM?si=_womtHnN1ugeZ6Zh</a></p><p id="278c119e-9176-8034-8244-ef0a94567d61" class="">
+</p><p id="278c119e-9176-8000-94a5-d2b4641dbae5" class="">This walkthrough covers enabling windows remote access, and also covering specific cmd commands that are relevant, also how to access systems without the end user knowing.</p><p id="278c119e-9176-80fb-8a4c-ec2db5f842ee" class="">
+</p><hr id="278c119e-9176-8027-b58a-e576193193db"/><h1 id="278c119e-9176-8041-8b8c-f19cb8105cea" class="">Enabling Remote Desktop</h1><ol type="1" id="278c119e-9176-8054-bfdd-f542ee5b750b" class="numbered-list" start="1"><li>Start of signing into the user machine,  the windows server machine and the helpdesk one. On the user machine go to control panel &gt; System and Security</li></ol><figure id="278c119e-9176-80b3-b07a-f9849795c1f5" class="image"><a href="image%20253.png"><img style="width:547.34375px" src="image%20253.png"/></a></figure><p id="278c119e-9176-8014-9649-d28159edc3e7" class="">
+</p><ol type="1" id="278c119e-9176-80a1-8bbf-e189cda1e27b" class="numbered-list" start="2"><li>Under System select Allow remote access.</li></ol><figure id="278c119e-9176-8006-a6e4-d91ad7e94be5" class="image"><a href="image%20254.png"><img style="width:547.3295288085938px" src="image%20254.png"/></a></figure><p id="278c119e-9176-8009-999e-d640c78753b9" class="">
+</p><ol type="1" id="278c119e-9176-803a-96ea-ee97937d9c45" class="numbered-list" start="3"><li>Input administrator credentials.</li></ol><figure id="278c119e-9176-80af-9616-efc804d3e69d" class="image"><a href="image%20255.png"><img style="width:547.34375px" src="image%20255.png"/></a></figure><p id="278c119e-9176-80c6-a4ee-f8cfeba14ffc" class="">
+</p><ol type="1" id="278c119e-9176-8011-b385-cb8b5fbf746f" class="numbered-list" start="4"><li>Now check Allow remote connections to this computer &gt; Apply &gt; OK.</li></ol><figure id="278c119e-9176-8077-ad3f-c64f6c4e8f2f" class="image"><a href="image%20256.png"><img style="width:413.9772644042969px" src="image%20256.png"/></a></figure><p id="278c119e-9176-808f-9f54-c0d569d0997f" class="">
+</p><figure id="278c119e-9176-80c9-9018-fe7d754cc6c0" class="image"><a href="image%20257.png"><img style="width:547.34375px" src="image%20257.png"/></a></figure><p id="278c119e-9176-80dd-9d7b-c0a71df80274" class="">
+</p><hr id="278c119e-9176-8047-b5c4-cc0e4f17ede5"/><ol type="1" id="278c119e-9176-80f9-ba02-d7b93d467f71" class="numbered-list" start="5"><li>To test if it’s done correctly jump to the windows server machine and input in start Remote Desktop Connection, and open.</li></ol><figure id="278c119e-9176-8086-8c05-c04fed20f4a6" class="image"><a href="image%20258.png"><img style="width:547.34375px" src="image%20258.png"/></a></figure><p id="278c119e-9176-8098-8a5f-eb590042291b" class="">
+</p><ol type="1" id="278c119e-9176-80c8-87a6-e8edfe40a6d4" class="numbered-list" start="6"><li>Now input the name of the users computer we wish to connect to, in my lab I called it USER, then click Connect.</li></ol><figure id="278c119e-9176-802d-988c-ff3da7c3ae2c" class="image"><a href="image%20259.png"><img style="width:409.98577880859375px" src="image%20259.png"/></a></figure><p id="278c119e-9176-80b6-b952-d9a9d9b646cd" class="">
+</p><ol type="1" id="278c119e-9176-80d8-8981-d6559d06c043" class="numbered-list" start="7"><li>Then input Administrator password.</li></ol><figure id="278c119e-9176-802c-bea9-cf50298b181a" class="image"><a href="image%20260.png"><img style="width:456.97442626953125px" src="image%20260.png"/></a></figure><p id="278c119e-9176-800e-9bc1-dddc935feca8" class="">
+</p><ol type="1" id="278c119e-9176-8098-b2d2-e7efcc8c35e1" class="numbered-list" start="8"><li>If done correctly it should come up like this. It will ask if you would like to sign them out, go ahead and click Yes.</li></ol><figure id="278c119e-9176-8079-8f0b-f3934da54adb" class="image"><a href="image%20261.png"><img style="width:547.34375px" src="image%20261.png"/></a></figure><p id="278c119e-9176-806d-ad2a-e437eee2b401" class="">
+</p><ol type="1" id="278c119e-9176-80eb-8d9f-d0d877564855" class="numbered-list" start="9"><li>Now on the USER machine it will prompt them to allow. Click OK on the end user machine.</li></ol><figure id="278c119e-9176-807e-9135-de0df63e67f1" class="image"><a href="image%20262.png"><img style="width:547.34375px" src="image%20262.png"/></a></figure><p id="278c119e-9176-80c0-a3a9-edcf1da8863e" class="">
+</p><p id="278c119e-9176-8065-abfa-c75a78032af2" class="">Now we have remoted into the users machine successfully.</p><figure id="278c119e-9176-808c-b144-e7e198faa8e5" class="image"><a href="image%20263.png"><img style="width:547.3295288085938px" src="image%20263.png"/></a></figure><p id="278c119e-9176-8061-a5ae-dca77230c314" class="">
+</p><p id="278c119e-9176-8021-aeaf-eee04aa8d018" class="">Note: If it’s not working try changing the MAC address for either the user machine, or helpdesk one.</p><figure id="278c119e-9176-803b-9964-cf88b72d8ac3" class="image"><a href="image%20264.png"><img style="width:547.34375px" src="image%20264.png"/></a></figure><hr id="278c119e-9176-80ca-9e87-e9daa7250f1d"/><h1 id="278c119e-9176-80cc-9c7c-d846b494c42f" class="">Advantages of Remote Desktop</h1><p id="27bc119e-9176-8066-aed9-ee68e0202a9d" class="">Remote Desktop lets you securely access and control another computer over a network — ideal for remote support, server management, and working from anywhere.</p><p id="27bc119e-9176-808e-99be-de1e7e83b80f" class="">
+</p><ol type="1" id="27bc119e-9176-8044-9e1f-c759065c795a" class="numbered-list" start="1"><li>You can add, and make changes for our user while we are remoted in inside This PC &gt; C: &gt; Users &gt; and the user folder for the user of this machine, in my example it’s simon.</li></ol><figure id="27bc119e-9176-8031-9607-ff54daf30798" class="image"><a href="image%20265.png"><img style="width:547.3295288085938px" src="image%20265.png"/></a></figure><p id="27bc119e-9176-80bb-a51a-f1fac0c03598" class="">
+</p><ol type="1" id="27bc119e-9176-80ed-8f9a-d7852bb7e502" class="numbered-list" start="2"><li>And when inside can make changes for when the log back in such as add a folder, add programs, etc. </li></ol><figure id="27bc119e-9176-8052-a117-c5099212d672" class="image"><a href="image%20266.png"><img style="width:547.35791015625px" src="image%20266.png"/></a></figure><p id="27bc119e-9176-80b2-ba36-cfb46b970bb7" class="">
+</p><ol type="1" id="27bc119e-9176-80c5-884e-c268db6e6efc" class="numbered-list" start="3"><li>Go to desktop folder and create blank folder inside the user.</li></ol><figure id="27bc119e-9176-80eb-b193-f44438585f52" class="image"><a href="image%20267.png"><img style="width:547.34375px" src="image%20267.png"/></a></figure><p id="27bc119e-9176-80ff-805d-d16277c57304" class="">Note: If you are remoted into the user machine as helpdesk and say you make a folder on the Desktop, that is the desktop of you the helpdesk user, to add folder to the User, you access via file explorer on their user folder, and inside Desktop (That’s if you can’t sign in as the user).</p><p id="27bc119e-9176-80a1-a4d2-f9927b5a07e6" class="">
+</p><p id="27bc119e-9176-8026-9a14-fa740bc0e44c" class="">
+</p><ol type="1" id="27bc119e-9176-8096-bd16-d0b6079ccb80" class="numbered-list" start="4"><li>If this was a real environment and you needed to remove specific programs on the user machine you can access programs the user has installed such as outlook, word, and excel being few you would come across in most users in a IT environment inside AppData.<figure id="27bc119e-9176-8036-9b96-c6409b07160f" class="image"><a href="image%20268.png"><img style="width:547.34375px" src="image%20268.png"/></a></figure></li></ol><figure id="27bc119e-9176-8069-a338-d150798a7cd7" class="image"><a href="image%20269.png"><img style="width:547.34375px" src="image%20269.png"/></a></figure><p id="27bc119e-9176-80b4-89cc-ed2395790555" class="">
+</p><ol type="1" id="27bc119e-9176-802c-be1b-f83109471db9" class="numbered-list" start="5"><li>Now if we simply disconnect the remote connection from the user by clicking the following.</li></ol><figure id="27bc119e-9176-807c-8074-d999601c5e3d" class="image"><a href="image%20270.png"><img style="width:547.34375px" src="image%20270.png"/></a></figure><p id="27bc119e-9176-80ca-b6ae-e322219b5564" class="">
+</p><ol type="1" id="27bc119e-9176-8054-8dff-fee9a96e753e" class="numbered-list" start="6"><li>And on the user machine sign back in, in my example it’s simon. You will see the folder that we created inside the users Desktop folder when we had remote access as helpdesk.</li></ol><figure id="27bc119e-9176-8098-a341-ed733b89334b" class="image"><a href="image%20271.png"><img style="width:547.34375px" src="image%20271.png"/></a></figure><hr id="27bc119e-9176-800d-affb-eebfb27a3154"/><h1 id="27bc119e-9176-8086-8f0e-f3a7d9049105" class="">Determining Share Drives.</h1><p id="27bc119e-9176-807a-9468-ddf83737a4a6" class="">Examples of covering how to determine what shared drives users have access to. We will use the users machine for this, and helpdesk.</p><p id="27bc119e-9176-807d-821f-c44e9ca1a57e" class="">
+</p><p id="27bc119e-9176-804c-a24c-c779fa946fe3" class="">Before we do anything go to the User machine &gt; Services &gt; Open as administrator &gt; Input Helpdesk user &gt; Find Remote Registry, and make sure it’s running, click on the drop down menu and select Automatic, then click Start.</p><figure id="27bc119e-9176-800a-bdd6-f5ac32b09acf" class="image"><a href="image%20272.png"><img style="width:432px" src="image%20272.png"/></a></figure><figure id="27bc119e-9176-80f2-a6d6-ce7a25e3bf4a" class="image"><a href="image%20273.png"><img style="width:547.34375px" src="image%20273.png"/></a></figure><figure id="27bc119e-9176-80e9-a85a-d5418cf39b61" class="image"><a href="image%20274.png"><img style="width:547.3295288085938px" src="image%20274.png"/></a></figure><p id="27bc119e-9176-80b3-ab60-c818e8f549d9" class="">Do the same on the helpdesk machine also just encase. Also turn on network discovery on both machines if you have issues establishing a connection to the other machine.</p><p id="27bc119e-9176-8065-952a-d4b373be6328" class="">
+</p><hr id="27bc119e-9176-80b8-97df-cb09a3dbe255"/><p id="27bc119e-9176-80a4-ad19-f7bccc0acbcf" class="">
+</p><ol type="1" id="27bc119e-9176-801f-ad3d-f7ab5fcad2da" class="numbered-list" start="1"><li>Back inside the users machine the easiest way to see what shares they have access to is to open cmd, and input the following command <p id="27bc119e-9176-8097-9afa-eed5b1668306" class=""><em>net use</em></p></li></ol><figure id="27bc119e-9176-8082-9339-d53ad1adf54e" class="image"><a href="image%20275.png"><img style="width:547.3295288085938px" src="image%20275.png"/></a></figure><p id="27bc119e-9176-8002-b0a0-c014f8eaa454" class="">This shows the above user has access to two shared drives we setup before Personal, and HR.</p><p id="27bc119e-9176-8003-878a-f163e6ce1c0c" class="">
+</p><hr id="27bc119e-9176-80fb-94fd-c27298460f44"/><p id="27bc119e-9176-806e-8880-c306ed632435" class="">
+</p><ol type="1" id="27bc119e-9176-8070-aca7-ebe418da9211" class="numbered-list" start="2"><li>Another way you can find out is the Users shared drive access is with admin account, in our example the helpdesk user, as they can access that information via the Registry Editor on their end. You can find it via the start menu like so on the helpdesk machine.</li></ol><figure id="27bc119e-9176-80ec-ba60-d4ab7425960d" class="image"><a href="image%20276.png"><img style="width:547.34375px" src="image%20276.png"/></a></figure><p id="27bc119e-9176-80f4-8e9a-e4b7de399024" class="">
+</p><hr id="27bc119e-9176-80a0-a70b-fe6f67cc6a45"/><p id="27bc119e-9176-800c-afdc-c57a7aee1aaa" class="">
+</p><ol type="1" id="27bc119e-9176-80bb-abf8-db594aa3c6ad" class="numbered-list" start="3"><li>Then go file on the top left hand corner, and click Connect Network Registry.</li></ol><figure id="27bc119e-9176-800a-bb42-c9fca7c34df5" class="image"><a href="image%20277.png"><img style="width:547.34375px" src="image%20277.png"/></a></figure><p id="27bc119e-9176-80dc-a11f-fa231c2706b6" class="">
+</p><ol type="1" id="27bc119e-9176-8011-bc41-d512995a8b83" class="numbered-list" start="4"><li>Now input the name of the users machine, in my example I renamed the end users machine to USER, then click Check Names &gt; OK.</li></ol><figure id="27bc119e-9176-8097-bb0c-d9c5bfb98b56" class="image"><a href="image%20278.png"><img style="width:484.98577880859375px" src="image%20278.png"/></a></figure><p id="27bc119e-9176-8054-8fec-d4874fafb370" class="">
+</p><ol type="1" id="27bc119e-9176-802e-8463-ea31fcde4db3" class="numbered-list" start="5"><li>Now once connected to the User machines registry go here to the Network folder.</li></ol><figure id="27cc119e-9176-807a-ba80-f7e2494af003" class="image"><a href="image%20279.png"><img style="width:215.9801025390625px" src="image%20279.png"/></a></figure><p id="27cc119e-9176-80d7-b758-c99c1bd4cbb7" class="">
+</p><ol type="1" id="27cc119e-9176-804b-b286-e7361e90e411" class="numbered-list" start="6"><li>If you look on the right hand pane you can find info of what drive they are mapped to, in this instance we can see they are mapped to Z: drive \\server22\\hr</li></ol><figure id="27cc119e-9176-80a6-a697-f2e836737707" class="image"><a href="image%20280.png"><img style="width:547.35791015625px" src="image%20280.png"/></a></figure><p id="27cc119e-9176-8012-9bd2-cf9f40311fcd" class="">
+</p><hr id="27cc119e-9176-8003-9c45-e56003d85324"/><p id="27cc119e-9176-809d-b504-f0f5f5091aac" class="">
+</p><h1 id="27cc119e-9176-8036-ae49-d8c278d805e6" class="">Using File Explorer to access other machines, and user.</h1><p id="27cc119e-9176-80cc-aa21-c6ad2d3cea6f" class="">This is simple way to showcase how to access a file directory of another machine, also the user folder who is signed into it  connected to the domain. In this example we will use the helpdesk machine due to elevated privileges. </p><p id="27cc119e-9176-809c-85f4-f34c45e1ef46" class="">
+</p><ol type="1" id="27cc119e-9176-803b-8486-eeb7fb89e80e" class="numbered-list" start="1"><li>To do this simply open file explorer on the helpdesk machine. Then proceed to input the following command.<p id="27cc119e-9176-804b-b372-c7978cdb5e0b" class=""><em><strong>\\{PC_NAME}\c$</strong></em></p></li></ol><figure id="27cc119e-9176-8045-b6fb-f107f63a61ac" class="image"><a href="image%20281.png"><img style="width:547.34375px" src="image%20281.png"/></a></figure><p id="27cc119e-9176-804a-b30d-e4586893fd3e" class="">
+</p><ol type="1" id="27cc119e-9176-8016-b631-fd1bb5f09c06" class="numbered-list" start="2"><li>Then go to the Users folder.</li></ol><figure id="27cc119e-9176-80ce-b866-d7458397ec9d" class="image"><a href="image%20282.png"><img style="width:547.34375px" src="image%20282.png"/></a></figure><p id="27cc119e-9176-807a-a5c9-fec19591acbd" class="">
+</p><ol type="1" id="27cc119e-9176-80b8-90d7-c8d418743814" class="numbered-list" start="3"><li>In my example I called the end user Simon, click on the named users folder to see if we can access their directory.</li></ol><figure id="27cc119e-9176-801a-8410-dd8aac3a0dac" class="image"><a href="image%20283.png"><img style="width:547.3295288085938px" src="image%20283.png"/></a></figure><p id="27cc119e-9176-809d-9248-e00620cfd2c0" class="">
+</p><ol type="1" id="27cc119e-9176-80bb-87f4-c12588c1a6bc" class="numbered-list" start="4"><li>As you can see we can.</li></ol><figure id="27cc119e-9176-8049-81df-f9340ac328bc" class="image"><a href="image%20284.png"><img style="width:547.34375px" src="image%20284.png"/></a></figure><p id="27cc119e-9176-80b6-8c9e-ffee88e0d413" class="">
+</p><hr id="27cc119e-9176-8010-8047-c2ceda7c3f8a"/><p id="27cc119e-9176-80d8-b394-df6e336418af" class="">
+</p><h1 id="27cc119e-9176-80c3-b571-e866c5595fd8" class="">Using Windows Remote Tool To Invite Remote Access. (Remote connection without user sign out)</h1><p id="27cc119e-9176-80ed-b6ec-ce5a4f366cd8" class="">In this simple demonstration we will use inbuilt windows remote tools to remote into the end user machine, but without having to require them to log out as it can make it more helpful with helping them with certain issues.</p><p id="27cc119e-9176-805b-be7a-c80c66be1c4c" class="">
+</p><ol type="1" id="27cc119e-9176-8034-b3f4-cac157163120" class="numbered-list" start="1"><li>Starting off with the User machine go to the start menu and input control panel.</li></ol><figure id="27cc119e-9176-8056-bfb2-fe03cb8b8ed9" class="image"><a href="image%20285.png"><img style="width:547.3295288085938px" src="image%20285.png"/></a></figure><p id="27cc119e-9176-8084-9f1a-ce5013070529" class="">
+</p><ol type="1" id="27cc119e-9176-8058-a2ec-e7a7c821e327" class="numbered-list" start="2"><li>System &amp; Security &gt; Allow remote access </li></ol><figure id="27cc119e-9176-807c-b95d-e611d06dfe69" class="image"><a href="image%20286.png"><img style="width:547.3295288085938px" src="image%20286.png"/></a></figure><p id="27cc119e-9176-8099-9bc2-eb1ceefc8023" class="">
+</p><ol type="1" id="27cc119e-9176-8052-af32-d7ef3aa3be1b" class="numbered-list" start="3"><li>As you can see Remote Assistance is allowed on the user machine.</li></ol><figure id="27cc119e-9176-801b-a637-fe0db6fb1c4e" class="image"><a href="image%20287.png"><img style="width:547.34375px" src="image%20287.png"/></a></figure><p id="27cc119e-9176-80f1-a257-def8f28f793c" class="">
+</p><hr id="27cc119e-9176-80fc-8075-f075be79bb01"/><p id="27cc119e-9176-8011-94b4-da5322c94cdd" class="">Helpdesk machine</p><ol type="1" id="27cc119e-9176-80cd-a36a-da4992579e1f" class="numbered-list" start="4"><li>Now on the helpdesk machine input in the start menu  Invite someone to connect to your PC, it should come up an option with the following Icon, if so click it. </li></ol><figure id="27cc119e-9176-80b5-a87f-ff5280abaa28" class="image"><a href="image%20288.png"><img style="width:547.34375px" src="image%20288.png"/></a></figure><p id="27cc119e-9176-80e6-bbef-c96f1de2a108" class="">
+</p><ol type="1" id="27cc119e-9176-80cd-80ed-cdfafaeed5ad" class="numbered-list" start="5"><li>Select Help someone who has invited you.</li></ol><figure id="27cc119e-9176-8065-a46c-dd4bbb27c518" class="image"><a href="image%20289.png"><img style="width:547.3295288085938px" src="image%20289.png"/></a></figure><p id="27cc119e-9176-8043-be99-eee368ab0f03" class="">
+</p><ol type="1" id="27cc119e-9176-8007-b09a-df59a10fd2eb" class="numbered-list" start="6"><li>Advanced option.</li></ol><figure id="27cc119e-9176-80ed-adf7-d52384b9dd1a" class="image"><a href="image%20290.png"><img style="width:547.34375px" src="image%20290.png"/></a></figure><p id="27cc119e-9176-8013-b04c-fe8a9cec3190" class="">
+</p><ol type="1" id="27cc119e-9176-80c5-b7c0-dbfa166c4e43" class="numbered-list" start="7"><li>Retrieve the Users IP address, I simply pinged on the helpdesk machine the name of the Users machine, in my example it’s USER. As you can see after I have done that we have the IP of 10.1.10.4</li></ol><figure id="27cc119e-9176-80ac-afb2-e1b12b2e3951" class="image"><a href="image%20291.png"><img style="width:547.34375px" src="image%20291.png"/></a></figure><p id="27cc119e-9176-806e-805b-fe71a197722f" class="">
+</p><ol type="1" id="27cc119e-9176-809a-9c1d-fe0e312c3820" class="numbered-list" start="7"><li>Now back to the Advanced options and input the IP in the following box. Then click Next.</li></ol><figure id="27cc119e-9176-8011-b5e3-fdc4052df8a8" class="image"><a href="image%20292.png"><img style="width:547.3295288085938px" src="image%20292.png"/></a></figure><p id="27cc119e-9176-8096-ad2f-cfb590d05bb4" class="">
+</p><ol type="1" id="27cc119e-9176-8082-a9dd-d133bb588727" class="numbered-list" start="8"><li>For me it came up with the following error, but don’t worry will show you how to get around this.</li></ol><figure id="27cc119e-9176-808b-bd68-d49d16d950ad" class="image"><a href="image%20293.png"><img style="width:547.34375px" src="image%20293.png"/></a></figure><p id="27cc119e-9176-801f-ae44-e73bbe5126d5" class="">
+</p><hr id="27cc119e-9176-806b-b03b-f451a9da0b90"/><p id="27cc119e-9176-804a-888d-f885564f74d2" class="">User Machine</p><ol type="1" id="27cc119e-9176-80df-888a-fc798478d5da" class="numbered-list" start="9"><li>Now on the end user machine go to the same program from the start menu on their machine, Invite someone to connect.</li></ol><figure id="27cc119e-9176-80d9-8c86-d3ac11875742" class="image"><a href="image%20294.png"><img style="width:547.3295288085938px" src="image%20294.png"/></a></figure><p id="27cc119e-9176-80d4-a325-fc51f4504b50" class="">
+</p><ol type="1" id="27cc119e-9176-80df-b51a-d36aed128742" class="numbered-list" start="10"><li>Click Invite someone to help you.</li></ol><figure id="27cc119e-9176-807f-961d-c2eda5dd6ab0" class="image"><a href="image%20295.png"><img style="width:547.34375px" src="image%20295.png"/></a></figure><p id="27cc119e-9176-80f6-a22e-db2fa70b1864" class="">
+</p><ol type="1" id="27cc119e-9176-807a-954d-d4091125c4cc" class="numbered-list" start="11"><li>Click on the option to save a invitation file.</li></ol><figure id="27cc119e-9176-8054-936a-ce0c7f131360" class="image"><a href="image%20296.png"><img style="width:547.34375px" src="image%20296.png"/></a></figure><p id="27cc119e-9176-8011-9bf0-c87057935d88" class="">
+</p><ol type="1" id="27cc119e-9176-800f-94c8-ebb43d86390d" class="numbered-list" start="12"><li>In my example I’m going to save it on the desktop like so, it should open itself.</li></ol><figure id="27cc119e-9176-809b-8e83-e80d7b838677" class="image"><a href="image%20297.png"><img style="width:547.3295288085938px" src="image%20297.png"/></a></figure><p id="27cc119e-9176-809c-9f41-c3c3b15335b4" class="">
+</p><hr id="27cc119e-9176-800b-af99-f08a8b91af4d"/><p id="27cc119e-9176-8078-8bee-cb148e261bfb" class="">
+</p><p id="27cc119e-9176-80f1-94c9-de8cdd0807d8" class="">Helpdesk Machine</p><ol type="1" id="27cc119e-9176-804c-b1ff-e3a74375233c" class="numbered-list" start="13"><li>Now go back to the helpdesk machine while the user one is still open, and access the same program again.</li></ol><figure id="27cc119e-9176-8019-bd0b-cc143aac0ff5" class="image"><a href="image%20298.png"><img style="width:547.3295288085938px" src="image%20298.png"/></a></figure><p id="27cc119e-9176-80ae-b58c-d055a5b4cbbc" class="">
+</p><ol type="1" id="27cc119e-9176-8094-9057-d185383a8dd3" class="numbered-list" start="14"><li>Select Help Someone.</li></ol><figure id="27cc119e-9176-8059-b07f-c2ad34c44814" class="image"><a href="image%20299.png"><img style="width:547.34375px" src="image%20299.png"/></a></figure><p id="27cc119e-9176-80b2-baa6-c47fe68fd77d" class="">
+</p><ol type="1" id="27cc119e-9176-80b7-a4b8-d2a205c90646" class="numbered-list" start="15"><li>Use an invitation file.</li></ol><figure id="27cc119e-9176-803c-a69f-d76c03a8cf70" class="image"><a href="image%20300.png"><img style="width:547.3295288085938px" src="image%20300.png"/></a></figure><p id="27cc119e-9176-8077-9fc0-fe94c69f1cf1" class="">
+</p><ol type="1" id="27cc119e-9176-8023-882b-d6fb6d10324f" class="numbered-list" start="16"><li>Now in file explorer use the same trick we used before to access a users file directory.<p id="27cc119e-9176-80a0-b97c-cb5d778be2af" class=""><em><strong>\\{PC_NAME}\c$</strong></em></p></li></ol><figure id="27cc119e-9176-80ec-ae2e-f74561bac331" class="image"><a href="image%20301.png"><img style="width:547.34375px" src="image%20301.png"/></a></figure><p id="27cc119e-9176-8042-be56-dcfb1f529101" class="">
+</p><ol type="1" id="27cc119e-9176-8023-82b5-cd3004d30cdf" class="numbered-list" start="17"><li>Then locate inside the Users folder the user, then into there desktop to find the invite file. Then Open.</li></ol><figure id="27cc119e-9176-8018-a4cc-f1c2e33e80c2" class="image"><a href="image%20302.png"><img style="width:547.34375px" src="image%20302.png"/></a></figure><p id="27cc119e-9176-8064-b091-d464934204fa" class="">
+</p><ol type="1" id="27cc119e-9176-80ce-9c11-d4a16c7b0da6" class="numbered-list" start="18"><li>It will prompt you for a password. In this scenario you would ask the end user to provide the password for you to input that they have on their end. So input that in order to connect.<figure id="27cc119e-9176-80a3-b7f4-d598da4f08c9" class="image"><a href="image%20303.png"><img style="width:528px" src="image%20303.png"/></a></figure></li></ol><figure id="27cc119e-9176-8054-a0db-db40ba0d9d2d" class="image"><a href="image%20304.png"><img style="width:547.34375px" src="image%20304.png"/></a></figure><p id="27cc119e-9176-8073-9601-ceb1b7108ace" class="">
+</p><ol type="1" id="27cc119e-9176-8034-a0b4-d18adc69e38e" class="numbered-list" start="19"><li>If done correctly the following prompt should appear for the end user, click yes.</li></ol><figure id="27cc119e-9176-8063-b8b3-fef3d16d80ac" class="image"><a href="image%20305.png"><img style="width:547.34375px" src="image%20305.png"/></a></figure><p id="27cc119e-9176-809e-9878-eb76c0267954" class="">
+</p><ol type="1" id="27cc119e-9176-804b-a6e6-ebb2e72e1822" class="numbered-list" start="20"><li>On the helpdesk end it should look something like this if done correctly.</li></ol><figure id="27cc119e-9176-809f-9014-cda115a4f2ca" class="image"><a href="image%20306.png"><img style="width:547.34375px" src="image%20306.png"/></a></figure><p id="27cc119e-9176-80c9-856b-ddbbf98de9b3" class="">
+</p><ol type="1" id="27cc119e-9176-8079-8e2b-eb534649342a" class="numbered-list" start="21"><li>Now you can mess around with certain feature, for example it has a text chat feature for both the end user, and the support user to communicate to each other.</li></ol><figure id="27cc119e-9176-80ef-ada0-de12deb33e09" class="image"><a href="image%20307.png"><img style="width:547.3295288085938px" src="image%20307.png"/></a></figure><p id="27dc119e-9176-8053-bced-e33e32b21453" class="">
+</p><hr id="27cc119e-9176-80b0-bdf7-d6bb3b475f3f"/><p id="280c119e-9176-8066-937a-ebb6dff0287b" class="">
+</p><p id="280c119e-9176-8073-ba0b-e54aa957d72b" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

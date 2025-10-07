@@ -1,0 +1,813 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>8. Security Groups, Map Drives, And Personal Drives setup walkthrough - AD Domain Home Lab.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="271c119e-9176-80db-bfd4-fee2b0520db9" class="page sans"><header><h1 class="page-title">8. Security Groups, Map Drives, And Personal Drives setup walkthrough - AD Domain Home Lab.</h1><p class="page-description"></p></header><div class="page-body"><p id="271c119e-9176-805f-a725-f28c21866b65" class=""><a href="https://youtu.be/mTu-ZM9Y4GY?si=xeuglAdoOGk6NYVq">https://youtu.be/mTu-ZM9Y4GY?si=xeuglAdoOGk6NYVq</a></p><p id="271c119e-9176-80ad-9bd7-dbb1e48af107" class="">In this walkthrough we will cover mapping drives to a users machine, in our AD Domain Home Lab walkthrough series. The user I will be using is Simon, I will setup a mapped drive to this user who is apart of my Domain.</p><p id="275c119e-9176-804a-8893-d355fa328ea8" class="">
+</p><hr id="275c119e-9176-80ef-85c3-d2f27987b316"/><h1 id="275c119e-9176-8092-879a-d4f69292ec5d" class="">Setting Up a Shared Folder </h1><ol type="1" id="275c119e-9176-808f-a763-e09db6a28369" class="numbered-list" start="1"><li>Start off by turning on the Domain machine, going to Server Manager, and then File and Storage Services.</li></ol><figure id="275c119e-9176-8046-82e2-d4ba8e1165e7" class="image"><a href="image%20196.png"><img style="width:709.984375px" src="image%20196.png"/></a></figure><p id="275c119e-9176-80d9-bd8a-c760e84696e4" class="">
+</p><hr id="275c119e-9176-801e-8bef-f8b0ddbecfd7"/><p id="275c119e-9176-80c0-9a0a-ffa237a6426c" class="">
+</p><ol type="1" id="275c119e-9176-808c-badf-df7257a53b9f" class="numbered-list" start="2"><li>Then go to Shares &gt; Right click in the white pane on the right, and select New Shares.</li></ol><figure id="275c119e-9176-80ea-9785-fe9be06560dc" class="image"><a href="image%20197.png"><img style="width:709.984375px" src="image%20197.png"/></a></figure><p id="275c119e-9176-80f8-8eeb-eef37d29183c" class="">
+</p><hr id="275c119e-9176-80cf-bedd-d7340228e90e"/><p id="275c119e-9176-80ef-b194-ec8b928396a0" class="">
+</p><ol type="1" id="275c119e-9176-80db-9b1e-f0d2c3e34c9b" class="numbered-list" start="3"><li>Keep it on Quick Share, click next.</li></ol><figure id="275c119e-9176-80e8-b5d0-d2c08bf36d2f" class="image"><a href="image%20198.png"><img style="width:709.984375px" src="image%20198.png"/></a></figure><p id="275c119e-9176-800e-a6ac-cc4240a6302b" class="">
+</p><hr id="275c119e-9176-800f-91d3-e185a657ff77"/><p id="275c119e-9176-80dd-a83b-ca7fa83f4084" class="">
+</p><ol type="1" id="275c119e-9176-80a2-911b-ce3c33e4cdb9" class="numbered-list" start="4"><li>Hit Next again &gt; and on the share name input HR &gt; Next.</li></ol><figure id="275c119e-9176-80eb-b2dd-e56dcaf0c26f" class="image"><a href="image%20199.png"><img style="width:709.984375px" src="image%20199.png"/></a></figure><p id="283c119e-9176-80ce-b2e1-f360576d8a7b" class="">
+</p><hr id="283c119e-9176-80a1-9c76-ef29de517e64"/><p id="275c119e-9176-80f5-a166-ceb5b8603a8a" class="">
+</p><ol type="1" id="275c119e-9176-80df-9209-cf38bc50fab7" class="numbered-list" start="5"><li>Keep clicking next till we get to Conformation, and click Create.</li></ol><figure id="275c119e-9176-8006-9332-fcdbc869ac05" class="image"><a href="image%20200.png"><img style="width:709.96875px" src="image%20200.png"/></a></figure><p id="283c119e-9176-809b-a07a-d1a87832bf8b" class="">
+</p><hr id="275c119e-9176-802d-9fa0-ef96169f5203"/><p id="283c119e-9176-80ea-9ccd-f689a2ff8a2a" class="">
+</p><p id="275c119e-9176-8033-9c04-f9e8dc1ac243" class="">And Close when complete.</p><figure id="275c119e-9176-800b-b77a-f2b71818ecaa" class="image"><a href="image%20201.png"><img style="width:709.984375px" src="image%20201.png"/></a></figure><p id="283c119e-9176-803d-a9c1-dd4290b51778" class="">
+</p><hr id="275c119e-9176-801e-b0a3-eaced32859fd"/><p id="283c119e-9176-8019-b32e-d5b26a3fa7a4" class="">
+</p><p id="275c119e-9176-803f-b359-e8e06adc0b11" class="">Now as you can see we have a shared location called HR.</p><figure id="275c119e-9176-809a-880a-c99c39caa453" class="image"><a href="image%20202.png"><img style="width:709.984375px" src="image%20202.png"/></a></figure><p id="275c119e-9176-802d-96a2-f62d60006a79" class="">
+</p><hr id="275c119e-9176-8070-b5f6-ce31bcaa5193"/><p id="275c119e-9176-8034-a532-e6f255bc846a" class="">
+</p><ol type="1" id="275c119e-9176-808c-ab4a-cc02a3432826" class="numbered-list" start="6"><li>Now follow the previous steps for creating a share up to step 4, but input the name as Personal.</li></ol><figure id="275c119e-9176-80dd-b144-e61917ec37c1" class="image"><a href="image%20203.png"><img style="width:709.984375px" src="image%20203.png"/></a></figure><p id="283c119e-9176-8070-83fc-e496b72605cf" class="">
+</p><hr id="275c119e-9176-80e2-8e75-c9b067dc16c2"/><p id="283c119e-9176-80e1-8606-e2f525e65b26" class="">
+</p><ol type="1" id="275c119e-9176-80d6-8573-e785124c9220" class="numbered-list" start="7"><li>Then keep clicking Next till you reach Conformation &gt; Create, then Close when it’s completed.</li></ol><figure id="275c119e-9176-80c9-b23a-db673359868e" class="image"><a href="image%20204.png"><img style="width:709.984375px" src="image%20204.png"/></a></figure><p id="275c119e-9176-80fb-9f67-c73586ec6258" class="">
+</p><hr id="275c119e-9176-8017-9697-cf87a9c3a313"/><p id="283c119e-9176-805d-950f-f059a4ee09ca" class="">
+</p><ol type="1" id="275c119e-9176-806e-b2a5-c8e2d016e6c3" class="numbered-list" start="8"><li>If you go to file explorer, and go inside the local drive you can see a folder called Shares, this contains the new folders we just made.</li></ol><figure id="275c119e-9176-80bf-9342-e3956d6728fa" class="image"><a href="image%20205.png"><img style="width:709.984375px" src="image%20205.png"/></a></figure><figure id="275c119e-9176-80d1-87b1-d1f25865147b" class="image"><a href="image%20206.png"><img style="width:709.96875px" src="image%20206.png"/></a></figure><p id="275c119e-9176-807c-a405-d04161e89d11" class="">
+</p><hr id="275c119e-9176-80c8-bd38-d181707dbe3f"/><h1 id="276c119e-9176-807d-8b88-d3fc3d9ce5b9" class="">Creating Security Groups in AD - Domain</h1><p id="275c119e-9176-8019-b995-d80626f2279d" class="">Next we are going to create a security group in Active Directory to control what users have access to specific shares.</p><hr id="276c119e-9176-8061-9bf3-efd0f3bc9587"/><h2 id="276c119e-9176-8096-b742-c0cd04be7096" class="">🔐 Active Directory: Security Group (aka &quot;Security Level&quot;)</h2><p id="276c119e-9176-80c3-b99a-ec66cadc7977" class="">A <strong>Security Group</strong> in Active Directory is a collection of user accounts, computers, or other groups that share the same <strong>access permissions</strong> to resources.</p><h3 id="276c119e-9176-80d1-9b3e-d466b63d4be3" class="">🧩 Purpose:</h3><ul id="276c119e-9176-8037-b60e-e2bf5676ea0d" class="bulleted-list"><li style="list-style-type:disc">Controls <strong>who can access what</strong> — files, folders, printers, apps, etc.</li></ul><ul id="276c119e-9176-80e2-946e-c65dcd0ad8eb" class="bulleted-list"><li style="list-style-type:disc">Simplifies permission management by assigning rights to the group instead of individual users.</li></ul><h3 id="276c119e-9176-809e-b096-c845cb350b78" class="">🛡️ Common Use Cases:</h3><ul id="276c119e-9176-801d-a6c2-e471482032ef" class="bulleted-list"><li style="list-style-type:disc">Granting access to a shared drive (e.g., “Finance_Share_ReadOnly”)</li></ul><ul id="276c119e-9176-80f3-9174-ce7d61999689" class="bulleted-list"><li style="list-style-type:disc">Allowing login to specific servers or workstations</li></ul><ul id="276c119e-9176-803d-a27e-f950a6525022" class="bulleted-list"><li style="list-style-type:disc">Controlling printer or application access</li></ul><ul id="276c119e-9176-8059-9cef-e6f102369d2c" class="bulleted-list"><li style="list-style-type:disc">Applying Group Policies to a set of users or devices</li></ul><h3 id="276c119e-9176-80fa-9739-e45a8a1cd040" class="">🧠 Think of it as:</h3><blockquote id="276c119e-9176-8066-99db-f5f07512dc6e" class="">“A security level that defines what a group of users can do — read, write, execute, or administer.”</blockquote><p id="276c119e-9176-8038-9ebd-e2d77239dd4b" class="">
+</p><hr id="276c119e-9176-809c-a259-f8f2e50d072e"/><ol type="1" id="276c119e-9176-80b9-9144-ed92ccfe8e8d" class="numbered-list" start="1"><li>Open Active Directory Users &amp; Computers inside Windows Server machine &gt; Right click on Users &gt; New &gt; Click on Group.</li></ol><figure id="276c119e-9176-802e-9fa3-eed9cdeb413b" class="image"><a href="image%20207.png"><img style="width:709.984375px" src="image%20207.png"/></a></figure><p id="283c119e-9176-8057-9bf4-c463fa4ef804" class="">
+</p><hr id="276c119e-9176-8032-b3a4-da08c68a9471"/><p id="283c119e-9176-80be-912f-de42b9e82766" class="">
+</p><ol type="1" id="276c119e-9176-80b8-88c7-debcec7e9be8" class="numbered-list" start="2"><li>On the bottom right for Group Type select Security, and call it HR.</li></ol><figure id="276c119e-9176-80df-8ca9-d1611bb4fadc" class="image"><a href="image%20208.png"><img style="width:709.984375px" src="image%20208.png"/></a></figure><p id="283c119e-9176-80d0-a7d7-d7d40dba536c" class="">
+</p><hr id="276c119e-9176-80b5-89e7-f57f79275fc9"/><p id="283c119e-9176-801d-a5e4-f88df6e81304" class="">
+</p><ol type="1" id="276c119e-9176-8003-95f9-d9a33180a66e" class="numbered-list" start="3"><li>Now go to Users and you should see the HR Security Group inside.</li></ol><figure id="276c119e-9176-80b0-9c5a-e8d332774ed8" class="image"><a href="image%20209.png"><img style="width:709.984375px" src="image%20209.png"/></a></figure><p id="276c119e-9176-8029-92fe-d88489d81254" class="">
+</p><hr id="276c119e-9176-802a-b7ad-cb9e46b65619"/><p id="276c119e-9176-802a-b705-d064785573d9" class="">
+</p><p id="276c119e-9176-8001-af10-e26513ecc103" class="">Note:- If you double click HR Security Group, and go to Managed By tab you can see what users manage this security group. This is useful to know in a IT environment so you can see the rights and permissions specific users have on a group. In my example I put the name helpdesk.</p><figure id="276c119e-9176-8069-a103-fe6963b96e9c" class="image"><a href="image%20210.png"><img style="width:404.98577880859375px" src="image%20210.png"/></a></figure><p id="276c119e-9176-8034-9446-c94902de3805" class="">
+</p><hr id="276c119e-9176-80b1-addc-c8612d248fc0"/><p id="276c119e-9176-80bc-96ec-eb69a4cdd42f" class="">
+</p><ol type="1" id="276c119e-9176-8041-9e92-d2b4cd73cf03" class="numbered-list" start="4"><li>Go back into Users and Computers,  same as before Right Click Users &gt; New &gt; Group, but this time we are going to call this one Personal.</li></ol><figure id="276c119e-9176-806a-aa3a-ef32e3203b41" class="image"><a href="image%20211.png"><img style="width:440.9801025390625px" src="image%20211.png"/></a></figure><p id="276c119e-9176-807b-a306-d5bc1a7d3ff5" class="">
+</p><hr id="283c119e-9176-80d1-ac91-c1173f91509a"/><p id="283c119e-9176-80a3-b9fe-d2f165400c78" class="">
+</p><ol type="1" id="276c119e-9176-802a-a47d-f08e088d0333" class="numbered-list" start="5"><li>Now we will organise the security groups with relevant labels. Open up file explorer &gt; Shares &gt; and right click the Personal and HR folder then go to their properties.</li></ol><figure id="276c119e-9176-8031-9ff2-eedb2a853946" class="image"><a href="image%20212.png"><img style="width:709.96875px" src="image%20212.png"/></a></figure><p id="276c119e-9176-8082-911d-f5c7c6e70ad8" class="">
+</p><hr id="283c119e-9176-80b2-9374-db5306851203"/><p id="283c119e-9176-80c2-9d5b-fe1e07f2d795" class="">
+</p><ol type="1" id="276c119e-9176-8068-82ca-f34a51ccbc14" class="numbered-list" start="6"><li>Go into the Sharing tab on both and copy the Network Path.</li></ol><figure id="276c119e-9176-8042-84da-d1bf87422487" class="image"><a href="image%20213.png"><img style="width:366.97442626953125px" src="image%20213.png"/></a></figure><p id="283c119e-9176-8048-8abe-cafac71e9d3e" class="">
+</p><hr id="276c119e-9176-80df-9443-e34f414c24b1"/><p id="283c119e-9176-80a3-ae7a-e3835fb4f7b2" class="">
+</p><ol type="1" id="276c119e-9176-80c0-b29b-d29590dd4a55" class="numbered-list" start="7"><li>Now open up the corresponding security group inside Users and Computers, and paste the Network Path inside the Description section. This is a useful practice which is used in real IT environments to label the specific shares correctly.<p id="276c119e-9176-80b0-bd2f-c6ed9c8c6699" class="">Make sure to do the same for the next share group (HR, Personal)</p></li></ol><figure id="276c119e-9176-8096-b3c8-ec1ac51133cb" class="image"><a href="image%20214.png"><img style="width:397.9829406738281px" src="image%20214.png"/></a></figure><p id="283c119e-9176-8016-bb97-f90e590632a8" class="">
+</p><hr id="283c119e-9176-8064-9927-e2ae4bd5fc20"/><p id="276c119e-9176-8093-8e97-c64095c57cfa" class="">
+</p><ol type="1" id="276c119e-9176-8064-87e2-f6b85917c568" class="numbered-list" start="8"><li>Inside Users click on HR Security Group &gt; Members &gt; Add, now input the name of the user on our end user machine. In my example I called him Simon. Then click OK.</li></ol><figure id="276c119e-9176-80a2-ad8e-f2a44e4864a5" class="image"><a href="image%20215.png"><img style="width:457.9829406738281px" src="image%20215.png"/></a></figure><p id="276c119e-9176-80df-aa21-f8542020774a" class="">Now he should be inside the Security Group like so. Hit Apply &gt; OK.</p><figure id="276c119e-9176-80fc-8d32-c573dbf19c83" class="image"><a href="image%20216.png"><img style="width:401.97442626953125px" src="image%20216.png"/></a></figure><p id="276c119e-9176-80e9-8772-c82b9b4451d5" class="">
+</p><hr id="283c119e-9176-80d9-ba67-fe913b99e8e6"/><p id="283c119e-9176-8001-b972-d2757452d76f" class="">
+</p><ol type="1" id="276c119e-9176-80d6-ae49-f4b75b092a23" class="numbered-list" start="9"><li>Follow the above steps again but for the Personal Security Group, and add the same user.</li></ol><figure id="276c119e-9176-80a3-a277-de326b8408f4" class="image"><a href="image%20217.png"><img style="width:532.98291015625px" src="image%20217.png"/></a></figure><p id="276c119e-9176-8037-88d7-daff254b21c2" class="">
+</p><hr id="276c119e-9176-80f8-bf0b-e598d6cc4f69"/><p id="276c119e-9176-8001-8a18-fa202c0e29fa" class="">
+</p><ol type="1" id="276c119e-9176-8060-ae27-ce923b4c0455" class="numbered-list" start="10"><li>We have now added the end user into HR, and Personal. To confirm this has worked go into  the HR Organisational Unit on the right hand side in Users and Computers, and double click the User, in my example it’s Simon.</li></ol><figure id="276c119e-9176-801a-8dda-fc52f8598558" class="image"><a href="image%20218.png"><img style="width:709.96875px" src="image%20218.png"/></a></figure><p id="283c119e-9176-80dc-aa6e-df6450882a0f" class="">
+</p><hr id="276c119e-9176-80f8-8241-cd70f498a7c9"/><p id="283c119e-9176-8032-8b15-d00b7a18614e" class="">
+</p><ol type="1" id="276c119e-9176-8074-9043-ec80c9f4dc1e" class="numbered-list" start="11"><li>Inside of the Users Properties go to Member Of tab, you should see if you have done correctly that they are apart of both the groups HR, and Personal.</li></ol><figure id="276c119e-9176-80dd-95f1-f7d237340d48" class="image"><a href="image%20219.png"><img style="width:411.97442626953125px" src="image%20219.png"/></a></figure><p id="276c119e-9176-80da-87fc-f0dc681fb41b" class="">
+</p><hr id="276c119e-9176-80c1-8315-dac1441bbff0"/><p id="276c119e-9176-802c-825d-ffb2f7a1029d" class="">
+</p><h1 id="276c119e-9176-80b3-87fd-dbd05f3f6947" class="">Setting Permissions to Shares</h1><p id="276c119e-9176-80bc-a400-dc1352247566" class="">We will now make sure the shared folders are correctly connected in this next walkthrough continuing on,</p><ol type="1" id="276c119e-9176-8079-aae6-ec03e8c9ee59" class="numbered-list" start="1"><li>Inside the Windows Server machine go into File Explorer &gt; Local &gt; Shares, and access the properties to both of the folders, HR and Personal.</li></ol><figure id="276c119e-9176-80d8-b1f6-d52c8a30010c" class="image"><a href="image%20220.png"><img style="width:709.984375px" src="image%20220.png"/></a></figure><p id="283c119e-9176-80f0-9d40-d42670155612" class="">
+</p><hr id="276c119e-9176-80c7-abd4-e8763db4e8df"/><p id="283c119e-9176-8010-ace0-db101bbe0b06" class="">
+</p><ol type="1" id="276c119e-9176-8091-9376-dbe49ea5f2e5" class="numbered-list" start="2"><li>Then on Personal Properties go to Security Tab &gt; Advanced.</li></ol><figure id="276c119e-9176-808a-9cd6-cfa777cac4c7" class="image"><a href="image%20221.png"><img style="width:363.9772644042969px" src="image%20221.png"/></a></figure><p id="283c119e-9176-809e-a3c1-e1b4b7859622" class="">
+</p><hr id="276c119e-9176-80b6-92f3-e03f9324a7aa"/><p id="283c119e-9176-80c2-959d-e4a0e7ea2d92" class="">
+</p><ol type="1" id="276c119e-9176-80f8-b948-cdb708dd7140" class="numbered-list" start="3"><li>Inside Advanced Security Settings click Disable inheritance. Disabling inheritance on a shared folder stops it from automatically receiving permissions from its parent. You can then set custom permissions for that folder only.</li></ol><figure id="276c119e-9176-8040-95b5-cfab702e5bca" class="image"><a href="image%20222.png"><img style="width:709.96875px" src="image%20222.png"/></a></figure><p id="283c119e-9176-8062-b9d1-d5799f986694" class="">
+</p><hr id="276c119e-9176-8071-91e7-e56030dac36b"/><p id="283c119e-9176-8088-a32b-e3e7f590db03" class="">
+</p><ol type="1" id="276c119e-9176-80a8-886b-f378e9dba142" class="numbered-list" start="4"><li>Click on <em>Convert inherited permissions into explicit permissions on this object. </em>This should keep current access, but make it editable.</li></ol><figure id="276c119e-9176-80a8-af71-e4302256a793" class="image"><a href="image%20223.png"><img style="width:524.9715576171875px" src="image%20223.png"/></a></figure><p id="283c119e-9176-8037-8661-c37a67ab65d6" class="">
+</p><hr id="276c119e-9176-8022-ab01-e80a84d71ae5"/><p id="283c119e-9176-8080-bf39-e5c609e29fef" class="">
+</p><ol type="1" id="276c119e-9176-8064-9376-d188ee345f21" class="numbered-list" start="5"><li>Now remove Users. Then click Add.</li></ol><figure id="276c119e-9176-8004-a467-c99161abe0a7" class="image"><a href="image%20224.png"><img style="width:709.96875px" src="image%20224.png"/></a></figure><p id="283c119e-9176-80fc-a046-f3198e039f70" class="">
+</p><hr id="276c119e-9176-80cf-901d-f993441d4f55"/><p id="283c119e-9176-80ba-ba06-c12ba11288c8" class="">
+</p><ol type="1" id="276c119e-9176-8053-856a-e1a21c02fc0b" class="numbered-list" start="6"><li>Go to Select a principal &gt; and input the helpdesk user.</li></ol><figure id="276c119e-9176-809f-95b9-d0520eb293a2" class="image"><a href="image%20225.png"><img style="width:709.96875px" src="image%20225.png"/></a></figure><p id="283c119e-9176-80fb-b6e0-d7d6ba2cf36a" class="">
+</p><hr id="276c119e-9176-8090-8dd0-c8d08914ec93"/><p id="283c119e-9176-8061-b2e4-c476331bd4c0" class="">
+</p><ol type="1" id="276c119e-9176-8068-862b-c8e7e001f811" class="numbered-list" start="7"><li>On permissions click on Modify &gt; OK &gt; Apply.</li></ol><figure id="276c119e-9176-80f2-9d0b-c01b2258e745" class="image"><a href="image%20226.png"><img style="width:709.96875px" src="image%20226.png"/></a></figure><figure id="276c119e-9176-80aa-aa16-f63a5a839dd5" class="image"><a href="image%20227.png"><img style="width:710px" src="image%20227.png"/></a></figure><p id="283c119e-9176-8067-ab89-c01dd24482ad" class="">
+</p><hr id="276c119e-9176-807b-bf67-fa7344aefac5"/><p id="283c119e-9176-80a6-be17-d8f9ba7a86d0" class="">
+</p><ol type="1" id="276c119e-9176-8027-9d9a-ec7431239e43" class="numbered-list" start="8"><li>Now do the prior steps up 5 and 6 again for Personal, when we clicked on add principal, but this time input personal.</li></ol><figure id="276c119e-9176-80da-8242-c91e6799ec66" class="image"><a href="image%20228.png"><img style="width:709.984375px" src="image%20228.png"/></a></figure><p id="283c119e-9176-8064-901c-cb80405836dd" class="">
+</p><hr id="276c119e-9176-808a-b3b0-ff3cb8a4b097"/><p id="283c119e-9176-80cc-bee8-d799fdb0ca4d" class="">
+</p><ol type="1" id="276c119e-9176-8077-b113-ca05dbb04948" class="numbered-list" start="9"><li>Click Modify &gt; OK &gt; Apply.</li></ol><figure id="276c119e-9176-800e-9029-dcae6783d478" class="image"><a href="image%20229.png"><img style="width:709.984375px" src="image%20229.png"/></a></figure><p id="283c119e-9176-8099-9126-eae0e1da683d" class="">
+</p><hr id="276c119e-9176-80f0-85f7-df684564c0cc"/><p id="283c119e-9176-80d8-b98d-d071cedc5c30" class="">
+</p><ol type="1" id="276c119e-9176-80a6-85bd-e8af361f5474" class="numbered-list" start="10"><li>Back inside our Personal folder properties go to the Sharing tab &gt; Share</li></ol><figure id="276c119e-9176-804f-891f-d5cf4a1a6cf0" class="image"><a href="image%20230.png"><img style="width:362.9829406738281px" src="image%20230.png"/></a></figure><p id="283c119e-9176-80be-81f4-daaf3de20068" class="">
+</p><hr id="276c119e-9176-8040-8c2a-d83050b4c1c5"/><p id="283c119e-9176-8045-8c5b-c0722157f44d" class="">
+</p><ol type="1" id="276c119e-9176-80f8-aa86-ce1cef2c660b" class="numbered-list" start="11"><li>Now for Permission Level on Personal set it to Read/Write &gt; Share.</li></ol><figure id="276c119e-9176-807a-b08a-ce2f89ba73ce" class="image"><a href="image%20231.png"><img style="width:614.9715576171875px" src="image%20231.png"/></a></figure><p id="283c119e-9176-8051-9d80-cf76adee9e86" class="">
+</p><hr id="276c119e-9176-8024-87fb-ce82f8656c94"/><p id="283c119e-9176-8019-a469-e0b1883c605e" class="">
+</p><ol type="1" id="276c119e-9176-8002-bcf4-d5d3a73619f3" class="numbered-list" start="12"><li>Then Done.</li></ol><figure id="277c119e-9176-80a8-b01e-e72e5a952f1f" class="image"><a href="image%20232.png"><img style="width:532.34375px" src="image%20232.png"/></a></figure><p id="283c119e-9176-80c8-a23d-ef0037bdd4ec" class="">
+</p><hr id="276c119e-9176-80e6-841e-d1e0b7e36024"/><p id="283c119e-9176-8051-afd7-c08ad0f8e7d1" class="">
+</p><ol type="1" id="277c119e-9176-8060-9b48-dc59ab1bb47e" class="numbered-list" start="13"><li>Now right click the HR folder &gt; Properties &gt; Security &gt; Advanced. Then click on Disable inheritance.</li></ol><figure id="277c119e-9176-80af-93c1-fc13cc1099d5" class="image"><a href="image%20233.png"><img style="width:709.984375px" src="image%20233.png"/></a></figure><p id="283c119e-9176-8071-b2d9-fcb0a45c9269" class="">
+</p><hr id="277c119e-9176-802f-8330-fcad91321396"/><p id="283c119e-9176-80bf-8284-fa2260996b82" class="">
+</p><ol type="1" id="277c119e-9176-8000-9144-e171b50824bd" class="numbered-list" start="14"><li>Select the following.</li></ol><figure id="277c119e-9176-80e5-9f95-d934edbc46e6" class="image"><a href="image%20234.png"><img style="width:709.984375px" src="image%20234.png"/></a></figure><p id="283c119e-9176-8067-abd0-f06c4db5f1dd" class="">
+</p><hr id="277c119e-9176-80f1-b536-cd3e794cecfa"/><p id="283c119e-9176-805b-b9f3-e5fffbd6cad4" class="">
+</p><ol type="1" id="277c119e-9176-802d-8c77-c91124efb8a5" class="numbered-list" start="15"><li>Now remove the following Users from this share &gt; Then click Apply.</li></ol><figure id="277c119e-9176-808e-92e5-edd63f15b813" class="image"><a href="image%20235.png"><img style="width:709.96875px" src="image%20235.png"/></a></figure><p id="283c119e-9176-808d-949b-c9960ff61d6a" class="">
+</p><hr id="277c119e-9176-80de-9442-db24dd0419f9"/><p id="283c119e-9176-80bb-bb87-cf9b48c05805" class="">
+</p><ol type="1" id="277c119e-9176-8016-92e3-fd838d9464bd" class="numbered-list" start="16"><li>Now click on Add &gt; Select a principal &gt; input the user helpdesk.</li></ol><figure id="277c119e-9176-80d5-86fd-c771f671c0b6" class="image"><a href="image%20236.png"><img style="width:709.96875px" src="image%20236.png"/></a></figure><p id="283c119e-9176-8057-849a-fb0d05019228" class="">
+</p><hr id="277c119e-9176-80b4-abdf-c0c88ebc47ee"/><p id="283c119e-9176-802f-b41b-dde1cf191bba" class="">
+</p><ol type="1" id="277c119e-9176-8080-b29a-e0af757310b9" class="numbered-list" start="17"><li>Then apply Modify &gt; Ok</li></ol><figure id="277c119e-9176-800e-8917-e7934203e048" class="image"><a href="image%20237.png"><img style="width:709.984375px" src="image%20237.png"/></a></figure><p id="283c119e-9176-800d-99ce-f96f9c5f7023" class="">
+</p><hr id="277c119e-9176-80aa-b988-efb547e6c8e7"/><p id="283c119e-9176-80c7-a0cd-ffd743a1094b" class="">
+</p><ol type="1" id="277c119e-9176-8078-8aff-d61dded5fc7a" class="numbered-list" start="18"><li>Now do the same for adding HR.</li></ol><figure id="277c119e-9176-80d4-8f9a-d105a85d5794" class="image"><a href="image%20238.png"><img style="width:709.96875px" src="image%20238.png"/></a></figure><p id="283c119e-9176-80f0-afe4-cf997c1236c5" class="">
+</p><hr id="277c119e-9176-809e-9aa2-faf852980d0c"/><p id="283c119e-9176-80e1-9fb9-d10969594fe2" class="">
+</p><ol type="1" id="277c119e-9176-8062-9e18-ea4c493ae934" class="numbered-list" start="19"><li>Then click on Modify &gt; OK, then Apply.</li></ol><figure id="277c119e-9176-80c1-82cc-fbe2057b5273" class="image"><a href="image%20239.png"><img style="width:709.984375px" src="image%20239.png"/></a></figure><p id="277c119e-9176-807d-ace3-fee0d9cb8fa5" class="">
+</p><figure id="277c119e-9176-80a6-8656-d3aa73b99104" class="image"><a href="image%20240.png"><img style="width:709.984375px" src="image%20240.png"/></a></figure><p id="283c119e-9176-8006-bffd-ce2c042c40df" class="">
+</p><hr id="277c119e-9176-80e5-952c-d88b9380f34e"/><p id="283c119e-9176-802f-ba2d-c915e7624605" class="">
+</p><ol type="1" id="277c119e-9176-808c-b17a-db9c219eaefd" class="numbered-list" start="20"><li>Now go to Sharing tab inside HR Properties &gt; Share &gt; then give Read/Write permissions to HR, then click Share.</li></ol><figure id="277c119e-9176-803f-a736-fe5fd24ed358" class="image"><a href="image%20241.png"><img style="width:709.984375px" src="image%20241.png"/></a></figure><p id="277c119e-9176-805f-8e85-c2b1feff3aa3" class="">
+</p><hr id="277c119e-9176-80c9-b2a6-d410a797b80d"/><h1 id="277c119e-9176-805d-81fc-e58ccbd03760" class="">Testing the Shares</h1><p id="277c119e-9176-80b9-a740-d0e1a4cbae18" class="">Now to test if we have done it correctly we will need to spin up the user machine, and login as the user we setup, and put inside HR to see if we can access the shares from the end users machine.</p><p id="277c119e-9176-80f8-aba3-f075d912a834" class="">
+</p><hr id="277c119e-9176-80db-b412-d7586ad83a55"/><p id="283c119e-9176-80eb-a04c-d4b9bbcfc159" class="">
+</p><ol type="1" id="277c119e-9176-8049-b090-d2a5afa556ed" class="numbered-list" start="1"><li>Login to the User machine as the User.</li></ol><figure id="277c119e-9176-8090-ba78-d01ed3719e6b" class="image"><a href="image%20242.png"><img style="width:709.984375px" src="image%20242.png"/></a></figure><p id="283c119e-9176-8051-8875-f7f2a4db8303" class="">
+</p><hr id="277c119e-9176-805d-9e00-f67dc9c2e2ef"/><p id="283c119e-9176-802b-ad91-d2e2fb73c4e0" class="">
+</p><ol type="1" id="277c119e-9176-8091-8563-f86b7e0fc54a" class="numbered-list" start="2"><li>Now to help us map these shares we will need the network path for them. This can be found on the Domain machine inside Shares folder &gt; Properties for both shares &gt; Inside the Sharing tab you can find it inside both, this information is crucial for mapping the user to them.</li></ol><div id="277c119e-9176-802c-ba93-cb614e89584d" class="column-list"><div id="277c119e-9176-8042-8a9c-ff91fecf2bca" style="width:50%" class="column"><figure id="277c119e-9176-8047-9e0b-d3a83f7871e6" class="image"><a href="image%20243.png"><img style="width:242.15908813476562px" src="image%20243.png"/></a></figure></div><div id="277c119e-9176-808c-8ade-e2d36b20ed5e" style="width:50%" class="column"><figure id="277c119e-9176-80c0-8615-cd6d1ecda86d" class="image"><a href="image%20244.png"><img style="width:242.15908813476562px" src="image%20244.png"/></a></figure></div></div><p id="283c119e-9176-80d9-bc0a-df5c04075066" class="">
+</p><hr id="283c119e-9176-8072-87c9-d74fb931c637"/><p id="283c119e-9176-8037-a312-c4d1bef414fe" class="">
+</p><ol type="1" id="277c119e-9176-803e-a788-e52027bc5ab6" class="numbered-list" start="3"><li>Now to test if the User has access to the HR share, simply open up file explorer &gt; Network, then click on the top search bar for directories.</li></ol><figure id="277c119e-9176-8029-b719-d689d95fa1b8" class="image"><a href="image%20245.png"><img style="width:709.984375px" src="image%20245.png"/></a></figure><p id="283c119e-9176-8067-8ccf-e628f4af080a" class="">
+</p><hr id="277c119e-9176-8059-bd4a-fa7b228815ba"/><p id="283c119e-9176-80a3-844a-cf72623198e5" class="">
+</p><ol type="1" id="277c119e-9176-80cd-9dd4-c89f60bea2ad" class="numbered-list" start="4"><li>Now copy the Network Path for the HR share to see if we can access it.</li></ol><figure id="277c119e-9176-8000-88a3-c04f02d76954" class="image"><a href="image%20246.png"><img style="width:532.34375px" src="image%20246.png"/></a></figure><p id="283c119e-9176-8022-9fd5-ccda72e18e5a" class="">
+</p><hr id="277c119e-9176-8015-9bec-fcf3a5b91df0"/><p id="283c119e-9176-8088-8792-eae32ebb4983" class="">
+</p><ol type="1" id="277c119e-9176-80eb-98e2-cd5b58471644" class="numbered-list" start="5"><li>For a fast way to map this shared folder, from the bar at the top click and drag the folder into This PC.</li></ol><figure id="277c119e-9176-806f-beb3-d86681b4aa35" class="image"><a href="image%20247.png"><img style="width:532.34375px" src="image%20247.png"/></a></figure><p id="283c119e-9176-80c4-ad40-dcfab6d5686f" class="">
+</p><hr id="277c119e-9176-8085-8169-ee674687ee53"/><p id="283c119e-9176-80e0-a7ff-f8830f14dbec" class="">
+</p><ol type="1" id="277c119e-9176-80f4-8e68-d90f222ff1ed" class="numbered-list" start="6"><li>Then click Finish.</li></ol><figure id="277c119e-9176-803b-bfc6-e0101dd9fd8c" class="image"><a href="image%20248.png"><img style="width:532.3295288085938px" src="image%20248.png"/></a></figure><p id="283c119e-9176-801d-abec-ef37e3b5de73" class="">
+</p><hr id="277c119e-9176-8079-8d5c-ce4ca6230f40"/><p id="283c119e-9176-8066-ac1e-d4a9b144786d" class="">
+</p><ol type="1" id="277c119e-9176-80e6-afa7-c5ac83cf1f21" class="numbered-list" start="7"><li>Now the HR shared folder should be mapped liked so.</li></ol><figure id="277c119e-9176-8047-8c0c-f5fc4ca2ab68" class="image"><a href="image%20249.png"><img style="width:532.3295288085938px" src="image%20249.png"/></a></figure><p id="277c119e-9176-80dd-94c1-e8c38efe0e30" class="">
+</p><hr id="277c119e-9176-80b1-8fd9-fab877bb2909"/><p id="277c119e-9176-805c-b585-e2d219705eab" class="">
+</p><ol type="1" id="277c119e-9176-80b5-b6c4-dddafb0d1fa7" class="numbered-list" start="8"><li>Another way to map a Network Drive is go to This PC &gt; Right Click &gt; Map Network Drive &gt; Then input the folder address location of the drive, in this example I put the personal network drive.</li></ol><figure id="277c119e-9176-805d-8844-c279748119d2" class="image"><a href="image%20250.png"><img style="width:532.3295288085938px" src="image%20250.png"/></a></figure><p id="277c119e-9176-805e-bac9-ec584c29b537" class="">
+</p><hr id="277c119e-9176-80e6-98ea-f9aefff130a2"/><p id="277c119e-9176-801d-996c-d84bda686f8a" class="">
+</p><ol type="1" id="277c119e-9176-8013-bea2-f301f44dc209" class="numbered-list" start="9"><li>Also you can connect user to a Shared Drive, and give them their own personal folder via users and computers in Active Directory like so - Inside Profile tab, and inputting the following string for Home Folder </li></ol><p id="277c119e-9176-8057-85e4-f8a797509212" class="">
+</p><p id="277c119e-9176-8056-a4cf-fc2c81037b75" class="">                         <em><strong> \\SERVER22\Personal\%username%</strong></em></p><p id="277c119e-9176-80c6-96c8-fe2778af1b0a" class="">
+</p><p id="277c119e-9176-802e-bc84-e97968957d5e" class="">in this example we will be using the share called Personal we setup.</p><figure id="277c119e-9176-8011-a7d0-f01ccb342ca5" class="image"><a href="image%20251.png"><img style="width:532.34375px" src="image%20251.png"/></a></figure><p id="283c119e-9176-802b-920c-e863017bc54d" class="">
+</p><hr id="277c119e-9176-803a-bd37-ce850a9f34dc"/><p id="283c119e-9176-8007-848e-dff76c3cc3bc" class="">
+</p><ol type="1" id="277c119e-9176-807d-8f3b-d2103a2f0bd1" class="numbered-list" start="10"><li>Now sign out of the user machine in my example Simon from the start menu, sign back in, and when you open file explorer you should be able to see the personal drive for the user is mapped also.</li></ol><figure id="277c119e-9176-8092-ac5d-f4dc3006c824" class="image"><a href="image%20252.png"><img style="width:624px" src="image%20252.png"/></a></figure><p id="277c119e-9176-8081-94c5-f4e31c678fc8" class=""><a href="9%20Windows%2010%20Remote%20Desktop%20AD%20277c119e917680b9942cf7a97d07dd48.html">9. Windows 10 Remote Desktop AD</a> </p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

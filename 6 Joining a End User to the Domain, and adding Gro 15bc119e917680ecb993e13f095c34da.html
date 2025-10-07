@@ -1,0 +1,940 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>6. Joining a End User to the Domain, and adding Group Policy.</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 111, 200, 0.09);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(134, 131, 126, 1);
+	fill: rgba(134, 131, 126, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(63, 126, 190, 1);
+	fill: rgba(63, 126, 190, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(232, 242, 250, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 99, 174, 0.172); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="15bc119e-9176-80ec-b993-e13f095c34da" class="page sans"><header><h1 class="page-title">6. Joining a End User to the Domain, and adding Group Policy.</h1><p class="page-description"></p></header><div class="page-body"><p id="1e2c119e-9176-80f2-99ed-d33c6197ffa9" class="">For this part we are going to create another Windows 10 machine like before, but this time we are going to call this machine <strong>Win 10 User</strong>. Please refer back to Setting up Virtual Box walkthrough, this will show you how to create a virtual box, and the Windows 10 installation/setup process encase you don’t remember - <a href="1%20Setting%20up%20Virtual%20Boxes%20132c119e917680a0bd7cc737daac95f3.html">1. Setting up Virtual Boxes</a> and make sure to boot up the <strong>Windows Server </strong>machine is on.</p><p id="15bc119e-9176-80dc-832d-fce68356614c" class="">
+</p><figure id="15bc119e-9176-800c-ac08-d901506ca20b" class="image"><a href="image%20125.png"><img style="width:707.96875px" src="image%20125.png"/></a></figure><p id="1e2c119e-9176-8020-96b2-fedb0910a40f" class="">
+</p><hr id="285c119e-9176-8070-a895-f5d2cb88fccc"/><p id="285c119e-9176-805e-b253-dc6496169a9c" class="">
+</p><ol type="1" id="15bc119e-9176-8031-96a9-fd43460289f7" class="numbered-list" start="1"><li>Once you have the new <strong>Win10 User</strong>  machine loading up in the background after following the setup steps again, load up the <strong>Win10 Helpdesk.</strong></li></ol><figure id="164c119e-9176-80ae-9da2-fda997c4626d" class="image" style="text-align:center"><a href="image%20126.png"><img style="width:624px" src="image%20126.png"/></a></figure><p id="285c119e-9176-8054-b37b-c47a1df2dbf8" class="">
+</p><hr id="285c119e-9176-8084-81e3-e568ce4e6cec"/><p id="285c119e-9176-80ec-8865-d3e49f9daca1" class="">
+</p><ol type="1" id="164c119e-9176-80ee-ad97-c5ad4269a787" class="numbered-list" start="2"><li>Once you have logged into the <strong>Helpdesk </strong>machine go ahead on the start menu and open up <strong>Active Directory Users and Computers</strong> like so.</li></ol><figure id="164c119e-9176-802c-ac98-fb02644f89d6" class="image" style="text-align:right"><a href="image%20127.png"><img style="width:672px" src="image%20127.png"/></a></figure><p id="164c119e-9176-8097-95f4-eee49464953d" class="">       </p><hr id="285c119e-9176-80a8-8d3d-f08492868086"/><p id="285c119e-9176-8051-ace9-f858a915366b" class="">
+</p><ol type="1" id="285c119e-9176-8048-ab0a-eb56cf27cd67" class="numbered-list" start="3"><li>Now for this we will right click the <strong>Domain </strong>&gt; <strong>New</strong> &gt; <strong>Organizational Unit</strong>. <figure id="164c119e-9176-8057-8d21-d1d619bcf45a" class="image" style="text-align:center"><a href="image%20128.png"><img style="width:720px" src="image%20128.png"/></a></figure></li></ol><p id="164c119e-9176-80e3-a6ac-e9850cbba043" class="">Note the reason for making a new <strong>Organizational Unit</strong> is to help keep everything organised. So for example you might have a Organisation Unit for departments such as <strong>HR</strong>, and <strong>IT</strong> in real world environments to keep users separate. </p><p id="1e2c119e-9176-8068-9cf6-e3640f2fdd8a" class="">
+</p><hr id="1e2c119e-9176-80b6-a43e-e100076b9758"/><div id="164c119e-9176-805a-85c6-cfc84411ad49" class="column-list"><div id="164c119e-9176-80a5-9ff6-f2fab451aa30" style="width:93.75%" class="column"><ol type="1" id="164c119e-9176-805d-a4ee-da775705b12d" class="numbered-list" start="4"><li>In our mock environment Input <strong>HR </strong>for the name of this Organizational Unit. Go ahead and click OK.</li></ol><figure id="164c119e-9176-80d4-8025-c05137bd3224" class="image"><a href="image%20129.png"><img style="width:1536px" src="image%20129.png"/></a></figure><p id="203c119e-9176-805f-897a-d6f0dfd754b8" class="">
+</p><hr id="203c119e-9176-80de-99d1-f4eba4d43a32"/><p id="203c119e-9176-80b4-a2f1-f010639fe2a6" class="">
+</p><ol type="1" id="164c119e-9176-8020-9fc8-c941ec9ae1fb" class="numbered-list" start="5"><li>Once you have created <strong>HR Organizational Unit</strong>, go ahead and right click on the <strong>Users </strong>folder, <strong>New</strong> &gt; <strong>User</strong>.</li></ol><figure id="164c119e-9176-804d-a89e-ea22708e6153" class="image"><a href="image%20130.png"><img style="width:624px" src="image%20130.png"/></a></figure><p id="203c119e-9176-80f9-841b-ea99c421668a" class="">
+</p><hr id="203c119e-9176-80ca-a3b2-d295ccdeaf6c"/><p id="203c119e-9176-80f3-b60d-ffea160302de" class="">
+</p><ol type="1" id="164c119e-9176-8098-a88e-e502da47fd3c" class="numbered-list" start="6"><li>Now go ahead and fill in the following boxes for a new User, you can name them however you like. In my example I called it Simon. Once done hit next</li></ol><figure id="164c119e-9176-80a4-bf8c-d15e41e6ee92" class="image"><a href="image%20131.png"><img style="width:576px" src="image%20131.png"/></a></figure><p id="203c119e-9176-8042-a237-fd5dd918b99b" class="">
+</p><hr id="203c119e-9176-80aa-a16c-f43176143563"/><ol type="1" id="164c119e-9176-8019-a31b-c011be693806" class="numbered-list" start="7"><li>Add a password for login. Use <strong>Welcome1 (or 2) </strong>as a password to keep it simple. Make sure to uncheck boxes at the bottom, then click <strong>Next</strong> &gt; <strong>Finish</strong>.</li></ol><figure id="164c119e-9176-807f-8ce4-e6a647307359" class="image"><a href="image%20132.png"><img style="width:576px" src="image%20132.png"/></a></figure></div><div id="164c119e-9176-8000-8f87-cfcdb334e5bd" style="width:6.250000000000004%" class="column"><p id="164c119e-9176-8075-a6f3-eb85540a7449" class="">
+</p><p id="164c119e-9176-8016-a509-fa5d7ee6c54c" class="">
+</p><p id="1e2c119e-9176-80f9-bdc3-e9ff08f7e77d" class="">
+</p><p id="164c119e-9176-80f4-b552-f4500074a86a" class="">
+</p></div></div><p id="1e2c119e-9176-8005-91b8-f255006f8b92" class="">
+</p><hr id="164c119e-9176-8061-acfc-eb577fa7e694"/><p id="221c119e-9176-80bc-92d8-f9827358fe5d" class="">
+</p><ol type="1" id="221c119e-9176-8096-ba50-c4df8b664713" class="numbered-list" start="8"><li>Then create another group called IT, and add the helpdesk administrator account to it.</li></ol><figure id="221c119e-9176-808a-b941-df18ca673331" class="image"><a href="image%20133.png"><img style="width:687.6278076171875px" src="image%20133.png"/></a></figure><p id="26ac119e-9176-804c-be6e-ede29738f903" class="">
+</p><hr id="164c119e-9176-808c-ad6b-e475bd8da8a9"/><p id="26ac119e-9176-801d-a7e3-d862c7d8ac19" class="">
+</p><ol type="1" id="26ac119e-9176-806a-9e4a-cfe450677daf" class="numbered-list" start="9"><li>Then put the user simon into HR Organisational Unit.</li></ol><figure id="26ac119e-9176-8028-8bcf-ec983006d63b" class="image"><a href="image%20134.png"><img style="width:709.96875px" src="image%20134.png"/></a></figure><p id="26ac119e-9176-8050-89bb-c5b12b118c4c" class="">
+</p><hr id="164c119e-9176-80d4-b845-cd2ce1ec5985"/><p id="26ac119e-9176-805b-86d7-d7965f3046e0" class="">
+</p><ol type="1" id="26ac119e-9176-80df-a2ac-f145de0ca2e8" class="numbered-list" start="10"><li>On the top go to View &gt; Advanced Features </li></ol><figure id="26ac119e-9176-80b2-9b80-c8de256345e5" class="image"><a href="image%20135.png"><img style="width:709.984375px" src="image%20135.png"/></a></figure><p id="26dc119e-9176-8032-9617-da5188a07b06" class="">
+</p><p id="26ac119e-9176-8039-9283-e9e63fff6b74" class=""><a href="Users%20&amp;%20Computers%20Advanced%20Features%20(Organisationa%201e2c119e917680c09f7dfc858b3b0787.html">Users &amp; Computers Advanced Features (Organisational Units)</a> </p><p id="26dc119e-9176-8077-97a4-daea16b07b00" class=""><a href="How%20to%20Check%20What%20Group%20Policy%20a%20User%20is%20part%20of,%20%201e2c119e917680b49611e02de2ea27da.html">How to Check What Group Policy a User is part of, and What system they are on</a> </p><p id="164c119e-9176-80c9-8562-ee1da2347c0b" class="">
+</p><h1 id="164c119e-9176-80a1-b66c-c5b8d819edb2" class=""><span style="border-bottom:0.05em solid">Resultant Set of Policy, (How to Check What Group Policy a User is part of, and What system they are on)</span></h1><p id="164c119e-9176-8010-ba17-e8c7d1810274" class="">Here is something else which is useful to know for finding out about what group policy, and system a user is a part of in Users and Computers on MS Active Directory.</p><p id="164c119e-9176-80cd-b891-dc0238279d44" class="">
+</p><p id="1e2c119e-9176-802d-b167-e19997a13125" class="">
+</p><p id="164c119e-9176-80d5-883e-ddcacd383c7b" class="">
+</p><ol type="1" id="164c119e-9176-8075-8b0b-c4996ab23fe4" class="numbered-list" start="1"><li>For our example go into the <strong>IT</strong> folder, find the helpdesk user, right click &gt; <strong>All Tasks</strong> &gt; <strong>Resultant Set of Policy (Logging)</strong></li></ol><figure id="164c119e-9176-8014-9593-cf8cc13fcac6" class="image"><a href="image%20136.png"><img style="width:720px" src="image%20136.png"/></a></figure><p id="285c119e-9176-8014-a9a3-d788cdd1e7d2" class="">
+</p><hr id="285c119e-9176-80c5-b2d5-f016749e9533"/><p id="285c119e-9176-80a5-88f8-c0b874631794" class="">
+</p><ol type="1" id="164c119e-9176-8008-b2e3-e8f8afbe5818" class="numbered-list" start="2"><li>Leave the option on <strong>This computer</strong> &gt; <strong>Next</strong></li></ol><figure id="164c119e-9176-806f-b747-fc782bc947ba" class="image"><a href="image%20137.png"><img style="width:672px" src="image%20137.png"/></a></figure><p id="285c119e-9176-8093-b060-da76ad04a1b7" class="">
+</p><hr id="285c119e-9176-8014-9aad-f3c966f3b87e"/><p id="285c119e-9176-80a7-ab54-f9e800f080e6" class="">
+</p><ol type="1" id="164c119e-9176-80ca-a8cc-dc75613ae704" class="numbered-list" start="3"><li>As you can see this is the User which we selected <strong>helpdesk. </strong>Click <strong>Next</strong></li></ol><figure id="164c119e-9176-80bf-b80b-c5d4440f6b35" class="image"><a href="image%20138.png"><img style="width:672px" src="image%20138.png"/></a></figure><p id="285c119e-9176-80a5-bf8c-dce43e7432bc" class="">
+</p><hr id="285c119e-9176-8028-8447-ea94f05c491c"/><p id="285c119e-9176-80e6-9300-fe653cfc4767" class="">
+</p><ol type="1" id="164c119e-9176-80c1-b917-ef5714dc4bab" class="numbered-list" start="4"><li>Summary. Hit <strong>Next.</strong></li></ol><figure id="164c119e-9176-80a0-8e56-ef989ed340d1" class="image"><a href="image%20139.png"><img style="width:720px" src="image%20139.png"/></a></figure><p id="285c119e-9176-808f-b816-f019b6a75188" class="">
+</p><hr id="285c119e-9176-800f-bd74-c87d0cc98e09"/><p id="285c119e-9176-803d-9d55-dc5854589e25" class="">
+</p><ol type="1" id="164c119e-9176-80d3-a227-e6e79df6720e" class="numbered-list" start="5"><li>Done, then hit <strong>Finish.</strong></li></ol><figure id="164c119e-9176-8062-816e-e6d4ad59a103" class="image"><a href="image%20140.png"><img style="width:768px" src="image%20140.png"/></a></figure><p id="285c119e-9176-80bf-b123-d5a4aa5f09b6" class="">
+</p><hr id="285c119e-9176-802a-b416-dbd948aede84"/><p id="285c119e-9176-8035-87e7-ea6df7da45ee" class="">
+</p><ol type="1" id="164c119e-9176-8088-8862-d9d7ece2cf8b" class="numbered-list" start="6"><li>Now we can see the <strong>group policy </strong>the user <strong>helpdesk </strong>is part of called <strong>HELPDESK</strong>, and also the system it’s on called <strong>DESKTOP1</strong></li></ol><figure id="164c119e-9176-80ad-ba58-daae16d1d97c" class="image"><a href="image%20141.png"><img style="width:816px" src="image%20141.png"/></a></figure><h1 id="164c119e-9176-80f8-96fe-f3d18ac918f8" class=""><span style="border-bottom:0.05em solid">Group Policy</span></h1><p id="164c119e-9176-8050-9e86-ef381b3818d6" class="">This section is all about group policy, finding it, and implementing on our Domain.</p><p id="164c119e-9176-8028-85d3-c8656a951049" class="">
+</p><ol type="1" id="164c119e-9176-800f-98bd-c73257299afe" class="numbered-list" start="1"><li>On our <strong>helpdesk </strong>user we we will open up <strong>server manager </strong>from the start menu. Then go ahead into <strong>tools, </strong>and<strong> group policy management.</strong></li></ol><figure id="164c119e-9176-80cc-80e9-cb66c94caa56" class="image"><a href="image%20142.png"><img style="width:707.96875px" src="image%20142.png"/></a></figure><hr id="164c119e-9176-80eb-827b-c90e49ee43fb"/><ol type="1" id="164c119e-9176-80e2-b947-fd26b080d904" class="numbered-list" start="2"><li>Now go drop down from <strong>Forest</strong>, then the Domain name &gt;<strong> Default Domain Policy</strong>, and the <strong>Settings </strong>tab inside <strong>Default Domain Policy. </strong>Then go ahead click on <strong>show all </strong>on the right hand sid<strong>e </strong>to view .</li></ol><figure id="164c119e-9176-8076-a6c3-e8c0d1ff5a2f" class="image"><a href="image%20143.png"><img style="width:707.984375px" src="image%20143.png"/></a></figure><figure id="164c119e-9176-80db-8c84-c99dc664f9a6" class="image"><a href="image%20144.png"><img style="width:720px" src="image%20144.png"/></a></figure><p id="164c119e-9176-8094-9555-f116b17b8ebe" class="">If you scroll further down you can see group policy information on <strong>Account Policies/Password Policy</strong> which contains information<strong> </strong>such as password length, and when it will expire etc. This information is useful to know especially in helpdesk if domain users want to know when their passwords will expire, complexity and etc.</p><figure id="164c119e-9176-80a8-84aa-f7ed953be0c2" class="image"><a href="image%20145.png"><img style="width:707.984375px" src="image%20145.png"/></a></figure><hr id="203c119e-9176-803b-b0dc-c6fb405e3aee"/><h1 id="16cc119e-9176-80cd-b2ce-da489da25188" class=""><span style="border-bottom:0.05em solid">Group Policy - Login/Password Domain Policies</span></h1><p id="16cc119e-9176-802b-aa03-d079487c2c10" class="">In this section we will briefly make some changes to the domain policy for users passwords changing the Account lockout threshold, and how long a user will be locked out in the case of invalid logon attempts. As you can see illustrated from inside the <strong>Group Policy Management, Default Domain Policy </strong>under<strong> Account Policies/Account Lockout Policy </strong>it is set to 0 invalid logon attempts, which is an issue as this mean there is no limit to the amount of times someone can a attempt to login to a user account on the domain, so we will make some changes to this.</p><p id="16cc119e-9176-8027-860d-c5f3a720a171" class=""> </p><figure id="16cc119e-9176-80ef-8ef1-edb5a355c8a6" class="image"><a href="image%20146.png"><img style="width:707.984375px" src="image%20146.png"/></a></figure><hr id="203c119e-9176-8025-b6aa-f50df32d4ae4"/><p id="203c119e-9176-80d9-8bd6-f9f322454ce8" class="">
+</p><ol type="1" id="16cc119e-9176-8072-96f1-e468ee9283b9" class="numbered-list" start="1"><li>Inside <strong>Group Policy Management </strong>go ahead and right click <strong>Default Domain Policy &gt; Edit.</strong></li></ol><figure id="16cc119e-9176-80e8-ae22-e8a9e80a8cf9" class="image"><a href="image%20147.png"><img style="width:480px" src="image%20147.png"/></a></figure><figure id="16cc119e-9176-805d-aa3d-cf698a30ae92" class="image"><a href="image%20148.png"><img style="width:528px" src="image%20148.png"/></a></figure><p id="203c119e-9176-801d-a43e-c536a111c353" class="">
+</p><div id="16cc119e-9176-8072-9f3e-ccf6244f8447" class="column-list"><div id="16cc119e-9176-80a4-9942-d9db4d8c7350" style="width:75%" class="column"><hr id="203c119e-9176-80c4-a489-c84bb75798a5"/><p id="203c119e-9176-8043-af43-c324fad6cb9b" class="">
+</p><ol type="1" id="16cc119e-9176-802c-b23e-c12e18eb3eaf" class="numbered-list" start="2"><li>Now we are inside <strong>Group Policy Management Editor </strong>where we can make changes to the default <strong>group policy </strong>which are set. Go into the following directory to find <strong>Security Settings </strong>inside Windows Setting’s for our domain. And then Double click on <strong>Account Policies</strong> on the right hand side</li></ol></div><div id="16cc119e-9176-8009-ad7a-c19f89984263" style="width:25%" class="column"><p id="16cc119e-9176-80c4-be3a-e28b5f400b12" class="">
+</p><p id="16cc119e-9176-809b-ad82-c42b0c53e2c8" class="">
+</p><p id="16cc119e-9176-8045-a88c-f665dc8c1863" class="">
+</p></div></div><div id="16cc119e-9176-8066-9d55-f5490bd543e1" class="column-list"><div id="16cc119e-9176-80fa-9fbe-db9bc2ade7df" style="width:75%" class="column"><hr id="203c119e-9176-8062-b82d-f9455e5906f4"/><p id="203c119e-9176-809b-b644-cb1f0a1d6df0" class="">
+</p><ol type="1" id="16cc119e-9176-801c-823d-f83bbf7e0818" class="numbered-list" start="3"><li>Now double click on <strong>Account Lockout Policy </strong>to open<strong>.</strong></li></ol><figure id="16cc119e-9176-8032-ab23-cd5f9c567077" class="image"><a href="image%20149.png"><img style="width:480px" src="image%20149.png"/></a></figure></div><div id="16cc119e-9176-8066-9012-d9bedddd4537" style="width:25%" class="column"><p id="16cc119e-9176-8035-be1a-dc162dc0016f" class="">
+</p><p id="16cc119e-9176-80b1-a61a-e404122dd551" class="">
+</p><p id="16cc119e-9176-80ae-a123-ff0dcf855f9b" class="">
+</p><p id="16cc119e-9176-80f0-b69f-c51163e3b194" class="">
+</p><p id="16cc119e-9176-80f1-9ffc-d22213b06176" class="">
+</p></div></div><p id="16cc119e-9176-8090-85f6-d6d50c570e67" class="">
+</p><p id="16cc119e-9176-8045-9219-e91e3bbc9534" class="">
+</p><div id="16cc119e-9176-809f-982a-ecb169cfb22c" class="column-list"><div id="16cc119e-9176-80f8-8203-ddf47800c1b4" style="width:50%" class="column"><figure id="16cc119e-9176-8038-93b2-de6a4e36ac88" class="image"><a href="image%20150.png"><img style="width:330.984375px" src="image%20150.png"/></a></figure></div><div id="16cc119e-9176-8023-a2e1-e340418035ef" style="width:50%" class="column"><p id="16cc119e-9176-8059-9838-dbde524c0937" class="">
+</p><p id="16cc119e-9176-8010-9942-dde23546ce0a" class="">
+</p><p id="16cc119e-9176-805a-a990-e0f2a7261a32" class="">
+</p><p id="16cc119e-9176-806b-a8c6-cec83844e3c5" class="">
+</p><ol type="1" id="16cc119e-9176-80af-a82c-f5736f838449" class="numbered-list" start="4"><li>Once inside <strong>Account Lockout Policy </strong>go ahead and double click on <strong>Account Lockout Duration.</strong></li></ol></div></div><div id="16cc119e-9176-8001-a85d-e05a92fbc559" class="column-list"><div id="16cc119e-9176-8065-9074-fdf483e9e64a" style="width:50%" class="column"><p id="16cc119e-9176-802e-b60c-ce9c4f1c72c9" class="">
+</p><p id="16cc119e-9176-804a-a724-eebe61b17f07" class="">
+</p><p id="16cc119e-9176-809e-9caa-d46793cc3998" class="">
+</p><p id="16cc119e-9176-8059-8abe-db3125d67b57" class="">
+</p><p id="16cc119e-9176-8036-aec8-cb1e9c38cea9" class="">
+</p><p id="16cc119e-9176-80ba-b40a-ff0a34c46fbf" class="">
+</p><ol type="1" id="16cc119e-9176-80f0-910f-e864e5c44da5" class="numbered-list" start="5"><li>When opened go ahead and check <strong>Define this policy setting</strong>. By default for me it is left at 10 minutes, you can change how long the account is locked out for after failed logon attempts, but I’m going to leave it for 10 minutes for now. Once done go ahead click <strong>Apply </strong>then <strong>OK.</strong></li></ol></div><div id="16cc119e-9176-80d8-b658-fb1fd968ca2d" style="width:50%" class="column"><figure id="16cc119e-9176-8019-a36a-cc79791309a7" class="image"><a href="image%20151.png"><img style="width:384px" src="image%20151.png"/></a></figure></div></div><div id="16cc119e-9176-8082-ba24-ed2ed33d1643" class="column-list"><div id="16cc119e-9176-8028-bcbb-f5503b7410e9" style="width:50%" class="column"><figure id="16cc119e-9176-8091-9103-fd58e7f8ad17" class="image"><a href="image%20152.png"><img style="width:463.484375px" src="image%20152.png"/></a></figure></div><div id="16cc119e-9176-80c2-adaa-e52b4071e3f3" style="width:50%" class="column"><p id="16cc119e-9176-80c6-98bc-f85d3e958ee3" class="">
+</p><p id="16cc119e-9176-805d-ab9f-e1190c5eacfc" class="">
+</p><p id="16cc119e-9176-8016-b658-d7c703a2afc2" class="">
+</p><p id="16cc119e-9176-8097-93ff-ce7bf00fe229" class="">
+</p><ol type="1" id="16cc119e-9176-80ff-87a0-df6e1d0560d7" class="numbered-list" start="6"><li>Then double click on <strong>Account Lockout Threshold.</strong></li></ol></div></div><div id="16cc119e-9176-80e8-a14e-f7be592c50cb" class="column-list"><div id="16cc119e-9176-800e-b526-d21c5c5d36dd" style="width:50%" class="column"><p id="16cc119e-9176-80f9-a138-c98a4f000840" class="">
+</p><p id="16cc119e-9176-8093-a786-e99f236fb28d" class="">
+</p><p id="16cc119e-9176-8019-806e-d640d0634e57" class="">
+</p><ol type="1" id="16cc119e-9176-8005-8a8e-f12480af63a4" class="numbered-list" start="7"><li>Here inside <strong>Account Lockout Threshold Properties </strong>is where we can set how many attempts someone can try to login on a user with the incorrect password before it will lock for 10 minutes. Again you can set this to as many attempts as you like, I’m going to change it to <strong>4 </strong>on my domain.</li></ol></div><div id="16cc119e-9176-803e-80e3-fdce9698b645" style="width:50%" class="column"><figure id="16cc119e-9176-80a1-b6a0-c43e0eb477e2" class="image"><a href="image%20153.png"><img style="width:330.984375px" src="image%20153.png"/></a></figure></div></div><div id="16cc119e-9176-802f-9e5c-dbe88ef8cd23" class="column-list"><div id="16cc119e-9176-8091-939e-d66613782b85" style="width:50%" class="column"><figure id="16cc119e-9176-8053-9297-d081031b8dc6" class="image"><a href="image%20154.png"><img style="width:330.984375px" src="image%20154.png"/></a></figure></div><div id="16cc119e-9176-80ba-a17e-dc8a70e11157" style="width:50%" class="column"><p id="16cc119e-9176-8024-acdd-eb12e6756373" class="">
+</p><p id="16cc119e-9176-8058-a205-ed8e0c9f4cb5" class="">
+</p><p id="16cc119e-9176-8009-8974-fbbab39af2c1" class="">
+</p><p id="16cc119e-9176-8097-a5d9-fb3004aea206" class="">
+</p><p id="16cc119e-9176-8024-ae81-d9806b4e1022" class=""><strong>Note: </strong>You can also configure <strong>Reset account Lockout counter </strong>also, but for our walkthrough we don’t need to.</p><p id="16cc119e-9176-8026-8d4e-f941e422da4a" class="">
+</p></div></div><div id="16cc119e-9176-8062-9038-d4246906928c" class="column-list"><div id="16cc119e-9176-803c-9dcc-ef04afa72beb" style="width:50%" class="column"><p id="16cc119e-9176-8094-9cbf-c452dae4e2e9" class="">
+</p><p id="16cc119e-9176-80b0-9c4c-c43bb5bf3a8a" class="">
+</p><p id="16cc119e-9176-80d3-983c-dd53b51b8fdb" class="">
+</p><ol type="1" id="16cc119e-9176-80f8-8a0d-c8a1906cca24" class="numbered-list" start="8"><li>Now we have made some changes to <strong>Account Lockout Policies </strong>on our domain, let’s go back to the left hand side under <strong>Account Policies </strong>and go into <strong>Password Policy</strong>, then double click <strong>Maximum password age.</strong></li></ol><p id="16cc119e-9176-8083-a72d-c07f6f998fc8" class="">
+</p><p id="16cc119e-9176-80c7-adb8-e3f878be67cb" class="">
+</p><p id="16cc119e-9176-8082-92da-f4f3cd4cbb5a" class="">
+</p><p id="16cc119e-9176-8066-b12a-e4098ab7f05c" class="">
+</p><p id="16cc119e-9176-80df-8779-d50be59a0ed5" class="">
+</p><p id="16cc119e-9176-80b7-99ac-f02044606397" class="">
+</p><p id="16cc119e-9176-8018-a19b-e5869122bd0f" class="">
+</p></div><div id="16cc119e-9176-8015-b348-e52db5e7fa33" style="width:50%" class="column"><figure id="16cc119e-9176-80d5-b57f-d7336d38a68d" class="image"><a href="image%20155.png"><img style="width:432px" src="image%20155.png"/></a></figure></div></div><div id="16cc119e-9176-8007-831f-f59456e93179" class="column-list"><div id="16cc119e-9176-8008-a2d4-d87633d35a79" style="width:41.666666666666664%" class="column"><figure id="16cc119e-9176-80b6-a578-e13c4230a77c" class="image"><a href="image%20156.png"><img style="width:384px" src="image%20156.png"/></a></figure></div><div id="16cc119e-9176-8029-ace6-d0fb7b6d1270" style="width:50%" class="column"><p id="16cc119e-9176-8093-a192-ce050382a7f3" class="">
+</p><p id="16cc119e-9176-8039-8a45-c7f8e892b641" class="">
+</p><p id="16cc119e-9176-80fe-bd06-d5bbe0e0c46c" class="">
+</p><p id="16cc119e-9176-80c9-9b57-eb7c70a90cf3" class="">
+</p><ol type="1" id="16cc119e-9176-8071-9566-e743f006015f" class="numbered-list" start="9"><li>In my example I changed the default day’s to <strong>90</strong> for when the Passwords for users on the domain will expire. Once you have made changes hit <strong>Apply </strong>then <strong>OK.</strong></li></ol><p id="16cc119e-9176-808f-ba31-c4cc15481111" class="">
+</p></div><div id="16cc119e-9176-8067-a794-f2b68850ac9d" style="width:8.33333333333336%" class="column"><p id="16cc119e-9176-8061-b235-fc0d4c6f39f2" class="">
+</p><p id="16cc119e-9176-80a5-ac5c-c235b9065bfe" class="">
+</p><p id="16cc119e-9176-80a9-854a-f54018d0a298" class="">
+</p><p id="16cc119e-9176-809a-94d2-f5db6c5128f3" class="">
+</p><p id="16cc119e-9176-805b-8e3f-ea00f90ac9c7" class="">
+</p><p id="16cc119e-9176-8017-9d25-c43b12d3bc9d" class="">
+</p></div></div><p id="16cc119e-9176-808a-8236-d2cc1fea84a7" class="">
+</p><p id="16cc119e-9176-800f-8408-f2739e129e70" class="">
+</p><p id="16cc119e-9176-802a-9be6-f91fabc68b09" class="">
+</p><p id="16cc119e-9176-80a0-a351-fec5c028b7a9" class="">
+</p><figure id="16cc119e-9176-8095-a2fc-cfaf0a2b1659" class="image"><a href="image%20157.png"><img style="width:336px" src="image%20157.png"/></a></figure><p id="16cc119e-9176-8060-850b-e172b259fd79" class="">
+</p><ol type="1" id="16cc119e-9176-8011-b977-ff08249ca45e" class="numbered-list" start="10"><li>For now this is all the changes we will make to the default login/password group policies in the meantime. To make sure these changes are enforced go back and open up <strong>Group Policy Management, </strong>then right click on <strong>Default Domain Policy </strong>on the left hand side and click enforce.</li></ol><div id="16cc119e-9176-80c9-bebb-f3184f0068e3" class="column-list"><div id="16cc119e-9176-8088-96c5-ded8cb825423" style="width:50%" class="column"><figure id="16cc119e-9176-80c8-95b4-e4ad1524fadf" class="image"><a href="image%20158.png"><img style="width:528px" src="image%20158.png"/></a></figure></div><div id="16cc119e-9176-808b-acec-c7fd295f57c5" style="width:50%" class="column"><p id="16cc119e-9176-803a-9c8d-c36c9ce4fc3b" class="">
+</p><p id="16cc119e-9176-8052-8590-d02f3785d897" class="">
+</p><p id="16cc119e-9176-80c5-9263-e42b51b78a9b" class="">
+</p><ol type="1" id="16cc119e-9176-8006-9bdb-db79336922ea" class="numbered-list" start="11"><li>To check if it is done correctly close <strong>Group Policy Management, </strong>then reopen, and then go back to <strong>Default Domain Policy &gt; Settings </strong>and <strong>show all</strong> on the right hand side then scroll down to <strong>Account Policies/Password Policy. </strong>As you can see the changes which we have made to the policies before should be applied for the <strong>Default Domain Policy </strong>as you can see from my example.</li></ol></div></div><p id="16cc119e-9176-8061-bd88-c8077b0a4b1d" class="">
+</p><h1 id="16cc119e-9176-808f-b7d2-c2d1ee14d6f8" class=""><span style="border-bottom:0.05em solid">Setting up our User Windows 10 Machine</span></h1><p id="16cc119e-9176-8081-ada4-d94b06363760" class="">This section we will rename the Windows 10 Machine and setup for the user we created earlier on the domain to sign into the User machine as our user, set an IP for the new Windows 10 machine, and then join the domain like we did before similar to the helpdesk desktop 1 machine.</p><ol type="1" id="16cc119e-9176-80ed-86c5-c6dbe5b8f809" class="numbered-list" start="1"><li>Start up the <strong>User </strong>Windows 10 Machine, open up file explorer, right click on <strong>This PC &gt; properties.</strong><figure id="16cc119e-9176-8065-9bb5-e272035033d3" class="image" style="text-align:center"><a href="image%20159.png"><img style="width:720px" src="image%20159.png"/></a></figure><ol type="1" id="16cc119e-9176-8090-9712-d2d2464a4bbf" class="numbered-list" start="2"><li>Then click on <strong>Rename this PC</strong><figure id="16cc119e-9176-80cb-9244-c75ba51c4f38" class="image"><a href="image%20160.png"><img style="width:528px" src="image%20160.png"/></a></figure><ol type="1" id="16cc119e-9176-80e5-998e-ea9cd84abb06" class="numbered-list" start="3"><li>We will rename this machine to USER<strong>. </strong>This will require a restart to finalise.<figure id="26dc119e-9176-8043-b9c0-ff6af7651928" class="image"><a href="image%20161.png"><img style="width:709.96875px" src="image%20161.png"/></a></figure></li></ol></li></ol></li></ol><p id="16cc119e-9176-802d-9e9e-ca38fd37cdd8" class="">
+</p><hr id="203c119e-9176-8016-b368-d789f1ee83ee"/><p id="16cc119e-9176-803b-a5bd-ffe678738c12" class=""><strong><span style="border-bottom:0.05em solid">Activating User Administrator &amp; Deleting User Profile</span></strong></p><ol type="1" id="16cc119e-9176-80e9-8ecf-f1822c001a2c" class="numbered-list" start="4"><li>Once we are back in the Windows 10 Machine we will go an enable the <strong>Administrator </strong>user, to do that open up file explorer, then right click <strong>This PC,</strong> then click on <strong>Manage</strong><figure id="16cc119e-9176-801b-9aa6-f432516b2ede" class="image"><a href="image%20162.png"><img style="width:528px" src="image%20162.png"/></a></figure><ol type="1" id="16cc119e-9176-8044-93ba-e1060076427a" class="numbered-list" start="5"><li>Then go into <strong>Local Users and Groups, Users </strong>folder, then right click on <strong>Administrator, </strong>then <strong>Properties.</strong><figure id="16cc119e-9176-800c-b23d-ebc739918d91" class="image"><a href="image%20163.png"><img style="width:707.984375px" src="image%20163.png"/></a></figure><ol type="1" id="16cc119e-9176-808e-b3d3-dc957185a00e" class="numbered-list" start="6"><li>Uncheck <strong>Account is disabled, </strong>then hit <strong>Apply &gt; OK.</strong><figure id="16cc119e-9176-80ff-86e5-c41763579034" class="image"><a href="image%20164.png"><img style="width:528px" src="image%20164.png"/></a></figure><ol type="1" id="16cc119e-9176-80e0-85ce-c5e25bcf933a" class="numbered-list" start="7"><li>Right click on <strong>Administrator,</strong> <strong>Set Password &gt; Proceed &gt; The OK </strong>for password leaving it blank.<figure id="16cc119e-9176-809a-9ea8-d76b6fa807e9" class="image"><a href="image%20165.png"><img style="width:432px" src="image%20165.png"/></a></figure><figure id="16cc119e-9176-8065-9764-e45e3778c9e0" class="image"><a href="image%20166.png"><img style="width:432px" src="image%20166.png"/></a></figure><ol type="1" id="16cc119e-9176-8000-b872-e1e0adad4113" class="numbered-list" start="8"><li>Sign out to the <strong>Windows </strong>login screen.<figure id="16cc119e-9176-8065-8e75-d60812779193" class="image"><a href="image%20167.png"><img style="width:330.984375px" src="image%20167.png"/></a></figure><ol type="1" id="16cc119e-9176-807a-b2f3-e5c5073b7449" class="numbered-list" start="9"><li>Click on <strong>Administrator, </strong>then <strong>Sign in</strong><figure id="16cc119e-9176-80e0-8a59-ee2fe682af37" class="image"><a href="image%20168.png"><img style="width:384px" src="image%20168.png"/></a></figure><ol type="1" id="16cc119e-9176-8065-87c6-d3a3e67347cc" class="numbered-list" start="10"><li>Go to the start menu and open up <strong>Control Panel &gt;System and Security </strong>then <strong>System.</strong><figure id="16cc119e-9176-805a-b39e-db954e28ed88" class="image"><a href="image%20169.png"><img style="width:330.984375px" src="image%20169.png"/></a></figure></li></ol></li></ol></li></ol></li></ol></li></ol></li></ol></li></ol><p id="16cc119e-9176-8021-b093-d201d225fb40" class="">
+</p><p id="16cc119e-9176-8067-9e62-d68389946a23" class="">
+</p><p id="16cc119e-9176-8085-964f-e85f0d8d908d" class="">
+</p><p id="16cc119e-9176-80d7-b343-ef1bbc98a2a5" class="">
+</p><p id="16cc119e-9176-80e0-b2be-c7555cd6f9f0" class="">
+</p><p id="16cc119e-9176-80b4-9651-f2da99953b53" class="">
+</p><p id="16cc119e-9176-80c0-ae35-c1ee77b0ef00" class="">
+</p><p id="16cc119e-9176-807f-8ca3-c8b3706efb41" class="">
+</p><p id="16cc119e-9176-8038-8967-f2218537f787" class="">
+</p><p id="16cc119e-9176-808e-8b57-caafb2a6536a" class="">
+</p><p id="16cc119e-9176-8078-a0cc-dea1650a302a" class="">
+</p><p id="16cc119e-9176-8056-ac82-f1ae9aea732d" class="">
+</p><p id="16cc119e-9176-80c9-9846-c1a0e36e0ff0" class="">
+</p><p id="16cc119e-9176-80eb-9295-d293c6b1a3c8" class="">
+</p><p id="16cc119e-9176-80c8-9741-c019d821e78c" class="">
+</p><p id="16cc119e-9176-8034-8bab-c5d5043c55a7" class="">
+</p><p id="16cc119e-9176-80f3-bd24-df7dbcdb9b58" class="">
+</p><p id="16cc119e-9176-8058-8f9f-ce5f9e0a47fc" class="">
+</p><p id="16cc119e-9176-80f8-9223-d06cdc120637" class="">
+</p><p id="16cc119e-9176-80d6-b155-f777a04e2265" class="">
+</p><p id="16cc119e-9176-809a-9670-fd330222a14b" class="">
+</p><p id="16cc119e-9176-80a3-b280-e24ac325fa0d" class="">
+</p><p id="16cc119e-9176-80dc-b214-c6167b4af0a4" class="">
+</p><p id="16cc119e-9176-80e5-ae38-e1ea665f8d2b" class="">
+</p><p id="16cc119e-9176-80cb-bbef-c65966b7c4ea" class="">
+</p><p id="16cc119e-9176-80fd-830e-e2da66f2ff20" class="">
+</p><p id="16cc119e-9176-80ab-9dad-c1939cd4adbf" class="">
+</p><p id="16cc119e-9176-80de-b579-e4015ace39e2" class="">
+</p><p id="203c119e-9176-807c-8086-fe9c7f1712a2" class="">
+</p><p id="16cc119e-9176-808b-947e-c0df5c6496a1" class="">
+</p><p id="16cc119e-9176-80ca-8039-cfe2235385a8" class="">
+</p><p id="16cc119e-9176-801e-9f52-d0758d55b894" class="">
+</p><p id="16cc119e-9176-800b-8256-e42db78f9832" class="">
+</p><p id="16cc119e-9176-8035-b682-c1716dcb48ad" class="">
+</p><p id="16cc119e-9176-80c1-9660-fe0002f1c1ee" class="">
+</p><p id="16cc119e-9176-806a-876c-d0dff1746466" class="">
+</p><p id="16cc119e-9176-8099-b156-f401828adc0d" class="">
+</p><p id="16cc119e-9176-8014-ad6c-f639660d7d8a" class="">
+</p><p id="16cc119e-9176-8038-823c-e3b8fe1efae1" class="">
+</p><p id="16cc119e-9176-8070-9a20-e08fb2769369" class="">
+</p><div id="16cc119e-9176-807c-a9b7-cdb3f707ab8a" class="column-list"><div id="16cc119e-9176-80ef-bd35-c80927986864" style="width:81.25%" class="column"><ol type="1" id="16cc119e-9176-80cd-99ea-d8fd6f33abba" class="numbered-list" start="11"><li>Scroll down and click on <strong>Advanced system settings.</strong></li></ol><figure id="16cc119e-9176-800e-a597-cf52c180b216" class="image"><a href="image%20170.png"><img style="width:707.96875px" src="image%20170.png"/></a></figure></div><div id="16cc119e-9176-80f5-b933-c60baef94dc0" style="width:18.75%" class="column"><p id="16cc119e-9176-8047-b303-d7ec522d709f" class="">
+</p><p id="16cc119e-9176-80ff-a4de-e0a35466bb90" class="">
+</p><p id="16cc119e-9176-8063-bc58-eba0a97aed88" class="">
+</p><p id="16cc119e-9176-8069-8aca-ddd0819b17ed" class="">
+</p><p id="16cc119e-9176-8060-b6e1-e4578b2e1f64" class="">
+</p><p id="16cc119e-9176-8074-91d8-f343697823c4" class="">
+</p></div></div><div id="16cc119e-9176-8040-8eca-e3dcde97a5f7" class="column-list"><div id="16cc119e-9176-8096-b402-d6d1956251f6" style="width:81.25%" class="column"><ol type="1" id="16cc119e-9176-8073-8ea1-d7f7fde76afa" class="numbered-list" start="12"><li>Click on <strong>Settings </strong>under <strong>User Profile.</strong></li></ol><figure id="16cc119e-9176-80ea-bfac-c333304e9ea8" class="image"><a href="image%20171.png"><img style="width:432px" src="image%20171.png"/></a></figure><ol type="1" id="16cc119e-9176-80ba-b040-cc8b2d2680d1" class="numbered-list" start="13"><li>Select <strong>User </strong>then <strong>Delete.</strong></li></ol><figure id="26dc119e-9176-806b-8e51-de643a60f9ed" class="image"><a href="image%20172.png"><img style="width:480px" src="image%20172.png"/></a></figure></div><div id="16cc119e-9176-806a-832f-fbcf95e86051" style="width:18.750000000000004%" class="column"><p id="16cc119e-9176-806b-bb5e-d68a52f4d64a" class="">
+</p><p id="16cc119e-9176-8071-979f-f2527a5dd546" class="">
+</p><p id="16cc119e-9176-8020-8612-c067a5b5454c" class="">
+</p><p id="16cc119e-9176-80b8-84d7-dbbe386bc313" class="">
+</p><p id="16cc119e-9176-805e-a959-c747af4823c7" class="">
+</p><p id="26dc119e-9176-8022-947e-caa9a001f52c" class="">
+</p><p id="26dc119e-9176-8067-ac79-d822e19762d0" class="">
+</p><p id="26dc119e-9176-80db-b5b3-c8b4bc204525" class="">
+</p><p id="26dc119e-9176-8039-b2c5-fbfa1f56c25b" class="">
+</p><p id="26dc119e-9176-80cc-b904-e25ed3b37070" class="">
+</p><p id="26dc119e-9176-80c5-a305-f7eae91ae6f4" class="">
+</p><p id="26dc119e-9176-8070-af29-f8fc3d89f9ec" class="">
+</p><p id="26dc119e-9176-8052-b4fd-dbb9069eb0cd" class="">
+</p><p id="26dc119e-9176-806d-af3d-e4aa61befcec" class="">
+</p><p id="26dc119e-9176-8095-aa64-e547f75af9df" class="">
+</p><p id="26dc119e-9176-8056-a704-d24d77820353" class="">
+</p><p id="26dc119e-9176-80e2-9c87-dff5f35da15a" class="">
+</p><p id="26dc119e-9176-80aa-84e4-d0baf372d424" class="">
+</p><p id="26dc119e-9176-804a-9aad-e4a707108560" class="">
+</p></div></div><p id="26dc119e-9176-8082-afa3-e90a13aeee12" class="">
+</p><hr id="16cc119e-9176-8020-b9dd-f814ed709b2c"/><p id="16cc119e-9176-809b-835d-c65c3f37b4b9" class="">
+</p><div id="16cc119e-9176-8084-bb84-ec557235b602" class="column-list"><div id="16cc119e-9176-808f-88a6-c37b65a9ccce" style="width:93.75%" class="column"><ol type="1" id="16cc119e-9176-8079-9f46-dd3c2aa2e1a2" class="numbered-list" start="14"><li>Go to <strong>Control Panel &gt; Network and Internet &gt; Network and Sharing Centre </strong>then <strong>Ethernet Status here. </strong></li></ol><figure id="16cc119e-9176-8053-af16-f02843966e85" class="image"><a href="image%20173.png"><img style="width:528px" src="image%20173.png"/></a></figure></div><div id="16cc119e-9176-80f7-9910-cab70d5200bf" style="width:6.250000000000002%" class="column"><p id="16cc119e-9176-804a-b135-f55cabd4ad50" class="">
+</p><p id="16cc119e-9176-805e-864e-ed59aed8d98b" class="">
+</p><p id="16cc119e-9176-80a0-afa4-eea107173dcb" class="">
+</p><p id="16cc119e-9176-80d0-a0c2-d0ceba5ed122" class="">
+</p></div></div><div id="16cc119e-9176-8049-88fe-dfeadf98f41d" class="column-list"><div id="16cc119e-9176-8032-9913-e95b688fe7c8" style="width:87.5%" class="column"><ol type="1" id="16cc119e-9176-803c-a794-d67f691a9def" class="numbered-list" start="15"><li><strong>Properties </strong>then <strong>IPv4.</strong></li></ol><figure id="16cc119e-9176-80b9-8e3b-c60dbd39b01e" class="image"><a href="image%20174.png"><img style="width:432px" src="image%20174.png"/></a></figure></div><div id="16cc119e-9176-8072-9c1a-e2fb383a8181" style="width:12.499999999999995%" class="column"><p id="16cc119e-9176-8008-85db-eb88c4c7e600" class="">
+</p><p id="16cc119e-9176-80a0-b5b8-e0dff4b6cdfe" class="">
+</p><p id="16cc119e-9176-8077-84d4-f4e913b08915" class="">
+</p><p id="16cc119e-9176-80dd-afd3-f0fbf2a6023d" class="">
+</p><p id="16cc119e-9176-807d-b7c8-e6ea7cb35699" class="">
+</p><p id="16cc119e-9176-8066-8ff4-ea598aef0490" class="">
+</p><p id="16cc119e-9176-8082-b282-f35ab7ed4002" class="">
+</p></div></div><div id="16cc119e-9176-8065-9f5d-d3b65a10aacc" class="column-list"><div id="16cc119e-9176-80ab-9680-d091f248587c" style="width:81.25%" class="column"><figure id="16cc119e-9176-804a-8979-d765413a8dab" class="image"><a href="image%20175.png"><img style="width:330.984375px" src="image%20175.png"/></a></figure><div><ol type="1" id="16cc119e-9176-8069-aafe-cc69cf375646" class="numbered-list" start="16"><li>Now set the <strong>IP Address </strong>to the following </li></ol><p id="16cc119e-9176-8099-a8b9-c314f7a02748" class="">IP- <strong>10.1.10.4</strong> Gateway - <strong>10.1.10.1</strong></p><p id="16cc119e-9176-809d-82f2-cd85f10ae0d5" class="">DNS - <strong>10.1.10.2 - 10.1.10.1</strong></p></div></div><div id="16cc119e-9176-80f2-89ae-db90a991ac92" style="width:18.750000000000004%" class="column"><p id="16cc119e-9176-8025-92c8-f209251d3d23" class="">
+</p></div></div><p id="16cc119e-9176-8061-a7d9-ee6eeebb8d13" class="">
+</p><ol type="1" id="16cc119e-9176-80ce-abe0-d31b938124d6" class="numbered-list" start="17"><li>Now that you have set a static IP address to the User machine test connection to the domain. Make sure that the Windows Server machine is up and running, and go to the <strong>Local Server </strong>tab to find the DNS, mines is called<strong> DEC.local.</strong></li></ol><figure id="16cc119e-9176-8045-b35a-c913ed50d9c3" class="image"><a href="image%20176.png"><img style="width:480px" src="image%20176.png"/></a></figure><div id="16cc119e-9176-8000-bbe2-f5a7cd10aa2a" class="column-list"><div id="16cc119e-9176-800e-96d5-ee91fdd5e37f" style="width:81.25%" class="column"><ol type="1" id="16cc119e-9176-80f1-8bd6-e2c2d0f2f292" class="numbered-list" start="18"><li>With this information go back to the Windows 10 User Machine we set the static <strong>IP </strong>address for, open up command prompt, and ping the domain like so. As you can see from my example it received the packets which I pinged to my domain <strong>DEC.local </strong>confirming I can connect to the domain.</li></ol><figure id="16cc119e-9176-804f-8a93-eb00627509de" class="image"><a href="image%20177.png"><img style="width:528px" src="image%20177.png"/></a></figure></div><div id="16cc119e-9176-80b1-b18c-c04a011f334c" style="width:18.749999999999993%" class="column"><p id="16cc119e-9176-8022-8186-d44914d1ebe4" class="">
+</p><p id="16cc119e-9176-80a2-a2cf-d563c19e1918" class="">
+</p><p id="16cc119e-9176-803e-ba36-d9ea50d555d6" class="">
+</p></div></div><div id="16cc119e-9176-800d-84b0-c95c4e0e461c" class="column-list"><div id="16cc119e-9176-806a-b9ba-e5098a932c34" style="width:81.25%" class="column"><ol type="1" id="16cc119e-9176-809f-b234-da707880c399" class="numbered-list" start="19"><li>Go to <strong>System</strong> on the start Menu, and scroll down to <strong>Advanced system settings.</strong></li></ol><figure id="16cc119e-9176-8062-a655-fe12445bf37f" class="image"><a href="image%20178.png"><img style="width:330.984375px" src="image%20178.png"/></a></figure></div><div id="16cc119e-9176-8066-a34a-f0538df3943b" style="width:18.749999999999993%" class="column"><p id="16cc119e-9176-803c-ae07-e3fe1796ed12" class="">
+</p><p id="16cc119e-9176-8030-ac69-c9e4cef7bc53" class="">
+</p><p id="16cc119e-9176-80a4-b562-e9a8b0d4b354" class="">
+</p><p id="16cc119e-9176-805e-869b-fca76c862896" class="">
+</p></div></div><div id="16cc119e-9176-8025-adb9-e8737c0f5c37" class="column-list"><div id="16cc119e-9176-80ab-b25b-cac2c6684f5e" style="width:79.16666666666666%" class="column"><ol type="1" id="16cc119e-9176-8082-a8f1-cf7c6d959078" class="numbered-list" start="20"><li><strong>Computer Name, </strong>followed by selecting <strong>Change</strong>.</li></ol><figure id="16cc119e-9176-801e-af6f-e4041960aba1" class="image"><a href="image%20179.png"><img style="width:432px" src="image%20179.png"/></a></figure></div><div id="16cc119e-9176-80f2-b269-ca1aea7892f9" style="width:4.166666666666666%" class="column"><p id="16cc119e-9176-80d3-aa73-f8a7c9d37f3f" class="">
+</p><p id="16cc119e-9176-80a3-82d4-ebc6f59c7818" class="">
+</p><p id="16cc119e-9176-801c-bf65-f906878f5af6" class="">
+</p><p id="16cc119e-9176-80f4-ae1b-cea2a22aa51e" class="">
+</p><p id="16cc119e-9176-80a1-bd80-e2cb75f1f28a" class="">
+</p></div><div id="16cc119e-9176-80ff-b638-f89877641338" style="width:16.666666666666664%" class="column"><p id="16cc119e-9176-80d8-896c-c8d236dd33b7" class="">
+</p></div></div><div id="16cc119e-9176-8034-a070-d87ca159700d" class="column-list"><div id="16cc119e-9176-80ae-a691-e174a936de7a" style="width:62.5%" class="column"><hr id="203c119e-9176-8066-aefb-cc32cf0fbfca"/><p id="203c119e-9176-807b-bc3c-ebba1d949acb" class="">
+</p><ol type="1" id="16cc119e-9176-807a-ade3-f35f42cb5aa3" class="numbered-list" start="21"><li>Input the <strong>Domain</strong> inside the the following box, then click <strong>OK.</strong></li></ol><figure id="16cc119e-9176-80b6-8ca7-ddabb9fcb172" class="image"><a href="image%20180.png"><img style="width:480px" src="image%20180.png"/></a></figure></div><div id="16cc119e-9176-8093-be2c-d80998e51cb8" style="width:37.5%" class="column"><p id="16cc119e-9176-8028-b584-e9f278be9a2a" class="">
+</p><p id="16cc119e-9176-8021-a4b4-ddfa80fc9172" class="">
+</p><p id="16cc119e-9176-8000-9def-d64de7e81475" class="">
+</p><p id="16cc119e-9176-804b-9080-f77292f9f1a9" class="">
+</p><p id="16cc119e-9176-8046-9edb-c39442f0dc95" class="">
+</p><p id="16cc119e-9176-80cb-8757-ce3324b7e616" class="">
+</p><p id="16cc119e-9176-802c-9c19-f94689e6c8fe" class="">
+</p><p id="16cc119e-9176-8081-a9ea-d414ee6f5c08" class="">
+</p></div></div><div id="16cc119e-9176-80f0-9af6-ce496c5da5b6" class="column-list"><div id="16cc119e-9176-803d-93de-ee08b63105d8" style="width:81.25%" class="column"><ol type="1" id="16cc119e-9176-80cb-89d7-d0a0638d1ce0" class="numbered-list" start="22"><li>Now it will ask to login to the domain. You can input either the <strong>Administrator </strong>and <strong>password, </strong>or the <strong>helpdesk </strong>user information as that user has admin privileges on the domain. I inputted the <strong>Administrator, </strong>then <strong>Password:- P@ssword123. </strong>Once done it will take effect once you restart the system</li></ol><figure id="16cc119e-9176-80a1-b564-c7698b2bc8c0" class="image"><a href="image%20181.png"><img style="width:432px" src="image%20181.png"/></a></figure></div><div id="16cc119e-9176-801c-b3df-ccec826e33e0" style="width:18.749999999999996%" class="column"><p id="16cc119e-9176-80a1-9861-ca51bd93672e" class="">
+</p><p id="16cc119e-9176-802a-b062-f97b5c88fda8" class="">
+</p><p id="16cc119e-9176-80ab-901f-e02ab6cef0da" class="">
+</p><p id="16cc119e-9176-8018-b161-ce7d60193cc2" class="">
+</p></div></div><p id="16cc119e-9176-801e-af54-e70567352a76" class="">
+</p><div id="16cc119e-9176-802c-a19d-e34ed0c8fee7" class="column-list"><div id="16cc119e-9176-8042-8c73-cca70614cc31" style="width:93.75%" class="column"><hr id="203c119e-9176-80ac-a9d3-e3be43c98166"/><p id="203c119e-9176-80dd-9aa4-ee15201748c0" class="">
+</p><ol type="1" id="16cc119e-9176-8068-9e88-e9ca74c282b1" class="numbered-list" start="23"><li>If you have done it right, if you go into <strong>Active Directory Users and Computers </strong>on the <strong>helpdesk, </strong>or <strong>windows server </strong>machine, and look at computers the new <strong>Desktop2 </strong>should be listed</li></ol><figure id="16cc119e-9176-8067-b96d-c73591aba1a5" class="image"><a href="image%20182.png"><img style="width:480px" src="image%20182.png"/></a></figure><h1 id="16cc119e-9176-8025-aaad-d1a56875c7a3" class=""><span style="border-bottom:0.05em solid">Login with our new User</span></h1><p id="16cc119e-9176-803a-8af8-f629e883772f" class="">Now we have a new machine, we can sign in our new user who we put inside the <strong>HR Organisational Unit </strong>earlier, in my case I called them Simon.</p></div><div id="16cc119e-9176-800f-a3da-f3f67a1aa5b3" style="width:6.25%" class="column"><p id="16cc119e-9176-8018-a1d6-f7256a1f0c65" class="">
+</p><p id="16cc119e-9176-8011-9246-c81d8afb0184" class="">
+</p><p id="16cc119e-9176-8015-ad19-d69daba913fd" class="">
+</p><p id="16cc119e-9176-8050-b900-dd616e247dc0" class="">
+</p><p id="16cc119e-9176-80c8-88bc-ceb6b52dac1e" class="">
+</p><p id="16cc119e-9176-8083-a4c1-f33aca175528" class="">
+</p><p id="16cc119e-9176-800e-b046-c72b90812d2c" class="">
+</p><p id="16cc119e-9176-80a4-a84c-ed123913a140" class="">
+</p><p id="16cc119e-9176-80d9-8a3e-c469003f5317" class="">
+</p><p id="16cc119e-9176-8026-8d33-f545fa935f64" class="">
+</p><p id="16cc119e-9176-800b-be51-f3d4a3663443" class="">
+</p></div></div><div id="16cc119e-9176-8096-a042-c92d13eed973" class="column-list"><div id="16cc119e-9176-80a9-873d-ddac72c83cd6" style="width:93.75%" class="column"><ol type="1" id="16cc119e-9176-8079-9146-ed02da2754dd" class="numbered-list" start="1"><li>Simply sign out of the <strong>Administrator </strong>user on the new Windows 10 Machine, then at the login screen select <strong>other user </strong>on the bottom left.</li></ol><figure id="16cc119e-9176-80c2-9a1b-d00deabf854f" class="image"><a href="image%20183.png"><img style="width:768px" src="image%20183.png"/></a></figure></div><div id="16cc119e-9176-8021-9648-c0f68b6124e0" style="width:6.25%" class="column"><p id="16cc119e-9176-807f-9849-c96c648f08f0" class="">
+</p><p id="16cc119e-9176-80ef-bd3f-e34970d036c4" class="">
+</p><p id="16cc119e-9176-803c-a8e6-e3bfe0a4908b" class="">
+</p><p id="16cc119e-9176-8090-9d40-de65104e0a60" class="">
+</p></div></div><div id="16cc119e-9176-807e-b3ce-ff186daaaf40" class="column-list"><div id="16cc119e-9176-8068-ad06-ebc809268c52" style="width:93.75%" class="column"><ol type="1" id="16cc119e-9176-806b-af38-c1090307847a" class="numbered-list" start="2"><li>Now use the <strong>new user</strong> information to login, password being <strong>Welcome1</strong></li></ol><figure id="16cc119e-9176-80ad-9524-ed2372ad362b" class="image"><a href="image%20184.png"><img style="width:707.96875px" src="image%20184.png"/></a></figure></div><div id="16cc119e-9176-8032-9f89-d5c1445a2ce6" style="width:6.25%" class="column"><p id="16cc119e-9176-8059-9836-ec19f7269f8c" class="">
+</p><p id="16cc119e-9176-80f0-9ea2-c108c6626744" class="">
+</p><p id="16cc119e-9176-80ca-b774-cac85f348c0c" class="">
+</p><p id="16cc119e-9176-8062-a504-c6533d7f8180" class="">
+</p></div></div><p id="16cc119e-9176-80e0-9b14-fde9f2d327db" class="">
+</p><figure id="1e2c119e-9176-80c0-9f7d-fc858b3b0787" class="link-to-page"><a href="Users%20&amp;%20Computers%20Advanced%20Features%20(Organisationa%201e2c119e917680c09f7dfc858b3b0787.html">Users &amp; Computers Advanced Features (Organisational Units)</a></figure><figure id="1e2c119e-9176-80b4-9611-e02de2ea27da" class="link-to-page"><a href="How%20to%20Check%20What%20Group%20Policy%20a%20User%20is%20part%20of,%20%201e2c119e917680b49611e02de2ea27da.html">How to Check What Group Policy a User is part of, and What system they are on</a></figure><p id="277c119e-9176-80a1-a028-d63673b760bf" class="">
+</p><p id="277c119e-9176-80c7-be8e-fc1eda9a8c01" class=""><a href="7%20Common%20Active%20Directory%20Issues%20-%20(CMD,%20PC%20Offlin%2026dc119e9176804680e7d5d5b4dab683.html">7. Common Active Directory Issues - (CMD, PC Offline)</a> </p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
